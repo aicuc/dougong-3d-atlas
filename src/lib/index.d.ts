@@ -2,6 +2,7 @@ export type TimberMaterialMode = 'timber' | 'palace' | 'ink-line' | 'load-xray';
 export type TimberAssemblyMode = 'dougong' | 'roof' | 'joint';
 export type TimberCameraView = 'iso' | 'worm' | 'front' | 'side' | 'top';
 export type AtlasCategoryId = 'dougong' | 'roof' | 'beast' | 'joint' | 'landmark';
+export type AtlasLanguage = 'zh' | 'en';
 
 export interface AtlasCategory {
   id: AtlasCategoryId;
@@ -69,6 +70,7 @@ export interface DougongSceneOptions {
   view?: TimberCameraView;
   explode?: number;
   snow?: boolean;
+  lang?: AtlasLanguage;
   showLabels?: boolean;
   showLines?: boolean;
   showLoadFlow?: boolean;
@@ -112,6 +114,9 @@ export interface DougongSceneHandle {
   getSelected(): AtlasComponentItem | null;
   getAssembly(): TimberAssemblyMode;
   getMaterialMode(): TimberMaterialMode;
+  getLanguage(): AtlasLanguage;
+  setLanguage(lang: AtlasLanguage): void;
+  renderFrameToCanvas(): HTMLCanvasElement | null;
   destroy(): void;
 }
 
@@ -135,7 +140,8 @@ export function searchAtlas(
 ): AtlasComponentItem[];
 export function getSongQingMapping(termOrId: string): Record<string, string> | SongQingGlossaryEntry | null;
 export function getAssemblyItems(assemblyName?: TimberAssemblyMode, options?: { includeLandmarks?: boolean }): AtlasComponentItem[];
-export function getQuizPool(assemblyName?: string): Array<{ id: string; name: string; assembly: TimberAssemblyMode; subVariant: string; prompt: string; hint: string }>;
+export function getQuizPool(assemblyName?: string, lang?: AtlasLanguage): Array<{ id: string; name: string; assembly: TimberAssemblyMode; subVariant: string; prompt: string; hint: string }>;
+export function localizeItem(item: AtlasComponentItem, lang?: AtlasLanguage): AtlasComponentItem & { displayName?: string; displaySub?: string };
 
 export function mountDougongAtlas(container: HTMLElement, options?: DougongSceneOptions): DougongSceneHandle;
 
@@ -145,6 +151,7 @@ export class Dougong3DAtlasElement extends HTMLElement {
   setMaterial(mode: TimberMaterialMode): void;
   setExplode(ratio: number): void;
   setSnow(enabled: boolean): void;
+  setLanguage(lang: AtlasLanguage): void;
   playBuild(): void;
   stopBuild(): void;
   setView(view: TimberCameraView): void;

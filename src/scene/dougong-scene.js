@@ -11,7 +11,7 @@ import {
   ROOF_VARIANTS,
   JOINT_VARIANTS,
 } from './timber-assemblies.js';
-import { itemsById, getComponent } from '../data/index.js';
+import { itemsById, getComponent, UI_STRINGS, localizeItem } from '../data/index.js';
 
 export const MATERIAL_MODES = ['timber', 'palace', 'ink-line', 'load-xray'];
 export const ASSEMBLY_MODES = ['dougong', 'roof', 'joint'];
@@ -74,11 +74,11 @@ function createSnowflakeTexture() {
 
 const CAMERA_PRESET_VECTORS = {
   dougong: {
-    iso: { pos: [4.25, 2.15, 4.65], target: [0, 0.15, 0.35] },
-    worm: { pos: [2.35, -1.35, 3.85], target: [0, 0.58, 0.65] },
-    front: { pos: [0.0, 0.35, 5.85], target: [0, 0.15, 0.35] },
-    side: { pos: [5.75, 0.38, 0.42], target: [0, 0.18, 0.42] },
-    top: { pos: [0.0, 6.25, 1.45], target: [0, 0.15, 0.35] },
+    iso: { pos: [5.55, 2.75, 6.05], target: [0, 0.36, 0.42] },
+    worm: { pos: [2.65, -1.35, 4.15], target: [0, 0.58, 0.65] },
+    front: { pos: [0.0, 0.42, 6.65], target: [0, 0.32, 0.35] },
+    side: { pos: [6.45, 0.45, 0.42], target: [0, 0.32, 0.42] },
+    top: { pos: [0.0, 6.85, 1.45], target: [0, 0.25, 0.35] },
   },
   roof: {
     iso: { pos: [5.35, 3.15, 4.95], target: [0, 0.55, 0] },
@@ -160,6 +160,7 @@ export function mountDougongAtlas(container, options = {}) {
   let showLoadFlow = Boolean(options.showLoadFlow || materialMode === 'load-xray');
   let snowEnabled = Boolean(options.snow);
   let autoRotate = Boolean(options.autoRotate);
+  let lang = options.lang === 'en' ? 'en' : 'zh';
 
   let selectedId = options.componentId || 'DG-XIAANG-1';
   let hoveredId = null;
@@ -479,7 +480,11 @@ export function mountDougongAtlas(container, options = {}) {
         const el = document.createElement('button');
         el.type = 'button';
         el.className = 'pin-label sub-member';
-        el.innerHTML = `<span>${part.subLabel || part.item?.name || part.id}</span>`;
+        const subText =
+          lang === 'en'
+            ? `${part.item?.enName?.split('(')[0]?.trim() || part.id} · #${part.buildOrder}`
+            : part.subLabel || part.item?.name || part.id;
+        el.innerHTML = `<span>${subText}</span>`;
         el.onclick = () => handlePartClick(part.id);
         overlays.labelsEl.appendChild(el);
         const pathEl = overlays.leaderSvgEl
@@ -507,9 +512,14 @@ export function mountDougongAtlas(container, options = {}) {
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'pin-label';
-      const shortSong = part.item?.songTerm ? part.item.songTerm.split(/[（·]/)[0].trim() : '';
-      const subText = part.subLabel || (shortSong && shortSong !== part.item?.name ? `宋·${shortSong}` : part.id);
-      el.innerHTML = `<span>${part.item?.name || part.id}</span><small>${subText}</small>`;
+      if (lang === 'en') {
+        const shortEn = part.item?.enName ? part.item.enName.split('(')[0].trim() : part.id;
+        el.innerHTML = `<span>${shortEn}</span><small>${part.item?.pinyin || part.id}</small>`;
+      } else {
+        const shortSong = part.item?.songTerm ? part.item.songTerm.split(/[（·]/)[0].trim() : '';
+        const subText = part.subLabel || (shortSong && shortSong !== part.item?.name ? `宋·${shortSong}` : part.id);
+        el.innerHTML = `<span>${part.item?.name || part.id}</span><small>${subText}</small>`;
+      }
       el.onclick = () => handlePartClick(part.id);
       overlays.labelsEl.appendChild(el);
 
@@ -734,9 +744,13 @@ export function mountDougongAtlas(container, options = {}) {
         overlays.hoverTipEl.style.left = `${hit.clientX}px`;
         overlays.hoverTipEl.style.top = `${hit.clientY}px`;
         if (quizActive) {
-          overlays.hoverTipEl.innerHTML = `<strong>❓ 点击确认此木构部件</strong><div class="hover-sub">正在营造大匠识构测验中</div>`;
+          const ui = UI_STRINGS[lang] || UI_STRINGS.zh;
+          overlays.hoverTipEl.innerHTML = `<strong>${ui.quizHoverTitle}</strong><div class="hover-sub">${ui.quizHoverSub}</div>`;
         } else if (item) {
-          overlays.hoverTipEl.innerHTML = `<strong>${item.name}</strong><small>${item.songTerm.split('（')[0]}</small><div class="hover-sub">${item.tierLabel}</div>`;
+          const loc = localizeItem(item, lang);
+          const title = lang === 'en' ? item.enName.split('(')[0].trim() : item.name;
+          const badge = lang === 'en' ? item.name : item.songTerm.split('（')[0];
+          overlays.hoverTipEl.innerHTML = `<strong>${title}</strong><small>${badge}</small><div class="hover-sub">${loc.tierLabel}</div>`;
         }
       } else {
         overlays.hoverTipEl.hidden = true;
@@ -846,14 +860,14 @@ export function mountDougongAtlas(container, options = {}) {
 
     const layoutColumn = (list, isLeft) => {
       list.sort((a, b) => a.sy - b.sy);
-      const minGap = 27;
-      let prevY = 46;
+      const minGap = 26;
+      let prevY = 112;
       for (const node of list) {
         node.ly = Math.max(node.sy, prevY);
         prevY = node.ly + minGap;
       }
-      // Clamp bottom overflow upward
-      let maxY = h - 78;
+      // Clamp bottom overflow upward above the bottom Explode/Shader dock
+      let maxY = h - 122;
       for (let i = list.length - 1; i >= 0; i -= 1) {
         if (list[i].ly > maxY) {
           list[i].ly = maxY;
@@ -864,8 +878,9 @@ export function mountDougongAtlas(container, options = {}) {
       for (const node of list) {
         const { entry, sx, sy, ly, isSelected } = node;
         const { el, pathEl, dotEl } = entry;
-        const elbowX = isLeft ? Math.max(24, sx - 38) : Math.min(w - 24, sx + 38);
-        const labelX = isLeft ? Math.max(16, elbowX - 10) : Math.min(w - 16, elbowX + 10);
+        const margin = Math.min(148, w * 0.22);
+        const elbowX = isLeft ? Math.max(margin + 10, sx - 32) : Math.min(w - margin - 10, sx + 32);
+        const labelX = isLeft ? Math.max(margin, elbowX - 10) : Math.min(w - margin, elbowX + 10);
 
         el.hidden = false;
         el.dataset.align = isLeft ? 'left' : 'right';
@@ -1167,6 +1182,18 @@ export function mountDougongAtlas(container, options = {}) {
     getSelected: () => itemsById[selectedId] || null,
     getAssembly: () => assemblyMode,
     getMaterialMode: () => materialMode,
+    getLanguage: () => lang,
+    setLanguage(nextLang) {
+      lang = nextLang === 'en' ? 'en' : 'zh';
+      rebuildOverlayLabels();
+      options.onLanguageChange?.(lang);
+    },
+    renderFrameToCanvas() {
+      if (!renderer) return null;
+      controls?.update();
+      renderer.render(scene, camera);
+      return renderer.domElement;
+    },
     destroy() {
       destroyed = true;
       if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);

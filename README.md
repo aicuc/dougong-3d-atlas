@@ -1,86 +1,78 @@
+<div align="center">
+
 # 观构 GuanGou · 3D 东方古建木构「斗拱 · 榫卯 · 屋顶规制」爆炸拆解图谱
+### GuanGou — Interactive 3D Chinese Ancient Timber Architecture, Dougong Bracket & Mortise-Tenon Exploded Atlas
 
-**GuanGou — Interactive 3D Chinese Ancient Timber Architecture, Dougong Bracket & Mortise-Tenon Exploded Atlas**
+[**🇺🇸 English Documentation**](./README.en.md) · [**🇨🇳 简体中文文档**](./README.md) · [**🌐 在线 3D 交互展厅 (Live Demo)**](https://aicuc.github.io/dougong-3d-atlas/) · [**🧩 Web Component 嵌入示例**](https://aicuc.github.io/dougong-3d-atlas/examples/embed-demo.html)
 
-[![CI](https://github.com/aicuc/dougong-3d-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/aicuc/dougong-3d-atlas/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-dfb160.svg)](./LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-6ca89a.svg)](./package.json)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-aicuc.github.io-c83e2b.svg)](https://aicuc.github.io/dougong-3d-atlas/)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-aicuc.github.io-c83e2b?style=for-the-badge)](https://aicuc.github.io/dougong-3d-atlas/)
+[![GitHub Stars](https://img.shields.io/github/stars/aicuc/dougong-3d-atlas?style=for-the-badge&logo=github&color=dfb160)](https://github.com/aicuc/dougong-3d-atlas/stargazers)
+[![Web Component](https://img.shields.io/badge/Web_Component-%3Cdougong--3d--atlas%3E-6ca89a?style=for-the-badge&logo=threedotjs&logoColor=white)](./examples/embed-demo.html)
+[![CI](https://img.shields.io/github/actions/workflow/status/aicuc/dougong-3d-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/dougong-3d-atlas/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f3ead8?style=for-the-badge)](./LICENSE)
 
-> **在线互动展厅 (Live Demo)**：**https://aicuc.github.io/dougong-3d-atlas/**  
-> **Web Component 嵌入示例**：**https://aicuc.github.io/dougong-3d-atlas/examples/embed-demo.html**
+**以北宋李诫《营造法式》(1103 AD) 与清工部《工程做法则例》(1734 AD) 为学术蓝本，零外部运行时依赖的 Three.js WebGL 三维木构拆解图谱与可安装 `<dougong-3d-atlas>` 组件库**  
+*Zero-runtime-dependency Three.js 3D interactive exploded atlas of nail-free Chinese timber brackets (Dougong), mortise-tenon joinery (Sunmao), and imperial roofs — with live EN/ZH i18n (`?lang=en`), studio poster export, and reusable Web Component.*
 
-![观构 GuanGou 3D 古建木构爆炸图谱预览](./assets/preview.svg)
-
----
-
-## 🏯 为什么做「观构 GuanGou」？(Why GuanGou?)
-
-每逢 `#今年雪落故宫终于来了#`、`#大同古城落雪氛围感拉满#`、`#山西古建后劲太大了#` 登上热搜，无数游客站在五台山佛光寺、应县木塔、太原晋祠、大同善化寺/华严寺与北京故宫的飞檐之下仰头惊叹——却往往面对层层叠叠的木块与神兽一头雾水：
-
-- **不用一根铁钉、不灌一滴胶水**，几百吨重的琉璃瓦屋顶是怎么靠木头悬挑出四米深檐、硬扛 8 级强震千年不倒的？
-- 什么是**「下昂」**？为什么说它是 1000 年前的**木构跷跷板大杠杆**？
-- 怎么 **3 秒一眼分清唐辽宋古建与明清古建**？庑殿顶和九脊歇山顶怎么一眼辨认？
-- 故宫太和殿屋脊上的小神兽按什么顺序排队？天下孤例第十兽**「行什」**长什么样、底下藏着什么防水机关？
-
-**观构 (GuanGou)** 以北宋李诫《营造法式》(1103) 与清工部《工程做法则例》(1734) 为学术蓝本，打造**零外部运行时依赖**的博物馆级 Three.js WebGL 三维拆解舞台与可安装 `<dougong-3d-atlas>` Web Component 组件库。
+</div>
 
 ---
 
-## ✨ 核心特性 (Key Features)
+## 📸 实机 3D 渲染预览 · Live WebGL Preview
 
-### 1. 三大可切换 3D 精密木构总成 (`src/scene/`)
-- **总成壹 · 五铺作双抄双下昂斗拱总成 (Tang-Song Dougong Bracket Set)**  
-  完整构建 `檐柱(梭柱卷杀)` → `栌斗(十字卯口·内凹斗欹)` → `第一/二跳华栱` → `泥道栱/瓜子栱/慢栱` → `交互斗/散斗/齐心斗(带暗销)` → `双下昂(批竹昂嘴斜向跷跷板杠杆 + 草栿配重)` → `蚂蚱耍头` → `令栱 & 替木` → `橑檐槫、圆檐椽与方飞椽瓦口` 共 **16 层咬合构件**。
-- **总成贰 · 中国古建五大屋顶规制与屋脊十神兽 (Imperial Roof Hierarchy & Ten Beasts)**  
-  实时切换对比 `重檐庑殿顶`、`九脊歇山顶`、`悬山顶`、`硬山顶`、`攒尖顶` 五大三维屋盖，爆炸拆解揭开瓦面底下的宋代 **「举折」凹曲梁架**、山面 **博风板悬鱼**，以及可逐尊点击的 **正脊鸱吻 + 骑凤仙人 + 龙凤狮天马海马狻猊押鱼獬豸斗牛行什**。
-- **总成叁 · 经典榫卯咬合实验室 (Mortise & Tenon Interlock Lab)**  
-  微距工作台级三维阴阳咬合：`燕尾榫`（梯形抗拉自锁）、`粽角榫`（三面 45° 格肩藏纹）、`透榫与楔钉榫`（钩头搭掌一楔锁梁）、`抱肩榫`（内弧肩揽圆柱）、`穿带榫`（顺应四季干缩防裂）、`管脚榫与覆盆柱础`（浮放摇摆隔震耗能）。
+![观构 GuanGou 3D 斗拱爆炸拆解、瑞雪落檐与宋清规制卷宗实机预览](./assets/preview.png)
 
-### 2. 0%–100% 爆炸拆解滑块 & `▶ 逐层营造演示`
-- 拖动 **爆炸拆解滑块 (`0%–100%`)**，所有木构部件沿真实榫卯插拔向量平滑分离，并自动浮现**金色虚线卯口对位导引线**；
-- 点击 **`▶ 逐层营造演示`**，从立柱安放栌斗开始自下而上逐层落榫拼装，同步播报《营造法式》工序注解。
-
-### 3. 四维营造渲染模式 + `❄️ 瑞雪落檐`
-| 模式 ID | 名称 | 视觉与教学用途 |
-| --- | --- | --- |
-| `timber` | **楠木原构** | 程序化金丝楠木顺纹肌理 + 故宫朱漆檐柱 + 青灰筒瓦 |
-| `palace` | **琉璃宫檐** | 紫禁城朱红大漆 + 青绿彩画 + 皇家黄琉璃瓦高光 |
-| `ink-line` | **营造墨线** | 复刻北宋《营造法式》雕版宣纸墨线图谱 + 朱砂印批高亮 |
-| `load-xray` | **力学透视** | 半透明琥珀透视木骨 + **金色屋盖重力与地震传力流向脉冲** |
-| `❄️ 瑞雪落檐` | **落雪氛围开关** | 3D 飘雪粒子系统 + 飞檐覆雪层 + 清冷月白轮廓光 |
-
-### 4. 48 项宋清规制结构化知识库 & `🏯 营造大匠识构测验`
-- 收录 **48 项**构件、屋顶、瑞兽、榫卯与七大传世木构名殿（`五台山佛光寺东大殿`、`南禅寺大殿`、`应县木塔`、`太原晋祠圣母殿`、`大同善化寺`、`大同华严寺`、`北京故宫太和殿`）。
-- 每项均附 **宋《营造法式》vs 清《工程做法》双语定名**、**材分模数规格**、**结构力学角色** 与 **「去山西/故宫现场一眼认出口诀」**。
-- 内置 **营造大匠识构测验**，隐藏标签后在爆炸三维模型上盲点寻构，实时计分与连对火焰统计。
+> 💡 **直达体验链接**：  
+> - 🇨🇳 中文半剖落雪模式：[`https://aicuc.github.io/dougong-3d-atlas/?explode=45&snow=true`](https://aicuc.github.io/dougong-3d-atlas/?explode=45&snow=true)  
+> - 🇺🇸 English Joinery View (`?lang=en`)：[`https://aicuc.github.io/dougong-3d-atlas/?lang=en&explode=45`](https://aicuc.github.io/dougong-3d-atlas/?lang=en&explode=45)
 
 ---
 
-## 🚀 快速启动 (Quick Start)
+## 🏯 为什么做「观构 GuanGou」？
 
-本项目 **零外部 npm 运行时依赖**（内置 Three.js ES Module 与完整静态服务脚本），克隆后即可直接运行：
+每逢 `#今年雪落故宫终于来了#`、`#大同古城落雪氛围感拉满#`、`#山西古建后劲太大了#` 刷屏，无数游客站在五台山佛光寺、应县木塔、太原晋祠、大同善化寺/华严寺与北京故宫太和殿飞檐下仰头惊叹——却苦于没有直观工具看懂层叠交错的木块与神兽：
+
+1. **不用一根铁钉、不施一滴胶水**，数百吨琉璃瓦屋盖如何靠木块层层咬合挑出 4 米深檐、硬扛 8 级强震千年不倒？
+2. 什么是 **「下昂」**？为什么它是 1000 年前的 **斜向跷跷板大杠杆**？
+3. 怎么 **3 秒一眼分清唐辽宋真古建与明清重修古建**？重檐庑殿顶和九脊歇山顶怎么一眼辨认？
+4. 故宫屋脊神兽为何按单数排队？唯太和殿独有的第十兽 **「行什」** 底下藏着什么防水防雷机关？
+
+---
+
+## ✨ v1.1.0 旗舰特性 · Flagship Features
+
+- 🪵 **三大可切换 3D 精密木构总成 (`src/scene/`)**：
+  1. **五铺作双抄双下昂斗拱总成 (`dougong`)**：精雕 `檐柱卷杀` → `栌斗(十字卯口·内凹斗欹)` → `第一/二跳华栱` → `泥道栱/瓜子栱/慢栱` → `交互斗/散斗/齐心斗(带暗销)` → `双下昂(批竹昂嘴杠杆 + 草栿配重)` → `蚂蚱耍头` → `令栱 & 替木` → `橑檐槫与圆檐椽/方飞椽瓦口` 共 **16 层咬合木件**。
+  2. **五大屋顶规制与屋脊十神兽 (`roof`)**：实时切换 `重檐庑殿顶`、`九脊歇山顶`、`悬山顶`、`硬山顶`、`攒尖顶`，爆炸拆解揭开瓦下 **宋代「举折」凹曲梁架**、山面 **博风板悬鱼**，及可逐尊点击的 **正脊鸱吻 + 骑凤仙人 + 十走兽（含孤例行什）**。
+  3. **经典榫卯咬合实验室 (`joint`)**：微距工作台拆解 `燕尾榫`、`粽角榫`、`透榫与楔钉榫`、`抱肩榫`、`穿带榫`、`管脚榫与柱础摇摆隔震`。
+- 💥 **`0%–100%` 爆炸拆解滑块 & `▶ 逐层营造演示`**：沿真实榫卯插拔向量平滑拆解并绘制金色虚线卯口导引线；支持自下而上逐层落榫拼装播报。
+- 🎨 **四维营造渲染模式 + `❄️ 瑞雪落檐`**：`楠木原构 (timber)`、`琉璃宫檐 (palace)`、`营造墨线 (ink-line 宋代雕版宣纸蓝图)`、`力学透视 (load-xray 重力与地震流向脉冲)` 一键切换，搭配 3D 飘雪与覆雪飞檐。
+- 🌐 **中英双语实时互译 (`?lang=en` / `?lang=zh`)**：全站 UI、3D 引线标签、现场热搜速答、48 项构件力学与识构口诀原生中英双语。
+- 📸 **一键导出 2x 宣纸/大漆古建海报 (`PNG`) & 零代码贡献向导 (`➕ 贡献构件`)**：内置海报合成器与社区榫卯/古建 JSON 生成器，一键复制、Fork 编辑或生成预填 GitHub Issue。
+
+---
+
+## 🍴 为什么值得 Fork 本项目？（5 分钟扩展全球木构体系！）
+
+`dougong-3d-atlas` 采用纯粹的模块化三维参数几何 (`src/scene/timber-assemblies.js`) 与零耦合 JSON/ESModule 数据集 (`src/data/`)，非常适合木工爱好者、建筑系师生与图形学开发者直接 Fork 改造：
+
+1. **新增日本传统木构继手 / 仕口 (Japanese Kigumi Joinery)**：在 `src/data/roofs-joints-landmarks.js` 与 `buildJointAssembly()` 中用 20 行 `ExtrudeGeometry` 即可加入 **金轮继 (`Kanawa-Tsugi`)**、**追挂大栓继 (`Okkake-Daisen-Tsugi`)** 或 **大阪城千鸟破风**！
+2. **新增欧洲中世纪木桁架 (European Hammerbeam & Timber Framing)**：对比东方抬梁/穿斗式与威斯敏斯特大厅式悬臂锤梁屋架 (`Hammerbeam Roof`) 的传力差异。
+3. **共建中国古建数字巡礼地图**：无需写一行 3D 代码——直接点击应用顶部 **`➕ 贡献构件`** 填写新古建地标（如万荣飞云楼、正定隆兴寺摩尼殿、宁波保国寺），一键提交 PR！
+
+👉 详见 **[CONTRIBUTING.md](./CONTRIBUTING.md)**。
+
+---
+
+## 🧩 作为 Web Component 或数据包安装使用
 
 ```bash
-git clone https://github.com/aicuc/dougong-3d-atlas.git
-cd dougong-3d-atlas
-
-# 启动本地零依赖开发服务器 (默认 http://127.0.0.1:4173/)
-npm run dev
-
-# 重新导出结构化 JSON 数据集 (data/dougong-atlas.json)
-npm run build:data
-
-# 执行 HTML/ESModule 引用完整性与语法校验 + Node 自动化测试套件
-npm run check
-npm test
+# 直接从 GitHub 或 npm 安装（零外部运行时依赖）
+npm install github:aicuc/dougong-3d-atlas
+# 或发布后：npm install guangou-dougong-3d-atlas
 ```
 
----
-
-## 🧩 作为 Web Component 或 SDK 嵌入使用 (Library & SDK Usage)
-
-### 1. `<dougong-3d-atlas>` 自定义元素嵌入
+### 1. 嵌入 `<dougong-3d-atlas>` 自定义元素（支持 HTML / React / Vue / Svelte / Astro）
 
 ```html
 <script type="module">
@@ -91,53 +83,59 @@ npm test
   assembly="dougong"
   component="DG-XIAANG-1"
   material="timber"
-  explode="0.35"
+  explode="0.45"
+  lang="zh"
   snow="true"
   controls="true"
-  style="height: 640px;"
+  style="width: 100%; height: 640px;"
 ></dougong-3d-atlas>
 ```
 
-### 2. 纯 JavaScript 宋清古建数据 SDK（Node / 浏览器通用）
+### 2. 调用纯 JS 宋清古建数据 SDK（Node.js / Edge / 浏览器通用）
 
 ```js
-import {
-  getComponent,
-  searchAtlas,
-  getSongQingMapping,
-} from 'guangou-dougong-3d-atlas/data';
+import { getComponent, searchAtlas, localizeItem } from 'guangou-dougong-3d-atlas/data';
 
-// 查询构件与宋清称谓对照
 const ang = getComponent('DG-XIAANG-1');
 console.log(ang.songTerm, '->', ang.qingTerm);
 // => "下昂（批竹昂 · 真昂杠杆）" -> "头昂（多退化为象鼻假昂）"
 
-// 自然语言反向检索游客现场高频问题
-const hits = searchAtlas('不用铁钉怎么抗震');
-console.log(hits.map((h) => h.name));
+console.log(localizeItem(ang, 'en').mechanicsRole);
+console.log(searchAtlas('不用铁钉怎么抗震').map((i) => i.name));
 ```
 
 ---
 
-## 📜 宋《营造法式》vs 清《工程做法》速查精要
+## 🚀 本地开发与验证 · Local Development
 
-| 维度 | 宋《营造法式》(1103) | 清《工程做法则例》(1734) | 现场 3 秒断代口诀 |
+```bash
+git clone https://github.com/aicuc/dougong-3d-atlas.git
+cd dougong-3d-atlas
+
+npm run dev          # 启动零依赖静态开发服务器 (http://127.0.0.1:4173/)
+npm run build:data   # 生成最新结构化数据包 data/dougong-atlas.json
+npm run check        # 校验 HTML 引用、importmap、ESM 相对导入与 JS 语法
+npm test             # 运行全部 Node 单元测试（含无头 Three.js 三维几何包围盒验证）
+npm pack --dry-run   # 校验 npm 发布包内容
+```
+
+---
+
+## 🌌 开放交互式 3D 与可视化图谱矩阵 · Open Visual Atlas Ecosystem
+
+欢迎探索并 Star 同系列 **零依赖、可嵌入、高审美** 开源交互图谱项目：
+
+| 项目名称 | 领域与核心解决痛点 | 在线体验 (Live Demo) | 开源仓库 (GitHub) |
 | --- | --- | --- | --- |
-| **等级单位** | 铺作（四铺作～八铺作） | 踩（三踩～十一踩） | 宋数出跳加三，清数横拱拽列 |
-| **模数基准** | 材分八等（1材 = 15分×10分） | 斗口十一等（1斗口 = 10分） | 900年前的标准化装配式木构 DNA |
-| **斗拱体量** | 雄大，高占柱高 **1/3 ～ 1/2** | 纤密，缩小至柱高 **1/5 ～ 1/6** | 大如巨伞是唐宋，密如项链是明清 |
-| **核心称谓** | 栌斗 · 华栱 · 下昂 · 慢栱 · 槫 | 坐斗 · 翘 · 昂 · 万栱 · 檩 | 看栌斗底面：凹弧为宋，直斜为清 |
+| **观构 GuanGou** (`dougong-3d-atlas`) | 🏯 **中国古建斗拱 · 榫卯咬合 · 五大屋顶十走兽** 3D 爆炸拆解与无钉抗震图谱 | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **观穴 GuanXue** (`3d-acupoint-atlas`) | 🪡 **3D 东方人体十四经脉 · 361 穴位 ·《人纪》骨度取穴标尺** 交互图谱 | [Live Demo](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **破门 PoMen** (`ev-escape-atlas`) | 🚗 **新能源车断电机械应急开门 · 逃生拉手位置与破窗自救** 3D 速查图谱 | [Live Demo](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **透壁 TouBi** (`home-xray-lab`) | 🏠 **家装墙体隐蔽水电管线 · 承重墙打孔避坑与龙骨探测** 3D 透视实验室 | [Live Demo](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **辨药 BianYao** (`otc-conflict-radar`) | 💊 **家庭常备感冒药 / 退烧药重复成分叠加与混吃冲突** 交互避险雷达 | [Live Demo](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 
-## 🏛️ 文化遗产与学术说明 (Architectural Heritage Note)
+## 🏛️ 学术说明与开源协议 · Heritage Note & License
 
-- 本项目三维几何比例、材分模数与构件定名参考梁思成《营造法式注释》《图像中国建筑史》、陈明达《营造法式大木作制度研究》及潘谷西《中国建筑史》公开学术成果，面向古建科普、博物馆数字导览与美学教育。
-- 欢迎古建爱好者、文博机构与前端开发者提交 Issue / PR 共同扩展更多地方做法（如江南香山帮如意斗拱、辽金斜拱专项等）。
-
----
-
-## 📄 开源协议 (License)
-
-- 源代码与原创古建知识库遵循 **[MIT License](./LICENSE)** 开源。
-- 内置渲染引擎 `Three.js` 遵循 **[MIT License](./licenses/THREE-LICENSE.txt)**。
+- **学术说明**：三维比例、材分模数与构件定名参考李诫《营造法式》、梁思成《营造法式注释》《图像中国建筑史》、陈明达《营造法式大木作制度研究》公开文献，仅供建筑遗产科普与数字可视化展示，不作为施工结构计算图纸。
+- **开源协议**：代码与原创数据集遵循 **[MIT License](./LICENSE)**；内置 `Three.js` 引擎遵循 **[MIT License](./licenses/THREE-LICENSE.txt)**。如果本项目对你有启发，欢迎点亮右上角 **⭐ Star** 支持！

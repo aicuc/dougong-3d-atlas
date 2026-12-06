@@ -11,6 +11,23 @@ import {
   SONG_QING_GLOSSARY,
   FIELD_QA_PRESETS,
 } from './roofs-joints-landmarks.js';
+import {
+  SUPPORTED_LANGS,
+  UI_STRINGS,
+  DOUGONG_QUICK_CHIPS,
+  VARIANT_LABELS_EN,
+  FIELD_QA_EN,
+  localizeItem,
+} from './i18n.js';
+
+export {
+  SUPPORTED_LANGS,
+  UI_STRINGS,
+  DOUGONG_QUICK_CHIPS,
+  VARIANT_LABELS_EN,
+  FIELD_QA_EN,
+  localizeItem,
+};
 
 export const categories = CATEGORIES;
 export const caiFenGrades = CAI_FEN_GRADES;
@@ -93,7 +110,8 @@ export function matchAtlasItemRank(item, rawQuery) {
     }
   }
 
-  // Natural-language reverse Q&A token matching (e.g. "怎么分唐代和明清", "屋脊小动物", "不用铁钉怎么抗震")
+  // Natural-language reverse Q&A token matching (Chinese + English queries like "earthquake", "dovetail", "seesaw")
+  const enLoc = localizeItem(item, 'en');
   const fullCorpus = normalizeText(
     [
       item.mechanicsRole,
@@ -101,6 +119,8 @@ export function matchAtlasItemRank(item, rawQuery) {
       item.spottingTip,
       item.dynastyNote,
       item.caiFenSpec,
+      enLoc?.mechanicsRole || '',
+      enLoc?.spottingTip || '',
       ...(item.keywords || []),
     ].join(' ')
   );
@@ -184,21 +204,43 @@ export function getAssemblyItems(assemblyName = 'dougong', { includeLandmarks = 
 /**
  * Build a curated quiz question pool for the 3D stage.
  */
-export function getQuizPool(assemblyName = 'all') {
+export function getQuizPool(assemblyName = 'all', lang = 'zh') {
   const pool = atlasItems.filter(
     (item) => item.category !== 'landmark' && (assemblyName === 'all' || item.assembly === assemblyName)
   );
-  return pool.map((item) => ({
-    id: item.id,
-    name: item.name,
-    assembly: item.assembly,
-    subVariant: item.subVariant,
-    prompt: buildQuizPrompt(item),
-    hint: item.spottingTip,
-  }));
+  return pool.map((item) => {
+    const loc = localizeItem(item, lang);
+    return {
+      id: item.id,
+      name: lang === 'en' ? item.enName : item.name,
+      assembly: item.assembly,
+      subVariant: item.subVariant,
+      prompt: buildQuizPrompt(item, lang),
+      hint: loc.spottingTip,
+    };
+  });
 }
 
-function buildQuizPrompt(item) {
+function buildQuizPrompt(item, lang = 'zh') {
+  if (lang === 'en') {
+    const enPrompts = {
+      'DG-LUDOU': 'Click the master load-bearing cap block at the base of the Dougong: [Cap Block / Ludou]!',
+      'DG-XIAANG-1': 'Click the inclined Class-1 seesaw cantilever lever: [1st Slanted Lever / Xia\'ang]!',
+      'DG-XIAANG-2': 'Click the upper parallel diagonal lever propping up 4m eaves: [2nd Xia\'ang]!',
+      'DG-HUAGONG-1': 'Click the 1st longitudinal bow-shaped cantilever jutting out of Ludou: [1st Huagong]!',
+      'DG-MANGONG': 'Click the widest eagle-wing horizontal spreader beam: [Mangong / Wangong]!',
+      'DG-SHUATOU': 'Click the locust-head horizontal nose clamping above the Xia\'ang beaks: [Shuatou]!',
+      'DG-LIAOYAN': 'Click the outermost round eave purlin & upturned flying rafters: [Liaoyantuan]!',
+      'RB-CHIWEN': 'Click the giant dragon-fish finial swallowing the ends of the main ridge: [Chiwen]!',
+      'RB-XIANREN': 'Click the vanguard figurine sealing the corner-tip iron bolt: [Immortal Riding Phoenix]!',
+      'RB-XINGSHI': 'Click the 10th winged thunder-monkey unique to Forbidden City Taihedian: [Xingshi]!',
+      'MT-YANWEI': 'Click the self-tightening flared trapezoidal tension tenon: [Dovetail / Yanweisun]!',
+      'MT-ZONGJIAO': 'Click the 3-way 45° corner joint hiding all end-grain: [Zongjiao Miter]!',
+      'MT-GUANJIAO': 'Click the seismic rocking column-foot stub tenon: [Guanjiaosun]!',
+    };
+    if (enPrompts[item.id]) return enPrompts[item.id];
+    return `Locate and click [${item.enName}] (${item.name}) on the exploded 3D timber assembly!`;
+  }
   const customPrompts = {
     'DG-LUDOU': '请点击整朵斗拱最底部的万钧受力总枢纽【栌斗（清称坐斗）】！',
     'DG-XIAANG-1': '请点击起斜向跷跷板杠杆挑檐作用的【第一层下昂】！',

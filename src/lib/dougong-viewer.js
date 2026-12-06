@@ -188,6 +188,7 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
       'view',
       'explode',
       'snow',
+      'lang',
       'labels',
       'lines',
       'auto-rotate',
@@ -248,6 +249,10 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
     else if (name === 'view' && CAMERA_VIEWS.includes(newVal)) this._atlas.setView(newVal);
     else if (name === 'explode') this._atlas.setExplode(parseExplodeAttr(newVal, 0.28));
     else if (name === 'snow') this._atlas.setSnowEnabled(newVal === 'true' || newVal === '');
+    else if (name === 'lang') {
+      this._atlas.setLanguage(newVal === 'en' ? 'en' : 'zh');
+      this._syncHudLabels();
+    }
     else if (name === 'labels') this._atlas.setShowLabels(newVal !== 'false');
     else if (name === 'lines') this._atlas.setShowLines(newVal !== 'false');
     else if (name === 'auto-rotate') this._atlas.setAutoRotate(newVal === 'true' || newVal === '');
@@ -259,6 +264,21 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
     if (hud) hud.hidden = this.getAttribute('controls') === 'false';
   }
 
+  _syncHudLabels() {
+    if (!this.shadowRoot) return;
+    const isEn = this.getAttribute('lang') === 'en';
+    const mapAsm = isEn ? { dougong: 'Dougong', roof: 'Roofs', joint: 'Joinery' } : { dougong: '斗拱', roof: '屋顶', joint: '榫卯' };
+    const mapMat = isEn
+      ? { timber: 'Timber', palace: 'Glaze', 'ink-line': 'Ink', 'load-xray': 'X-Ray' }
+      : { timber: '楠木', palace: '琉璃', 'ink-line': '墨线', 'load-xray': '力学' };
+    this.shadowRoot.querySelectorAll('[data-asm]').forEach((b) => {
+      b.textContent = mapAsm[b.dataset.asm] || b.dataset.asm;
+    });
+    this.shadowRoot.querySelectorAll('[data-mat]').forEach((b) => {
+      b.textContent = mapMat[b.dataset.mat] || b.dataset.mat;
+    });
+  }
+
   _mount() {
     const q = (id) => this.shadowRoot.getElementById(id);
     const initExplode = parseExplodeAttr(this.getAttribute('explode'), 0.28);
@@ -267,12 +287,14 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
     const explodePct = q('hudPct');
 
     this._syncHudVisibility();
+    this._syncHudLabels();
     this._atlas = mountDougongAtlas(q('canvas'), {
       assembly: this.getAttribute('assembly') || 'dougong',
       componentId: this.getAttribute('component') || 'DG-XIAANG-1',
       material: this.getAttribute('material') || 'timber',
       view: this.getAttribute('view') || 'iso',
       explode: initExplode,
+      lang: this.getAttribute('lang') === 'en' ? 'en' : 'zh',
       snow: this.getAttribute('snow') === 'true' || this.getAttribute('snow') === '',
       showLabels: this.getAttribute('labels') !== 'false',
       showLines: this.getAttribute('lines') !== 'false',
@@ -348,6 +370,10 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
 
   setSnow(enabled) {
     this._atlas?.setSnowEnabled(enabled);
+  }
+
+  setLanguage(lang) {
+    this.setAttribute('lang', lang === 'en' ? 'en' : 'zh');
   }
 
   playBuild() {

@@ -21,6 +21,8 @@ import {
   getSongQingMapping,
   getAssemblyItems,
   getQuizPool,
+  UI_STRINGS,
+  localizeItem,
 } from '../src/data/index.js';
 import {
   buildDougongAssembly,
@@ -45,11 +47,20 @@ test('repository layout contains all required flagship project files', () => {
     'package.json',
     'LICENSE',
     'README.md',
+    'README.en.md',
+    'CONTRIBUTING.md',
+    'SECURITY.md',
+    'CHANGELOG.md',
     '.nojekyll',
     '.gitignore',
     '.editorconfig',
     '.github/workflows/ci.yml',
+    '.github/workflows/npm-publish.yml',
+    '.github/PULL_REQUEST_TEMPLATE.md',
+    '.github/ISSUE_TEMPLATE/add_component.md',
+    '.github/ISSUE_TEMPLATE/bug_report.md',
     'assets/preview.svg',
+    'assets/preview.png',
     'licenses/THREE-LICENSE.txt',
     'src/main.js',
     'src/styles/main.css',
@@ -57,6 +68,7 @@ test('repository layout contains all required flagship project files', () => {
     'src/vendor/OrbitControls.js',
     'src/data/dougong-parts.js',
     'src/data/roofs-joints-landmarks.js',
+    'src/data/i18n.js',
     'src/data/index.js',
     'src/scene/timber-assemblies.js',
     'src/scene/dougong-scene.js',
@@ -191,4 +203,32 @@ test('public library entry exports SSR-safe Web Component and scene constants', 
   assert.equal(typeof mountDougongAtlas, 'function');
   assert.equal(typeof Dougong3DAtlasElement, 'function');
   assert.equal(registerDougongViewer('dougong-3d-atlas'), 'dougong-3d-atlas');
+});
+
+test('v1.1.0 bilingual EN/ZH i18n, Retina WebGL preview.png, and OpenGraph social tags are valid', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
+  assert.equal(pkg.version, '1.1.0');
+
+  const previewStat = fs.statSync(path.join(ROOT_DIR, 'assets', 'preview.png'));
+  assert.ok(previewStat.size > 80000, `Expected assets/preview.png > 80KB, got ${previewStat.size}`);
+
+  const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  assert.match(html, /property="og:image"\s+content="https:\/\/aicuc\.github\.io\/dougong-3d-atlas\/assets\/preview\.png"/);
+  assert.match(html, /name="twitter:card"\s+content="summary_large_image"/);
+
+  assert.ok(UI_STRINGS.zh && UI_STRINGS.en);
+  for (const item of atlasItems) {
+    const enItem = localizeItem(item, 'en');
+    assert.ok(enItem.mechanicsRole.length > 20, `Missing English mechanicsRole on ${item.id}`);
+    assert.ok(enItem.spottingTip.length > 20, `Missing English spottingTip on ${item.id}`);
+  }
+
+  for (const enQuery of ['earthquake', 'dovetail', 'seesaw', 'pagoda']) {
+    const hits = searchAtlas(enQuery);
+    assert.ok(hits.length > 0, `Expected English searchAtlas("${enQuery}") to find matches`);
+  }
+
+  const enQuiz = getQuizPool('dougong', 'en');
+  assert.equal(enQuiz.length, 16);
+  assert.match(enQuiz[0].prompt, /Click|Locate/);
 });

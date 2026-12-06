@@ -1,7 +1,7 @@
 {
   "schema": "https://aicuc.github.io/dougong-3d-atlas/schema/v1",
   "name": "guangou-dougong-3d-atlas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "heritageNote": "Educational architectural heritage & structural visualization based on Li Jie’s Song Dynasty Yingzao Fashi (1103 AD) and Qing Gongcheng Zuofa Zeli (1734 AD). Not for structural engineering construction blueprints.",
   "counts": {
     "categories": 5,
@@ -245,6 +245,13 @@
       "mortiseDetail": "柱顶中央留馒头榫直插栌斗底面卯眼，柱侧开燕尾卯口咬合阑额，柱根留管脚榫落入覆盆石础。",
       "spottingTip": "去山西看唐宋古殿，蹲在墙角顺着柱列瞄一眼：柱子不是死板垂直的！柱顶微微圆润收细（卷杀），外檐柱略向殿心倾斜（侧脚），越看越像有呼吸的生命体。",
       "dynastyNote": "唐辽宋盛行梭柱卷杀与明显侧脚生起（如佛光寺、晋祠）；明清改为上下等粗直圆柱，取消生起。",
+      "en": {
+        "tierLabel": "Tier 1 · Entasis Column & Plinth",
+        "songTerm": "Yanzhu (Entasis Taper & Inward Tilt)",
+        "qingTerm": "Yanzhu (Straight Cylindrical Column)",
+        "mechanicsRole": "Transfers tens of tons of roof dead-load from the Ludou cap block to the stone plinth. Song columns tilt ~1% inward (Cejiao) and rise toward the corners (Shengqi), locking the frame inward and self-centering after seismic sway.",
+        "spottingTip": "Sight along the corner colonnade of a Tang or Song hall in Shanxi: the columns are not rigidly vertical—their tops taper gracefully (Juansha) and lean subtly toward the hall center!"
+      },
       "keywords": [
         "檐柱",
         "卷杀",
@@ -286,6 +293,13 @@
       "mortiseDetail": "顶部开深8分的“十字卯口”承接华栱与泥道栱正交咬合；底部中心开暗卯套住檐柱馒头榫，抗扭防滑。",
       "spottingTip": "抬头先找柱头正上方那只最大、最厚的方形木块就是栌斗！秘诀：看它下半截斜面（斗欹）——向内柔美凹弧的是唐辽宋古物，直愣愣像切豆腐斜面的多是明清重修。",
       "dynastyNote": "唐宋栌斗硕大雄浑，斗欹呈优美内凹曲线（锼出弧线）；明清称“坐斗”，体量骤缩且斗欹拉直。",
+      "en": {
+        "tierLabel": "Tier 2 · Master Bearing Cap Block",
+        "songTerm": "Ludou (Concave-Curved Base Block)",
+        "qingTerm": "Zuodou / Dadou (Straight-Chamfered Seat)",
+        "mechanicsRole": "The master load-collecting hub at the base of the entire Dougong cluster! Every cantilever arm, transverse Gong, and diagonal Xia'ang channels roof gravity and shear forces down into this single block.",
+        "spottingTip": "Find the largest square wooden bowl sitting directly atop the column. Pro tip: check its lower sloped belly—a scooped inward curve signals Tang/Song heritage; a flat 45° bevel indicates Ming/Qing!"
+      },
       "keywords": [
         "栌斗",
         "坐斗",
@@ -326,6 +340,13 @@
       "mortiseDetail": "中央下方开半槽落入栌斗纵向卯口，中央上方开十字半槽与泥道栱上下正交“咬十字”自锁。",
       "spottingTip": "站在大殿正面仰望，凡是“迎着你鼻尖方向捅出来”的弓形短木，宋代统称【华栱】（一跳叫一抄），清代改叫【翘】！数它捅出来几层，就知道是几跳几铺作。",
       "dynastyNote": "《营造法式》规定华栱用足材（高21分）以增强抗剪截面；“双抄”即两层华栱连续出跳。",
+      "en": {
+        "tierLabel": "Tier 3 · 1st Longitudinal Cantilever",
+        "songTerm": "1st Jump Huagong / Chaogong (Full-Cai)",
+        "qingTerm": "Touqiao (1st Qiao Arm)",
+        "mechanicsRole": "First double-ended cantilever beam projecting perpendicular to the wall plane (\"One Chao\"). Shifts the roof support outward by one modular jump (30 fen) while halving interior beam bending span.",
+        "spottingTip": "Stand facing the hall facade: every bow-shaped short timber jutting straight toward your nose is a Song \"Huagong\" (or Qing \"Qiao\"). Count how many tiers jut forward to read the bracket rank!"
+      },
       "keywords": [
         "华栱",
         "抄栱",
@@ -366,6 +387,13 @@
       "mortiseDetail": "正中底部刻半槽骑跨于第一跳华栱之上，两端留升口与暗销孔承托散斗。",
       "spottingTip": "紧贴着墙面左右横开、直接插在栌斗里的那根横木就是泥道栱（因为古时两端之间常抹泥墙封护防鸟雀，故名“泥道”）。",
       "dynastyNote": "宋称泥道栱，清代因位于柱中线（正心缝）改称“正心瓜栱”。",
+      "en": {
+        "tierLabel": "Tier 3 · Wall-Plane Transverse Lock",
+        "songTerm": "Nidaogong (Wall-Plane Gong)",
+        "qingTerm": "Zhengxin Guagong (Axis Short Gong)",
+        "mechanicsRole": "Spans horizontally along the wall axis inside the Ludou cap block, locking at 90° with the 1st Huagong cantilever to prevent lateral roll while supporting upper wall beams.",
+        "spottingTip": "Look right above the Ludou cap block flush with the wall plane: the first horizontal bow-shaped arm stretching left and right is the Nidaogong!"
+      },
       "keywords": [
         "泥道栱",
         "正心瓜栱",
@@ -403,6 +431,13 @@
       "mortiseDetail": "底面设暗销眼扣住华栱跳头升口，顶面开纵横十字卯槽同时夹持第二跳华栱与横向瓜子栱。",
       "spottingTip": "只要看到跳出来的小方木块顶上“横竖十字架着两根木头”，它一定叫【交互斗】（清代因宽1.8斗口俗称十八斗）；只托一根横木的才叫散斗。",
       "dynastyNote": "宋名交互斗（直指纵横交互之义），清代按尺寸定名“十八斗”。",
+      "en": {
+        "tierLabel": "Tier 4 · Cross-Slotted Cantilever Hub",
+        "songTerm": "Jiaohudou (Cross-Intersection Block)",
+        "qingTerm": "Shibadou (1.8-Doukou Block)",
+        "mechanicsRole": "Perched on the projecting tips of Huagong and Xia'ang arms to cradle two orthogonal timbers simultaneously. During seismic sway, friction across dozens of Jiaohudou sockets dissipates kinetic energy.",
+        "spottingTip": "Whenever a small bearing block out on a cantilever tip holds TWO timbers crossing at 90°, it is a Jiaohudou (Qing: Shibadou)!"
+      },
       "keywords": [
         "交互斗",
         "十八斗",
@@ -440,6 +475,13 @@
       "mortiseDetail": "腹底开两处卡口坐入下方散斗卯槽，顶面两端及正中承托散斗与齐心斗。",
       "spottingTip": "在斗拱里找“左右伸得最长、像大鹏展翅一样”的那根横木，就是宋代的【慢栱】！到了清代“慢”字谐音演化成了【万栱】。",
       "dynastyNote": "唐辽时期常省去慢栱（称“偷心造”，显得极度疏朗硬朗，如南禅寺）；宋以后多用慢栱（称“计心造”，层叠华丽）。",
+      "en": {
+        "tierLabel": "Tier 4 · Wide-Span Load Spreader",
+        "songTerm": "Mangong (Long Span Gong)",
+        "qingTerm": "Wangong (Wide Span Gong)",
+        "mechanicsRole": "The widest-spanning horizontal Gong in the bracket set, spreading concentrated beam and purlin loads evenly across lower Sandou blocks like a balanced shoulder yoke.",
+        "spottingTip": "Find the longest horizontal bow-timber spreading out like eagle wings across the bracket tier—that is the Song Mangong (Qing: Wangong)!"
+      },
       "keywords": [
         "慢栱",
         "万栱",
@@ -477,6 +519,13 @@
       "mortiseDetail": "中部落入第一跳交互斗纵向槽，前端跳头托起二跳交互斗以承接瓜子栱及下昂。",
       "spottingTip": "顺着第一根捅出来的华栱往外数第二层平着捅出来的弓形木，就是“双抄”的第二抄！再往上斜着插出来的尖嘴木就是“下昂”了。",
       "dynastyNote": "五铺作至七铺作大殿常以“双抄”打底，再叠“单下昂”或“双下昂”，刚柔并济。",
+      "en": {
+        "tierLabel": "Tier 5 · 2nd Stepped Cantilever (\"Double Chao\")",
+        "songTerm": "2nd Jump Huagong (Double Chao)",
+        "qingTerm": "Erqiao (2nd Qiao Arm)",
+        "mechanicsRole": "Steps outward a second modular jump atop the 1st Huagong, forming a progressive stepped cantilever corbel that smooths bending moment back into the column axis.",
+        "spottingTip": "Count the second horizontal bow-arm jutting forward beneath the diagonal lever beaks—that completes \"Double Chao\"!"
+      },
       "keywords": [
         "第二跳华栱",
         "双抄",
@@ -514,6 +563,13 @@
       "mortiseDetail": "中心底槽与第二跳华栱十字半搭接于交互斗内，两端开升口置散斗。",
       "spottingTip": "离开墙面悬在半空中（外跳线上）有上下两根一短一长的横木：底下短的叫【瓜子栱】，顶上长的叫【慢栱】，一短一长托起深檐！",
       "dynastyNote": "宋称瓜子栱，清代简称“瓜栱”（外拽单材瓜栱）。",
+      "en": {
+        "tierLabel": "Tier 5 · Outer Jump Transverse Brace",
+        "songTerm": "Guazigong (Melon-Seed Short Gong)",
+        "qingTerm": "Waizhuai Guagong (Outer Short Gong)",
+        "mechanicsRole": "Stabilizes the outer cantilever jump laterally and cradles the wider outer Mangong above, preventing torsional twist in deep overhanging eaves.",
+        "spottingTip": "Out on the overhanging jump plane, you see a short horizontal bar under a long bar: the short lower one is Guazigong!"
+      },
       "keywords": [
         "瓜子栱",
         "外拽瓜栱",
@@ -550,6 +606,13 @@
       "mortiseDetail": "仅开横向单槽（不通十字口），内植竹/木暗销与栱端升口咬合防滑脱。",
       "spottingTip": "斗拱上数量最多、站在每根横木左右两头“排队托举”的小方木块就是【散斗】！宋代无论内外统称散斗，清代因宽三寸改称“三才升”。",
       "dynastyNote": "宋代称“斗”（散斗），清代将单向开槽的小斗改称为“升”（三才升）。",
+      "en": {
+        "tierLabel": "Tier 5 · Terminal Single-Slot Blocks",
+        "songTerm": "Sandou (Distributed Terminal Block)",
+        "qingTerm": "Sancaisheng (Single-Groove Sheng)",
+        "mechanicsRole": "Arrayed at left and right tips of every horizontal Gong arm, transferring loads tier-by-tier while providing dozens of micro-slip damping pads under earthquake vibration.",
+        "spottingTip": "The numerous small blocks standing like soldiers on both ends of every horizontal Gong are Sandou!"
+      },
       "keywords": [
         "散斗",
         "三才升",
@@ -586,6 +649,13 @@
       "mortiseDetail": "斜穿交互斗与栱心斜槽，中段以华栱跳头为支点（Fulcrum），昂尾设压昂栿栓口。",
       "spottingTip": "3秒鉴别真古建秘诀：看斗拱里斜着伸出来的尖嘴木头【下昂】！如果像削尖的竹片（批竹昂）且真的一路斜插进殿内梁底，多为唐辽宋金真迹；如果尖嘴弯得像大象鼻子且后尾平平断开，多是明清装饰“假昂”！",
       "dynastyNote": "佛光寺东大殿、晋祠圣母殿、应县木塔皆可见气势如虹的批竹/琴面真下昂；清代宫殿多改用溜金斗拱或平置假昂。",
+      "en": {
+        "tierLabel": "Tier 6 · Diagonal Seesaw Cantilever Lever",
+        "songTerm": "Xia'ang (True Sliced-Bamboo Lever)",
+        "qingTerm": "Tou'ang (Often Decorative Elephant-Trunk Beak)",
+        "mechanicsRole": "The crown jewel of Chinese timber mechanics: an inclined Class-1 seesaw lever! Pivoting over the Huagong jump tip, its downward front beak props up heavy outer eaves while its long upward inner tail is pinned beneath interior beams as a counterweight.",
+        "spottingTip": "3-second authenticity test: look at the pointed diagonal beak jutting from the bracket! A crisp sliced-bamboo wedge continuing diagonally up into the ceiling is a true Tang/Song lever; a curled elephant-nose tip cut flat inside is a Ming/Qing decorative false Ang!"
+      },
       "keywords": [
         "下昂",
         "什么是昂",
@@ -628,6 +698,13 @@
       "mortiseDetail": "腹底斜骑首昂背槽与交互斗斜口，前端昂嘴顶面平削坐交互斗以承令栱与耍头。",
       "spottingTip": "在五台山佛光寺东大殿或大同善化寺仰头数斜尖嘴：上下两根斜尖嘴平行像双剑出鞘，这就是高等级大殿才配拥有的“双下昂”！",
       "dynastyNote": "唐五台山佛光寺东大殿“七铺作双抄双下昂”即以此双昂结构撑起近四米深远唐风出檐。",
+      "en": {
+        "tierLabel": "Tier 7 · Upper Parallel Cantilever Lever",
+        "songTerm": "2nd Xia'ang (Parallel Double-Lever)",
+        "qingTerm": "Er'ang (Upper Ang)",
+        "mechanicsRole": "Doubles the seesaw lever capacity and forms an inclined triangulated space-truss in cross-section, dramatically boosting wind-uplift and seismic shear stiffness.",
+        "spottingTip": "Look for twin parallel diagonal sword-like beaks jutting beneath the eave—the hallmark of top-tier Tang/Song halls like Foguang Temple!"
+      },
       "keywords": [
         "双下昂",
         "第二层下昂",
@@ -666,6 +743,13 @@
       "mortiseDetail": "与令栱在最外跳交互斗内十字半槽互锁，尾部深入殿内与乳栿或剳牵相接。",
       "spottingTip": "看最上面一根斜尖嘴（下昂）头顶正上方，还有一根平着伸出来、端头雕成蚂蚱脑袋或斜切面的木鼻，它就叫【耍头】——专门压住下昂不让它乱翘！",
       "dynastyNote": "唐宋耍头简洁凌厉（批竹型或素雅蚂蚱头），明清常精雕为霸王拳、象头或龙首。",
+      "en": {
+        "tierLabel": "Tier 8 · Locust-Head Tenon Nose",
+        "songTerm": "Shuatou (Sliced-Bamboo / Locust Nose)",
+        "qingTerm": "Shuatou (Bawang Fist / Dragon Nose)",
+        "mechanicsRole": "Horizontal tie-beam extension clamping down over the inclined Xia'ang levers so they cannot kick upward under eave load, tying the outer bracket back into interior beams.",
+        "spottingTip": "Right above the pointed diagonal Xia'ang beaks, spot a horizontal nose carved like a locust head—that is the Shuatou!"
+      },
       "keywords": [
         "耍头",
         "蚂蚱头",
@@ -702,6 +786,13 @@
       "mortiseDetail": "中央与耍头十字相交坐于昂端交互斗，两端设散斗、中央设齐心斗共托替木。",
       "spottingTip": "斗拱最外沿、紧贴着屋檐圆形挑檐檩底下的那最后一根单层横木，宋代叫【令栱】，清代叫【厢栱】。",
       "dynastyNote": "《营造法式》规定最外跳及殿内梁底单层承槫之栱皆称令栱，不重设慢栱。",
+      "en": {
+        "tierLabel": "Tier 8 · Outermost Eave Cradle Gong",
+        "songTerm": "Linggong (Single Outermost Gong)",
+        "qingTerm": "Xianggong (Eave Box Gong)",
+        "mechanicsRole": "Frontline transverse bar riding the tip of the outer Xia'ang lever, directly catching the Timu pad and heavy eave purlin load.",
+        "spottingTip": "The very last single horizontal Gong directly underneath the round outer eave purlin is the Linggong (Qing: Xianggong)!"
+      },
       "keywords": [
         "令栱",
         "厢栱",
@@ -738,6 +829,13 @@
       "mortiseDetail": "底植暗销入令栱背中心卯孔，顶开横向通槽嵌合替木底脊。",
       "spottingTip": "看最顶层横木（令栱）上面：左右两头各有一只散斗，正中间还端端正正坐着一只小斗，三点一线托着垫板——正中间这只就叫【齐心斗】！",
       "dynastyNote": "宋代极重齐心斗（取齐心协力承重之意），清代多在正心慢栱上设“槽升子”，厢栱上常省去中间升而仅留两端三才升。",
+      "en": {
+        "tierLabel": "Tier 9 · Centerline Alignment Block",
+        "songTerm": "Qixindou (Heart-Aligned Center Block)",
+        "qingTerm": "Caoshengzi (Center Groove Sheng)",
+        "mechanicsRole": "Forms a three-point support (\"One Gong, Three Dou\") with flanking Sandou blocks so the Timu pad timber cannot sag directly beneath the heavy eave purlin.",
+        "spottingTip": "Spot three small blocks in a row atop the outermost Gong: left, right, and dead-center—the middle one is Qixindou!"
+      },
       "keywords": [
         "齐心斗",
         "槽升子",
@@ -773,6 +871,13 @@
       "mortiseDetail": "底面刻卡槽扣住齐心斗与两端散斗，顶面刨出微凹弧槽稳稳托抱圆形橑檐槫。",
       "spottingTip": "在圆形屋檐大木棍（槫/檩）正下方，有一块扁平、两头微微斜收的垫板木，像托盘一样托着圆木，这就是“替屋檩受累”的【替木】。",
       "dynastyNote": "汉唐宋古建几乎必施替木；明清随着挑檐枋加大，外檐替木逐渐与挑檐枋合并或简化。",
+      "en": {
+        "tierLabel": "Tier 9 · Purlin Shear-Relief Pad",
+        "songTerm": "Timu (Sacrificial Bearing Pad)",
+        "qingTerm": "Timu / Bearing Plate",
+        "mechanicsRole": "Flat bearing plank seated beneath the round eave purlin to reduce clear purlin span, prevent crushing shear, and provide a splice seat where two purlin logs meet end-to-end.",
+        "spottingTip": "Look directly beneath the round horizontal roof purlin: the flat beveled wooden tray cradling the round log is Timu!"
+      },
       "keywords": [
         "替木",
         "垫木",
@@ -809,6 +914,13 @@
       "mortiseDetail": "橑檐槫两端以燕尾/半搭榫在替木正中续接；圆椽与方飞椽以椽碗、瓦口板咬合排布。",
       "spottingTip": "站在殿檐下抬头看屋檐最边缘：底下排成一排“圆脑袋”的是【檐椽】，圆脑袋上面还叠着一排“方脑袋”往上翘的是【飞椽】！一圆一方，才造出了中国古建轻盈欲飞的翼角！",
       "dynastyNote": "宋称屋檩为“槫”（橑檐槫）、飞椽为“飞子”；清代改称“挑檐檩”与“飞椽”。",
+      "en": {
+        "tierLabel": "Tier 10 · Eave Purlin & Upturned Flying Rafters",
+        "songTerm": "Liaoyantuan + Round Rafters + Feizi",
+        "qingTerm": "Tiaoyanlin + Eave Rafters + Feichuan",
+        "mechanicsRole": "The ultimate payload carried by the Dougong! Round rafters pitch down over the eave purlin, while wedge-shaped square \"Flying Rafters\" flip the eave edge gracefully skyward to hurl rain and snow clear of the columns.",
+        "spottingTip": "Look up at the very rim of any palace roof: a lower row of ROUND timber ends (eave rafters) topped by an upper row of SQUARE timber ends (flying rafters)!"
+      },
       "keywords": [
         "橑檐槫",
         "挑檐檩",
@@ -850,6 +962,13 @@
       "mortiseDetail": "四隅由大角梁、子角梁与推山构造放射交接于金柱与平梁之上。",
       "spottingTip": "去故宫或佛光寺一眼认庑殿顶：看建筑左右两侧（山面）——没有三角形墙壁露出来！前、后、左、右四个方向全是斜瓦坡一路滑到底，这就是帝王与佛祖最高规制的【庑殿顶】！",
       "dynastyNote": "汉唐宋称“四阿顶”（如佛光寺东大殿为单檐四阿顶），明清称庑殿顶（故宫太和殿、乾清宫为重檐庑殿顶）。",
+      "en": {
+        "tierLabel": "Rank #1 Supreme Imperial · 4 Slopes & 5 Ridges",
+        "songTerm": "Si-E Roof (Double-Eave Four-Slope Hall)",
+        "qingTerm": "Chongyan Wudian (Double-Eave Hip Roof)",
+        "mechanicsRole": "Four continuous aerodynamic hipped slopes deflect typhoon winds smoothly in every direction without flat windward gable walls; the lower perimeter skirt roof shields tall columns from driving rain.",
+        "spottingTip": "Check the left/right ends of the roof: if all four sides slope continuously down with NO triangular gable wall visible, it is the supreme Wudian Hip Roof!"
+      },
       "keywords": [
         "庑殿顶",
         "重檐庑殿顶",
@@ -888,6 +1007,13 @@
       "mortiseDetail": "采步金（宋称顺梁/趴梁）横跨山面承托山花板与下部戗角椽架，构造最为精妙复杂。",
       "spottingTip": "3秒分清庑殿顶与歇山顶：绕到侧面看屋顶！坡顶滑到一半突然“歇了一脚”，露出一个三角形精致木雕洞（山花），底下再往外甩出裙檐，共九条屋脊——100%是【歇山顶】（如天安门、晋祠圣母殿、太和门）！",
       "dynastyNote": "《营造法式》称“九脊殿”或“厦两头造”，是中国传世古建中最具飞动美感、数量极丰的高等级屋顶。",
+      "en": {
+        "tierLabel": "Rank #2 Grand Classic · 9-Ridge Hip-and-Gable",
+        "songTerm": "Jiuji Nine-Ridge Hall (Xialiangtou)",
+        "qingTerm": "Xieshan Roof (Single / Double Eave)",
+        "mechanicsRole": "Combines an airy two-slope upper gable for daylight/ventilation with a four-sided lower hipped skirt roof that protects all four facades from rain.",
+        "spottingTip": "3-second ID: on the side of the building, the roof slopes halfway down, pauses at a triangular carved wooden gable, then flares out again—9 ridges total = Xieshan!"
+      },
       "keywords": [
         "歇山顶",
         "九脊殿",
@@ -927,6 +1053,13 @@
       "mortiseDetail": "五槫或七槫穿透山面梁架向外挑出，槫端以梅花钉/暗榫挂固博风板与悬鱼。",
       "spottingTip": "看建筑左右两侧山墙：屋顶瓦片像帽檐一样“悬空伸出山墙一大截”，还能看见一排伸出来的圆木头（檩头）或挡风木板，就是防雨能手【悬山顶】！",
       "dynastyNote": "多见于南方多雨地区及北方寺庙配殿、藏经阁、神厨与城门楼。",
+      "en": {
+        "tierLabel": "Overhanging Gable · Rain-Shielded Purlin Tips",
+        "songTerm": "Buxialiangtou (Overhanging Two-Slope)",
+        "qingTerm": "Xuanshan (Cantilevered Gable Roof)",
+        "mechanicsRole": "Projects roof purlins and tiles well beyond the side walls to shield timber or rammed-earth gables from rain erosion.",
+        "spottingTip": "Look at the side wall: if the tiled roof overhangs past the wall like a cap visor showing purlin ends, it is Xuanshan!"
+      },
       "keywords": [
         "悬山顶",
         "挑山顶",
@@ -963,6 +1096,13 @@
       "mortiseDetail": "槫端直接搁置于山墙砖墩或贴山梁架之内，外砌墀头戗檐砖雕。",
       "spottingTip": "北京四合院、山西晋商大院最常见：两侧青砖山墙“硬邦邦”一路砌到顶，把屋顶木头全包在里面一丝不露，既防风沙又防火，故名【硬山顶】！",
       "dynastyNote": "随着明代烧砖普及而大规模盛行于北方官署附房、王府配房与传统四合院民居。",
+      "en": {
+        "tierLabel": "Flush Brick Gable · Fireproof Enclosure",
+        "songTerm": "Flush Two-Slope Brick-Sealed Roof",
+        "qingTerm": "Yingshan (Flush Gable Roof)",
+        "mechanicsRole": "Masonry gable walls rise flush to or above the roof tiles as firewalls, blocking urban fire spread and icy northern winds.",
+        "spottingTip": "Classic Beijing Siheyuan courtyards: brick side walls seal flush right up to the roof edge hiding all wood—Yingshan!"
+      },
       "keywords": [
         "硬山顶",
         "四合院",
@@ -999,6 +1139,13 @@
       "mortiseDetail": "中心悬空设“雷公柱”，四周由扒梁、抹角梁与多向由戗榫接聚顶。",
       "spottingTip": "抬头找不到横着的正脊，所有屋脊像伞骨一样往最顶上一颗圆球（宝顶）聚拢——故宫中和殿（四角攒尖）、天坛祈年殿（三重檐圆攒尖）全都是【攒尖顶】！",
       "dynastyNote": "礼制祭坛（天坛皇穹宇、祈年殿）与园林景亭最钟爱攒尖顶，取“天圆地方、万流归宗”之意。",
+      "en": {
+        "tierLabel": "Converging Ridges · Crowned Pavilion Dome",
+        "songTerm": "Doujian / Octagonal Pointed Pavilion",
+        "qingTerm": "Zanjian (Square, Octagonal, or Circular Pyramidal Roof)",
+        "mechanicsRole": "Acts as a radial 3D compression umbrella shell converging around a suspended central king-post (Leigongzhu), spanning open pavilions without heavy longitudinal beams.",
+        "spottingTip": "No horizontal top ridge—all roof ribs meet at a single round treasure ball on top (like Temple of Heaven Qiniandian)!"
+      },
       "keywords": [
         "攒尖顶",
         "宝顶",
@@ -1036,6 +1183,13 @@
       "mortiseDetail": "四椽栿→乳栿→平梁层层叠架驼峰与蜀柱（瓜柱），精准控制每根槫木标高。",
       "spottingTip": "为什么中国古建屋顶不造成西方直线人字坡？侧面看屋面是一条下凹弧线（举折）——唐宋弧度平缓舒展如大鹏滑翔，明清越造越陡峭高耸！",
       "dynastyNote": "宋代“先定总举高再从上往下折（举折）”曲线柔缓；清代“从檐步往上按五举七举九举累加（举架）”屋顶显著变陡。",
+      "en": {
+        "tierLabel": "Concave Roof Truss · Song Juzhe Curve",
+        "songTerm": "Juzhe Method (Top-Down Fractional Deflection)",
+        "qingTerm": "Jujia Method (Bottom-Up Stepped Pitch)",
+        "mechanicsRole": "Steep upper slope accelerates rain and snow runoff; flared lower eave launches water far clear of column bases while admitting low winter sun deep into the hall.",
+        "spottingTip": "Explode the roof to peek inside: tiered horizontal tie-beams and dwarf posts step inward like a wedding cake to sculpt the curved roof!"
+      },
       "keywords": [
         "举折",
         "举架",
@@ -1074,6 +1228,13 @@
       "mortiseDetail": "弧形厚樟/楠木板开暗槽套入脊槫与平槫端头，外施朱漆彩画或云纹悬鱼。",
       "spottingTip": "在歇山顶或悬山顶侧面的三角形山尖正下方，垂着一条精致雕花木鱼或如意云朵，那就是【悬鱼】——古人认为木构最怕火，挂鱼于屋巅取“以水克火”护佑平安之意！",
       "dynastyNote": "唐宋悬鱼造型真切如双鱼或瓣花（如华严寺、晋祠），明清多演变为如意云头或宝珠纹。",
+      "en": {
+        "tierLabel": "Gable Weather-Shield · Bargeboard & Hanging Fish",
+        "songTerm": "Bofengban & Xuanyu (Hanging Fish)",
+        "qingTerm": "Bofengban & Cloud/Fish Pendant",
+        "mechanicsRole": "Protects vulnerable porous purlin end-grain from rot while sealing the ridge-purlin iron bolt under a carved wooden fish (\"water conquers fire\").",
+        "spottingTip": "Under the pointed apex of Xieshan or Xuanshan gable ends hangs a carved fish or cloud—ancient water-over-fire talisman!"
+      },
       "keywords": [
         "博风板",
         "悬鱼",
@@ -1111,6 +1272,13 @@
       "mortiseDetail": "多块空心琉璃构件以子母口拼装灌浆，中心穿铁剑把栓锁于脊槫与扶脊木。",
       "spottingTip": "看大殿最高那条横脊左右两头：张着血盆大口一口吞住屋脊、尾巴高高卷向天空的就是龙之九子【鸱吻】！唐代尾巴向内圆润卷曲叫“鸱尾”，辽金明清化作张口龙鱼插宝剑！",
       "dynastyNote": "佛光寺存唐代古朴鸱尾，大同华严寺存4.5米金代巨吻，故宫太和殿十三拼琉璃正吻为明清之冠。",
+      "en": {
+        "tierLabel": "Main Ridge Finial · Dragon-Fish Waterproof Lock",
+        "songTerm": "Chiwei / Chiwen (Ridge-Swallowing Dragon-Fish)",
+        "qingTerm": "Zhengwen / Dawen (Pierced by Iron Jianba Sword)",
+        "mechanicsRole": "Seals the vulnerable 3-way junction where the main ridge meets end slopes against leaks, anchored into the ridge purlin by an iron sword-shaft (Jianba) that doubles as a lightning rod.",
+        "spottingTip": "At both ends of the highest roof ridge, giant dragon jaws swallow the ridge with a fish tail curling skyward—Chiwen!"
+      },
       "keywords": [
         "鸱吻",
         "鸱尾",
@@ -1150,6 +1318,13 @@
       "mortiseDetail": "琉璃仙人底座开圆筒套管扣压老角梁端“抢铁/瓦钉”，灰背麻刀咬固。",
       "spottingTip": "数故宫屋檐小动物时千万记住：最前头骑着大鸟的小老头叫【骑凤仙人】（齐湣王绝处逢生典故），他是领路队长，后面跟着的才是1、3、5、7、9单数排队的走兽！",
       "dynastyNote": "宋辽多用人面鸟身“迦陵频伽（嫔伽）”（山西善化寺、晋祠可见），明清定型为骑凤仙人。",
+      "en": {
+        "tierLabel": "Corner Ridge Captain · Nail-Sealing Vanguard",
+        "songTerm": "Kalavinka / Immortal Vanguard",
+        "qingTerm": "Qifeng Xianren (Immortal Riding Phoenix)",
+        "mechanicsRole": "Hollow glazed base caps and waterproofs the large iron bolt pinning the outermost eave corner tile against gale-force uplift!",
+        "spottingTip": "Standing first at the eave tip is the Immortal Riding a Phoenix—he leads the parade and is NOT counted in the 1–10 beast rank!"
+      },
       "keywords": [
         "骑凤仙人",
         "仙人指路",
@@ -1187,6 +1362,13 @@
       "mortiseDetail": "兽腹与筒脊瓦一体烧制，卡扣于垂脊兽座瓦垄之上。",
       "spottingTip": "紧跟骑凤仙人身后第一只，头生双角、张口昂首、身披鳞甲的就是领头大哥【龙】！口诀起头：“一龙二凤三狮子”！",
       "dynastyNote": "清制一兽、三兽、五兽、七兽、九兽、十兽皆以龙居首。",
+      "en": {
+        "tierLabel": "1st Beast · Imperial Dragon",
+        "songTerm": "Song Glazed Ridge Guardian (Lóng)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第一 · 龙)",
+        "mechanicsRole": "Leads all numbered ridge beasts; caps the 1st垂脊 iron tile-pin with twin dragon horns. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"1st Ridge Beast: Imperial Dragon (Long)\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "龙",
         "走兽",
@@ -1224,6 +1406,13 @@
       "mortiseDetail": "嵌坐琉璃兽椿瓦筒，石灰麻刀勾缝密封。",
       "spottingTip": "排第二位，没有龙角但头顶飘逸花翎、胸脯饱满尾羽上卷的便是百鸟之王【凤】！",
       "dynastyNote": "龙凤呈祥并列垂脊前二席，象征天下太平、阴阳和合。",
+      "en": {
+        "tierLabel": "2nd Beast · Sacred Phoenix",
+        "songTerm": "Song Glazed Ridge Guardian (Fèng)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第二 · 凤)",
+        "mechanicsRole": "Second in rank; seals the 2nd ridge-tile nail while breaking corner wind vortices. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"2nd Ridge Beast: Sacred Phoenix (Feng)\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "凤",
         "凤凰",
@@ -1260,6 +1449,13 @@
       "mortiseDetail": "琉璃连座脊兽，扣锁第三枚垂脊瓦栓。",
       "spottingTip": "排第三位，脑袋上布满一颗颗圆螺髻卷毛、前爪蹬立的就是【狮子】！普通寺庙配殿或小亭子往往排满“龙、凤、狮”三兽就收工了。",
       "dynastyNote": "自汉唐佛教传入后，狮子成为皇家与佛寺建筑不可或缺的护法瑞兽。",
+      "en": {
+        "tierLabel": "3rd Beast · Guardian Lion",
+        "songTerm": "Song Glazed Ridge Guardian (Shīzi)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第三 · 狮子)",
+        "mechanicsRole": "Third in rank (terminal beast on minor 3-beast halls); curled mane lion capping the 3rd iron pin. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"3rd Ridge Beast: Guardian Lion (Shizi)\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "狮子",
         "一龙二凤三狮子",
@@ -1295,6 +1491,13 @@
       "mortiseDetail": "琉璃兽座底腹内空套压角梁铁瓦栓，前唇后企口与垂脊筒瓦麻刀灰咬合防雨水倒灌。",
       "spottingTip": "第四、第五两只长得很像骏马怎么分？口诀“天马海马紧相连”——排前面第四位、肋生双翅飞上天的是【天马】，排后面第五位的是【海马】！",
       "dynastyNote": "源自汉武帝天马徕自西极之瑞兆，寓意皇威畅达四方。",
+      "en": {
+        "tierLabel": "4th Beast · Celestial Winged Horse",
+        "songTerm": "Song Glazed Ridge Guardian (Tiānmǎ)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第四 · 天马)",
+        "mechanicsRole": "Fourth in rank; winged steed sealing the 4th ridge pin along the upturned corner eave. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"4th Ridge Beast: Celestial Winged Horse (Tianma)\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "天马",
         "天马海马",
@@ -1330,6 +1533,13 @@
       "mortiseDetail": "琉璃连座底弧带子母扣槽嵌合第五节垂脊筒，内藏防滑铜铁挂钉。",
       "spottingTip": "排第五位，和天马一前一后（“四天马、五海马”），一个上天一个入海，象征威德通达乾坤四海，同时以海神水汽厌胜木殿火灾！",
       "dynastyNote": "五兽配置常见于中型官式殿宇与王府正殿。",
+      "en": {
+        "tierLabel": "5th Beast · Sea Horse",
+        "songTerm": "Song Glazed Ridge Guardian (Hǎimǎ)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第五 · 海马)",
+        "mechanicsRole": "Fifth in rank (terminal beast on 5-beast palace halls); water-spirit steed warding off fire. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"5th Ridge Beast: Mythical Sea Horse (Haima)\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "海马",
         "天马海马",
@@ -1365,6 +1575,13 @@
       "mortiseDetail": "兽身与半圆琉璃脊筒一体模制烧成，底槽坐灰紧扣第六枚垂脊栓钉。",
       "spottingTip": "口诀下半句“狻猊押鱼出深渊，獬豸斗牛伴行什”！排第六位、古书说它“形如狮，喜烟好坐”（香炉脚上也常雕它）的就是吃烟吞火护佑木构的【狻猊】（音：酸泥）！",
       "dynastyNote": "龙生九子之一，因能吞食烟火被请上屋脊守护千年楠木。",
+      "en": {
+        "tierLabel": "6th Beast · Suanni Mythical Lion",
+        "songTerm": "Song Glazed Ridge Guardian (Suānní)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第六 · 狻猊)",
+        "mechanicsRole": "Sixth in rank; smoke-eating dragon offspring guarding ancient timber roofs from fire. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"6th Ridge Beast: Suanni Smoke-Eating Lion\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "狻猊",
         "龙生九子",
@@ -1400,6 +1617,13 @@
       "mortiseDetail": "琉璃兽椿底设燕尾灰槽咬合脊瓦背，封死第七处铁栓钉眼防锈蚀木椽。",
       "spottingTip": "排第七位，长着兽脑袋却甩着一条宽大鱼尾巴的就是水中神兽【押鱼】！后妃居住的东西六宫高等级殿宇多用七兽，最末一只便是它。",
       "dynastyNote": "纯正的水族厌火神兽，与鸱吻、海马遥相呼应。",
+      "en": {
+        "tierLabel": "7th Beast · Yayu Rain-Calling Sea Beast",
+        "songTerm": "Song Glazed Ridge Guardian (Yāyú)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第七 · 押鱼)",
+        "mechanicsRole": "Seventh in rank (terminal beast on 7-beast courtyard palaces); fish-tailed rain bringer. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"7th Ridge Beast: Yayu Rain-Calling Sea Beast\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "押鱼",
         "屋脊小动物",
@@ -1435,6 +1659,13 @@
       "mortiseDetail": "独角兽身连琉璃瓦座子母口互锁，内灌白灰麻刀抱紧第八枚脊栓。",
       "spottingTip": "排第八位，额头正当中长着一根锋利“独角”的就是上古法治神兽【獬豸】（音：谢志）——见人争斗便用独角顶翻理亏奸邪之人！",
       "dynastyNote": "古代御史监察官服亦绣獬豸，立于皇城大殿象征公正严明。",
+      "en": {
+        "tierLabel": "8th Beast · Xiezhi Justice Unicorn",
+        "songTerm": "Song Glazed Ridge Guardian (Xièzhì)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第八 · 獬豸)",
+        "mechanicsRole": "Eighth in rank; single-horned mythical beast of justice sealing the upper ridge pin. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"8th Ridge Beast: Xiezhi Justice Unicorn\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "獬豸",
         "独角兽",
@@ -1470,6 +1701,13 @@
       "mortiseDetail": "后背紧抵垂兽前唇企口，底座圆窝严罩第九根铁瓦钉绝无漏雨之虞。",
       "spottingTip": "排第九位，长着一对明显弯牛角却身披龙鳞的叫【斗牛】（并非西班牙斗牛，而是吞云吐雾护佑苍生的虬龙瑞兽，明代“斗牛服”即绘此兽）！连乾清宫、天安门都只能排到第九只斗牛！",
       "dynastyNote": "九为阳数之极，除太和殿外天下最高等级宫殿（乾清宫、保和殿、天安门、曲阜大成殿）皆用九兽。",
+      "en": {
+        "tierLabel": "9th Beast · Douniu Cloud-Swallowing Bull",
+        "songTerm": "Song Glazed Ridge Guardian (Dǒuniú)",
+        "qingTerm": "Qing Imperial Ridge Beast (走兽第九 · 斗牛)",
+        "mechanicsRole": "Ninth in rank (highest beast on Qianqinggong & Tian'anmen!); curved bull horns & dragon scales. Acts as an aerodynamic ballast and waterproof cap over the iron nail pinning the ridge tile.",
+        "spottingTip": "Count backward from the Immortal Riding a Phoenix at the eave tip: \"9th Ridge Beast: Douniu Cloud-Swallowing Bull\" sits in strict imperial odd-number order!"
+      },
       "keywords": [
         "斗牛",
         "九兽",
@@ -1506,6 +1744,13 @@
       "mortiseDetail": "官窑黄琉璃连座脊兽，底设深窝罩护第十枚大铁瓦钉并与垂兽企口咬合。",
       "spottingTip": "去故宫必打卡冷知识：全中国所有古建筑里，只有【太和殿】屋檐上能数出10只走兽（不算最前头骑凤仙人）！最后第十只像孙悟空长翅膀、外号“老十”的就是【行什】！",
       "dynastyNote": "清康熙三十四年（1695年）重建太和殿时定型，成为天下无双的十全十美建筑孤例。",
+      "en": {
+        "tierLabel": "10th Ridge Beast · Unique to Forbidden City Taihedian",
+        "songTerm": "None (Added in 1695 Kangxi Reconstruction)",
+        "qingTerm": "10th Beast: Xingshi (Winged Thunder-God Monkey)",
+        "mechanicsRole": "Caps the 10th ridge-tile iron pin on the extra-long corner ridge of the Hall of Supreme Harmony while symbolically warding off lightning fires.",
+        "spottingTip": "Across ALL of China, ONLY the Hall of Supreme Harmony in the Forbidden City has 10 beasts behind the Immortal—#10 is Xingshi!"
+      },
       "keywords": [
         "行什",
         "第十兽",
@@ -1544,6 +1789,13 @@
       "mortiseDetail": "阳榫呈燕尾扇形外扩，阴卯于柱头顶端向下剔凿同斜率梯形盲槽，顶压栌斗封死上拔路径。",
       "spottingTip": "拖动爆炸滑块看：榫头前宽后窄像燕子尾巴！柱子往外歪想拉脱它？不可能，越扯卡得越紧；上面再一坐栌斗，连往上跳出来的路都被彻底封死！",
       "dynastyNote": "宋代柱内连系木多用银锭榫/直透榫，明清官式大木将柱头额枋全面升级为带袖肩燕尾榫，抗拉极强。",
+      "en": {
+        "tierLabel": "Tension King · Self-Tightening Trapezoid",
+        "songTerm": "Yindingsun / Dovetail Socket",
+        "qingTerm": "Yanweisun (Architrave Tie-Beam Lock)",
+        "mechanicsRole": "Inserted strictly from above; under horizontal earthquake pull or foundation settlement, the flared trapezoidal cheeks wedge ever tighter into the column mortise, tying the perimeter columns into a continuous tension ring.",
+        "spottingTip": "Drag the Explode Slider: because the tail inside the post is wider than the neck, outward pull is mechanically impossible—and the Ludou block above locks the vertical exit!"
+      },
       "keywords": [
         "燕尾榫",
         "银锭榫",
@@ -1581,6 +1833,13 @@
       "mortiseDetail": "立挺顶端留双阶格肩长短榫，两根横枨分别开半通暗卯一上一下咬合自锁。",
       "spottingTip": "因为组装好后三个面严丝合缝像包好的三角粽子尖，一眼看不到任何木头茬口，拆修时外行根本猜不出从哪个方向拔——这就是木匠炫技天花板【粽角榫】！",
       "dynastyNote": "广泛用于殿堂佛龛、平闇天花藻井转角及明式黄花梨紫檀器物。",
+      "en": {
+        "tierLabel": "Master Joinery · 3-Axis Hidden Miter",
+        "songTerm": "Three-Way Flush Blind Tenon",
+        "qingTerm": "Zongjiaosun (Rice-Dumpling Corner Miter)",
+        "mechanicsRole": "Distributes torsional and corner shear loads equally across six mating 45° shoulder planes while concealing 100% of vulnerable end-grain from moisture.",
+        "spottingTip": "Named after a triangular wrapped Zongzi dumpling: when assembled, all three outer faces meet at crisp 45° lines with zero visible end-grain!"
+      },
       "keywords": [
         "粽角榫",
         "三面斜交",
@@ -1618,6 +1877,13 @@
       "mortiseDetail": "上下钩掌互相勾挂限制纵向分离，中心斜向方眼穿硬木楔钉消除一切水平间隙。",
       "spottingTip": "在山西古建长长的额枋或槫木拼接处仔细找：两根大木像双手十指反扣一样勾在一起，正中间塞了一颗小木楔子——敲紧这一颗木楔，千年拉不开，这就是【楔钉榫】！",
       "dynastyNote": "自战国秦汉木椁桥涵一直沿用至宋清大木作，故宫与应县木塔环向拉结枋大量采用。",
+      "en": {
+        "tierLabel": "Beam-Splicing Lock · Hooked Scarf & Tapered Wedge",
+        "songTerm": "Hook-Palm Through-Tenon with Wedge Key",
+        "qingTerm": "Xiedingsun (Wedged Hooked Scarf Joint)",
+        "mechanicsRole": "Splices two timber logs end-to-end into a continuous tension-and-bending tie-beam spanning multi-bay halls without iron bolts.",
+        "spottingTip": "Two beams clasp like hooked fingers with a tiny wooden wedge driven through the middle—one tap locks it for a millennium!"
+      },
       "keywords": [
         "楔钉榫",
         "透榫",
@@ -1655,6 +1921,13 @@
       "mortiseDetail": "立柱仅开浅槽与挂销眼，横木端头刻45°或内弧抱肩，自上略微滑落即与挂销卡紧。",
       "spottingTip": "看古建游廊雀替、挂落或瓜柱骑在圆大梁上的地方：木头端头挖出圆弧像张开双臂紧紧抱住圆木柱，不留一丝缝隙，故名【抱肩榫】！",
       "dynastyNote": "宋代驼峰、蜀柱骑栿（叉手蜀柱）与明清雀替、束腰牙条一脉相承。",
+      "en": {
+        "tierLabel": "Curved-Shoulder Clasp · Round-Column Joinery",
+        "songTerm": "Column-Clasping Forked Shoulder Joint",
+        "qingTerm": "Baojiansun (Curved Shoulder + Hanging Key)",
+        "mechanicsRole": "Connects rectangular beams or decorative brackets cleanly onto round columns, spreading bearing stress without cutting deep weakening slots into the column core.",
+        "spottingTip": "Where flat beams or carved Queti brackets meet a round column, curved wooden cheeks hug the cylinder seamlessly!"
+      },
       "keywords": [
         "抱肩榫",
         "雀替",
@@ -1691,6 +1964,13 @@
       "mortiseDetail": "板背开上窄下宽微锥度燕尾滑槽，硬木穿带不施胶水单向推入楔紧。",
       "spottingTip": "去古寺看厚重的木大门（版门）、榻板或山花博风板背面：横着穿过几根梯形木条且一颗钉子没有，历经八百年酷暑严寒木板依然平直不开裂，全靠【穿带榫】！",
       "dynastyNote": "《营造法式》小木作版门、壁藏、平棊（天花板）标准防变形构造。",
+      "en": {
+        "tierLabel": "Seasonal Wood Movement · Sliding Dovetail Batten",
+        "songTerm": "Transverse Dovetail Batten (Chuanqi)",
+        "qingTerm": "Chuandaisun (Tapered Sliding Batten)",
+        "mechanicsRole": "Prevents wide multi-plank temple doors and panels from cupping while allowing 3–5% seasonal cross-grain humidity expansion without splitting!",
+        "spottingTip": "Check the back of 800-year-old temple plank doors: tapered cross-battens keep wide boards dead-flat through humid summers and dry winters!"
+      },
       "keywords": [
         "穿带榫",
         "防开裂",
@@ -1728,6 +2008,13 @@
       "mortiseDetail": "柱底中央留短钝阳榫防极端平推滑落石础，外圈柱脚平齐压坐石质覆盆顶面。",
       "spottingTip": "去故宫或山西古庙千万低头看柱子根：几百吨重的大木柱竟然不是埋进地里的，而是像摆积木一样直接“站”在圆石头（柱础）顶上！这就是“墙倒屋不塌”的千年隔震黑科技【管脚榫】！",
       "dynastyNote": "唐宋石础雕优美莲瓣覆盆，明清多为古镜式平础；后期甚至取消管脚榫直接平摆浮搁以最大化隔震滑移。",
+      "en": {
+        "tierLabel": "Base Isolation · Seismic Rocking Plinth",
+        "songTerm": "Guanjiaosun & Carved Lotus Plinth",
+        "qingTerm": "Guanjiaosun & Drum Stone Base",
+        "mechanicsRole": "The ultimate secret behind \"walls may collapse, the timber frame stands\" (墙倒屋不塌): columns are never embedded in soil. During Magnitude 8 quakes, column feet rock and micro-slip on stone plinths, isolating >80% of ground shear before gravity restores alignment!",
+        "spottingTip": "Look down at column bases in the Forbidden City or Shanxi temples: multi-ton wooden columns simply sit on round carved stones above ground—ancient seismic base isolation!"
+      },
       "keywords": [
         "管脚榫",
         "柱础",
@@ -1767,6 +2054,13 @@
       "mortiseDetail": "批竹真下昂后尾直抵草栿梁底，柱头卷杀与侧脚生起清晰如教科书。",
       "spottingTip": "1937年梁思成、林徽因正是骑驴走进五台山深处发现这座大殿，一举击碎日本学者“中国大地已无唐代木构”的狂言！现场看点：那硕大到令人窒息的双下昂斗拱（足有半根柱子高）和唐代墨书题记、唐塑、唐壁画、唐经幢“四绝”！",
       "dynastyNote": "唐大中十一年（857年）女弟子宁公遇施资建造，奠定“山西古建甲天下”之首尊地位。",
+      "en": {
+        "tierLabel": "Tang Dynasty (857 AD) · #1 National Treasure Timber Hall",
+        "songTerm": "7-Puzuo Double-Chao Double-Xia'ang · Single-Eave Hip Roof",
+        "qingTerm": "Equivalent to Qing 9-Cai Bracket Rank",
+        "mechanicsRole": "Grandest surviving Tang Dynasty timber hall! Monumental twin Xia'ang levers cantilever nearly 4 meters outward, standing unshaken for 1,170+ years.",
+        "spottingTip": "Rediscovered in 1937 by Liang Sicheng & Lin Huiyin in Wutai Mountain, shattering claims that no Tang timber buildings survived in China!"
+      },
       "keywords": [
         "佛光寺",
         "五台山",
@@ -1807,6 +2101,13 @@
       "mortiseDetail": "栌斗斗欹内凹显著，檐柱侧脚与升起浑厚质朴，梁底留唐建中三年墨书。",
       "spottingTip": "比佛光寺还早75年！现场一眼认出“早唐味”：斗拱只有朝外捅出来的华栱，跳头上干干净净没有横木（叫【偷心造】），没有任何多余雕饰，全是原始力量的美感！",
       "dynastyNote": "唐建中三年（782年）重修，因偏居深山乡野躲过“会昌灭佛”浩劫得以幸存至今。",
+      "en": {
+        "tierLabel": "Tang Dynasty (782 AD) · Oldest Extant Timber Hall in Asia",
+        "songTerm": "5-Puzuo Double-Chao Bare-Heart Style (Touxinzao)",
+        "qingTerm": "3-Bay Nine-Ridge Xieshan Hall",
+        "mechanicsRole": "Pure early-Tang \"Touxinzao\" (no transverse Gong on cantilever jump tips) channels loads directly through bold longitudinal Huagong arms.",
+        "spottingTip": "75 years older than Foguang Temple! Notice how the projecting bracket jumps skip cross-bars—raw, muscular early-Tang simplicity."
+      },
       "keywords": [
         "南禅寺",
         "最早唐代木构",
@@ -1844,6 +2145,13 @@
       "mortiseDetail": "暗层满布斜戗（剪力墙雏形），明层柱头双抄双下昂与柱脚叉柱造柔性耗能。",
       "spottingTip": "去山西朔州仰望应县木塔：表面看是五层八角飞檐，其实每两层之间都藏着一层“暗层”装满了三角形斜撑木梁！一刚一柔交替叠了九层，还汇聚了54种长相各异的斗拱，后劲大到看一次记一辈子！",
       "dynastyNote": "辽清宁二年（1056年）建，与意大利比萨斜塔、巴黎埃菲尔铁塔并称“世界三大奇塔”。",
+      "en": {
+        "tierLabel": "Liao Dynasty (1056 AD) · World’s Tallest Ancient All-Timber Pagoda",
+        "songTerm": "54 Distinct Dougong Types · 5 Visible + 4 Hidden Mezzanine Stories",
+        "qingTerm": "Hailed as the \"Museum of Dougong\"",
+        "mechanicsRole": "Pioneered the modern skyscraper \"tube-in-tube + stiff/flexible story\" system: 5 flexible colonnade tiers with 480 Dougong sets alternate with 4 rigid diagonal-braced hidden mezzanine rings!",
+        "spottingTip": "Looks like 5 stories outside, actually 9 structural stories inside! Survived 7-day Magnitude 6.5+ quakes and 20th-century shell hits."
+      },
       "keywords": [
         "应县木塔",
         "释迦塔",
@@ -1882,6 +2190,13 @@
       "mortiseDetail": "前廊八根木柱整木精雕怒目盘龙，成为中国现存最早木雕盘龙柱孤例。",
       "spottingTip": "去太原晋祠必看三处细节：① 前廊八条宋代木雕盘龙柱（不是石雕，是千年木雕！）；② 殿顶四个檐角明显往上高高翘起（宋代“生起”绝唱）；③ 下檐柱头上用真下昂，两柱中间（补间）却用水平假昂，宋代工匠在这座殿里玩出了虚实对比！",
       "dynastyNote": "建于李诫编修《营造法式》（1103年）之前约70年，是印证北宋官式建筑美学的头号实物标本。",
+      "en": {
+        "tierLabel": "Northern Song (1023–1032 AD) · Living Prototype of Yingzao Fashi",
+        "songTerm": "Double-Eave 9-Ridge Xieshan Hall · Carved Dragon Columns",
+        "qingTerm": "Veranda-Corridor Palace Hall",
+        "mechanicsRole": "Uses column-elimination (\"Jianzhuzao\") to open a spacious worship veranda, showcasing graceful Song Juzhe roof curves and dramatic corner rise (Shengqi).",
+        "spottingTip": "Built 70 years before the Yingzao Fashi manual: admire China’s earliest wooden dragon columns and sweeping Song upturned corners!"
+      },
       "keywords": [
         "晋祠",
         "圣母殿",
@@ -1921,6 +2236,13 @@
       "mortiseDetail": "栌斗之上三向/五向放射开斜卯口，斜栱交汇咬合浑然一体。",
       "spottingTip": "冬天#大同古城落雪#最出片的宝藏古寺！抬头看两根柱子正中间那朵斗拱：木头不是横平竖直的，而是斜着45°像一朵盛开的木头菊花/莲花——只要看到“斜拱”，多半就是豪迈奔放的辽金古建！",
       "dynastyNote": "我国现存规模最大、最为完整的辽金寺院建筑群，山门、三圣殿、大雄宝殿、普贤阁四座辽金木构齐聚一堂。",
+      "en": {
+        "tierLabel": "Liao-Jin (11th C.) · Datong Snowfall Icon & 45° Diagonal Gong",
+        "songTerm": "Single-Eave Hip Hall with 45°/60° Fan-Shaped Diagonal Brackets",
+        "qingTerm": "7-Bay Hip Hall with Ruyi Diagonal Dougong",
+        "mechanicsRole": "Diagonal 45°/60° Gong arms create a 3D space-truss web between columns, stiffening long architrave spans across wide column-free bays.",
+        "spottingTip": "Spot bracket arms radiating diagonally like a blooming wooden chrysanthemum between columns—classic bold Liao/Jin engineering!"
+      },
       "keywords": [
         "善化寺",
         "大同古城",
@@ -1960,6 +2282,13 @@
       "mortiseDetail": "辽代壁藏天宫楼阁集四铺作至六铺作、歇山顶、卷棚顶与双曲拱桥榫卯于一身。",
       "spottingTip": "去大同华严寺必看两大震撼：① 大雄宝殿屋顶上那对【4.5米高的巨型琉璃鸱吻】（北吻为金代原物，站在地面都觉得巨大无比）；② 薄伽教藏殿里被梁思成盛赞为“海内孤品”的辽代木雕微缩古建模型【天宫楼阁】与合掌露齿菩萨！",
       "dynastyNote": "秉承契丹族崇拜朝阳习俗全寺坐西朝东，兼具草原民族的雄浑气魄与中原木构的精微法度。",
+      "en": {
+        "tierLabel": "Liao (1038) & Jin (1140) · 4.5m Giant Chiwen & Miniature Timber Pavilions",
+        "songTerm": "9-Bay Hip Hall + Liao Miniature \"Heavenly Palace\" Dougong Cabinets",
+        "qingTerm": "Largest Extant Liao-Jin Buddhist Hall (East-Facing Khitan Rite)",
+        "mechanicsRole": "53.75m wide hall eliminates 12 front interior columns via shifted-column framing; Bhagavat Sutra Hall houses an aerial miniature timber bridge and pavilions.",
+        "spottingTip": "Two jaw-droppers in Datong: 4.5m tall glazed roof dragon-fish outside, and Liang Sicheng’s favorite 1038 AD miniature wooden \"Heavenly Palace\" inside!"
+      },
       "keywords": [
         "华严寺",
         "大同古城",
@@ -1998,6 +2327,13 @@
       "mortiseDetail": "平板枋与额枋施燕尾榫环锁柱头，金龙和玺彩画覆护木表防蛀防腐。",
       "spottingTip": "雪落故宫仰望太和殿，一眼看懂明清与唐宋的最大变化：太和殿檐下斗拱变得密密麻麻像华丽项链（每间多达7～8朵平身科），单朵只有柱高的五分之一！再数飞檐垂脊——骑凤仙人后面整整齐齐蹲着10只神兽，末尾“行什”天下独一份！",
       "dynastyNote": "初名奉天殿（永乐十八年，1420）、皇极殿，清顺治改名太和殿，现存主体为康熙三十四年（1695）重建规制。",
+      "en": {
+        "tierLabel": "Ming-Qing (1420 / 1695 AD) · Pinnacle of Imperial Palace Hierarchy",
+        "songTerm": "11-Bay Double-Eave Four-Slope Imperial Throne Hall",
+        "qingTerm": "11-Bay Chongyan Wudian · 11-Cai Liujin Dougong · 10 Ridge Beasts",
+        "mechanicsRole": "Showcases Qing \"Liujin Dougong\" whose rear tails slope upward like steelyard levers under interior purlins, while 72 floating columns on marble plinths weather major regional earthquakes.",
+        "spottingTip": "Notice how Ming/Qing Dougong line the eaves like a dense jeweled necklace (1/5 column height)—then count all 10 beasts ending in winged Xingshi!"
+      },
       "keywords": [
         "太和殿",
         "故宫",

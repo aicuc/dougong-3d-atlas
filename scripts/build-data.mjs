@@ -19,6 +19,7 @@ import {
   songQingGlossary,
   fieldQaPresets,
   atlasItems,
+  localizeItem,
 } from '../src/data/index.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,29 +47,39 @@ const payload = {
   caiFenGrades,
   songQingGlossary,
   fieldQaPresets,
-  items: atlasItems.map((item) => ({
-    id: item.id,
-    name: item.name,
-    enName: item.enName,
-    pinyin: item.pinyin,
-    category: item.category,
-    assembly: item.assembly,
-    subVariant: item.subVariant,
-    preferredMaterial: item.preferredMaterial || null,
-    linkedPartId: item.linkedPartId || null,
-    buildOrder: item.buildOrder,
-    tierLabel: item.tierLabel,
-    songTerm: item.songTerm,
-    qingTerm: item.qingTerm,
-    caiFenSpec: item.caiFenSpec,
-    pos: item.pos,
-    explodeVec: item.explodeVec,
-    mechanicsRole: item.mechanicsRole,
-    mortiseDetail: item.mortiseDetail,
-    spottingTip: item.spottingTip,
-    dynastyNote: item.dynastyNote,
-    keywords: item.keywords,
-  })),
+  items: atlasItems.map((item) => {
+    const enLoc = localizeItem(item, 'en');
+    return {
+      id: item.id,
+      name: item.name,
+      enName: item.enName,
+      pinyin: item.pinyin,
+      category: item.category,
+      assembly: item.assembly,
+      subVariant: item.subVariant,
+      preferredMaterial: item.preferredMaterial || null,
+      linkedPartId: item.linkedPartId || null,
+      buildOrder: item.buildOrder,
+      tierLabel: item.tierLabel,
+      songTerm: item.songTerm,
+      qingTerm: item.qingTerm,
+      caiFenSpec: item.caiFenSpec,
+      pos: item.pos,
+      explodeVec: item.explodeVec,
+      mechanicsRole: item.mechanicsRole,
+      mortiseDetail: item.mortiseDetail,
+      spottingTip: item.spottingTip,
+      dynastyNote: item.dynastyNote,
+      en: {
+        tierLabel: enLoc.tierLabel,
+        songTerm: enLoc.songTerm,
+        qingTerm: enLoc.qingTerm,
+        mechanicsRole: enLoc.mechanicsRole,
+        spottingTip: enLoc.spottingTip,
+      },
+      keywords: item.keywords,
+    };
+  }),
 };
 
 fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
