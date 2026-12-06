@@ -1,0 +1,72 @@
+{
+  "name": "guangou-dougong-3d-atlas",
+  "version": "1.0.0",
+  "description": "GuanGou (观构) — Interactive 3D Chinese Ancient Timber Architecture, Dougong Bracket & Mortise-Tenon Exploded Atlas Web Component + structured Song Yingzao Fashi & Qing architectural dataset. Zero external runtime dependencies.",
+  "type": "module",
+  "main": "./src/lib/index.js",
+  "module": "./src/lib/index.js",
+  "types": "./src/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/index.js"
+    },
+    "./viewer": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/dougong-viewer.js"
+    },
+    "./scene": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/scene/dougong-scene.js"
+    },
+    "./data": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/data/index.js"
+    },
+    "./data.json": "./data/dougong-atlas.json"
+  },
+  "files": [
+    "src/data/",
+    "src/lib/",
+    "src/scene/",
+    "src/vendor/",
+    "data/dougong-atlas.json",
+    "licenses/",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "./src/lib/dougong-viewer.js"
+  ],
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "check": "node scripts/check-integrity.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aicuc/dougong-3d-atlas.git"
+  },
+  "homepage": "https://aicuc.github.io/dougong-3d-atlas/",
+  "keywords": [
+    "dougong",
+    "mortise-tenon",
+    "sunmao",
+    "yingzao-fashi",
+    "chinese-architecture",
+    "ancient-timber",
+    "threejs",
+    "webgl",
+    "web-component",
+    "3d-atlas",
+    "exploded-view",
+    "cultural-heritage"
+  ],
+  "author": "aicuc",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

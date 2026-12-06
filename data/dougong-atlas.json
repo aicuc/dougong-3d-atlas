@@ -1,0 +1,2012 @@
+{
+  "schema": "https://aicuc.github.io/dougong-3d-atlas/schema/v1",
+  "name": "guangou-dougong-3d-atlas",
+  "version": "1.0.0",
+  "heritageNote": "Educational architectural heritage & structural visualization based on Li Jie’s Song Dynasty Yingzao Fashi (1103 AD) and Qing Gongcheng Zuofa Zeli (1734 AD). Not for structural engineering construction blueprints.",
+  "counts": {
+    "categories": 5,
+    "totalItems": 48,
+    "dougongParts": 16,
+    "roofItems": 7,
+    "ridgeBeasts": 12,
+    "mortiseJoints": 6,
+    "landmarks": 7,
+    "songQingGlossary": 10,
+    "fieldQaPresets": 8
+  },
+  "categories": [
+    {
+      "id": "dougong",
+      "name": "斗拱铺作",
+      "enName": "Dougong Bracket Tiers",
+      "badge": "材分制 · 16构",
+      "color": "#dfb160",
+      "assembly": "dougong",
+      "summary": "柱头与屋檐之间的千钧弹簧层，以斗承栱、以昂作杠杆，不费一钉挑出四米深檐并消解强震能量。"
+    },
+    {
+      "id": "roof",
+      "name": "屋顶规制",
+      "enName": "Imperial Roof Hierarchy",
+      "badge": "五等礼制 · 7构",
+      "color": "#6ca89a",
+      "assembly": "roof",
+      "summary": "重檐庑殿、九脊歇山、悬山、硬山、攒尖五大等级，配合宋代“举折”凹曲面实现导水疾驰与反宇采光。"
+    },
+    {
+      "id": "beast",
+      "name": "屋脊瑞兽",
+      "enName": "Ridge Guardians & Beasts",
+      "badge": "鸱吻十兽 · 12构",
+      "color": "#e0844f",
+      "assembly": "roof",
+      "summary": "正脊吞脊鸱吻与垂脊骑凤仙人领衔十走兽，既是皇权礼制符号，更是栓固脊瓦、封闭铁钉防水的构造巧思。"
+    },
+    {
+      "id": "joint",
+      "name": "榫卯咬合",
+      "enName": "Mortise-Tenon Interlocks",
+      "badge": "阴阳自锁 · 6构",
+      "color": "#c83e2b",
+      "assembly": "joint",
+      "summary": "以木制木、阴阳互补的半刚性节点：燕尾抗拉、粽角藏纹、楔钉锁梁、穿带防裂、管脚滑移隔震。"
+    },
+    {
+      "id": "landmark",
+      "name": "传世名殿",
+      "enName": "Extant Timber Landmarks",
+      "badge": "唐辽宋明清 · 7殿",
+      "color": "#d49a89",
+      "assembly": "dougong",
+      "summary": "从五台山佛光寺、应县木塔、晋祠圣母殿、大同善化华严到北京故宫太和殿，一眼看懂千年木构演变。"
+    }
+  ],
+  "caiFenGrades": [
+    {
+      "grade": "一等材",
+      "ratio": "广 9寸 × 厚 6寸",
+      "usage": "九至十一开间至尊大殿（皇宫正殿、大寺主殿）",
+      "fenNote": "1材高 = 15分，宽 = 10分；栔高6分宽4分"
+    },
+    {
+      "grade": "二等材",
+      "ratio": "广 8.25寸 × 厚 5.5寸",
+      "usage": "七至九开间大殿（如大同善化寺、华严寺级别）",
+      "fenNote": "足材（材+栔）总高 21分，常见于华栱与下昂断面"
+    },
+    {
+      "grade": "三等材",
+      "ratio": "广 7.5寸 × 厚 5寸",
+      "usage": "五至七开间殿堂或高大亭阁（如晋祠圣母殿级别）",
+      "fenNote": "宋代最典范殿堂用材，比例舒展劲健"
+    },
+    {
+      "grade": "清代斗口制",
+      "ratio": "一等斗口 6寸（缩小近半）",
+      "usage": "明清官式大殿（故宫太和殿用三等至二等斗口）",
+      "fenNote": "清代斗拱缩小为柱高1/5，由结构挑梁退化为装饰垫层"
+    }
+  ],
+  "songQingGlossary": [
+    {
+      "aspect": "等级计量单位",
+      "song": "铺作（四铺作～八铺作，按出跳层数+3计）",
+      "qing": "踩（三踩～十一踩，按内外拽横拱列数计）",
+      "insight": "宋五铺作（出两跳）大致对应清五踩；宋七铺作（出四跳）对应清九踩。"
+    },
+    {
+      "aspect": "模数基准制度",
+      "song": "材分八等制（1材高15分·厚10分）",
+      "qing": "斗口十一等制（以坐斗开口宽1斗口为10分）",
+      "insight": "整座大殿小到一颗销钉、大到十米栋梁，皆由同一“木构DNA模数”放大缩小生成，堪比900年前的工业化预制装配建筑！"
+    },
+    {
+      "aspect": "斗拱与柱高比例",
+      "song": "硕大雄健，斗拱高达柱高的 1/3 ～ 1/2",
+      "qing": "纤巧繁密，斗拱缩小至柱高的 1/5 ～ 1/6",
+      "insight": "3秒断代铁律：斗拱大如巨伞、一间仅放1～2朵补间＝唐辽宋金；斗拱小如花边、一间塞满6～8朵＝明清！"
+    },
+    {
+      "aspect": "柱头大斗名称",
+      "song": "栌斗（斗欹内凹优美弧杀）",
+      "qing": "坐斗 / 大斗（斗欹平直斜杀）",
+      "insight": "看柱顶最大方木块的下半截斜面是“凹弧”还是“直线”，立辨宋风与清式。"
+    },
+    {
+      "aspect": "纵向出跳弓木",
+      "song": "华栱 / 抄栱（一跳曰一抄）",
+      "qing": "翘（头翘、二翘）",
+      "insight": "凡垂直于墙面向外捅出的水平弯弓短木，宋呼“华栱”，清呼“翘”。"
+    },
+    {
+      "aspect": "斜向挑檐杠杆",
+      "song": "下昂（真昂杠杆，批竹昂嘴直通内梁）",
+      "qing": "昂（外檐多为水平象鼻假昂，或溜金秤杆）",
+      "insight": "唐宋下昂是真正撬起四米深檐的力学跷跷板；明清挑檐缩短，昂嘴多化为雕饰。"
+    },
+    {
+      "aspect": "横向诸栱定名",
+      "song": "泥道栱 · 瓜子栱 · 慢栱 · 令栱",
+      "qing": "正心瓜栱 · 外拽瓜栱 · 万栱 · 厢栱",
+      "insight": "清代以“正心/外拽/里拽”标明位置，以“瓜/万/厢”区分长短。"
+    },
+    {
+      "aspect": "小斗与升定名",
+      "song": "交互斗（十字口）· 齐心斗 · 散斗（单槽）",
+      "qing": "十八斗（十字口）· 槽升子 · 三才升（单槽）",
+      "insight": "清代严格区分：开十字槽的叫“斗”，只开一道单槽的统称“升”。"
+    },
+    {
+      "aspect": "承瓦横向圆木",
+      "song": "槫（脊槫、平槫、橑檐槫）",
+      "qing": "檩 / 桁（脊檩、金檩、挑檐檩）",
+      "insight": "《营造法式》一律写作“槫”，明清《工程做法》一律写作“檩”或“桁”。"
+    },
+    {
+      "aspect": "屋面凹曲算法",
+      "song": "举折法（先定脊高，自上而下逐槫折落）",
+      "qing": "举架法（自檐步五举、七举、九举向上累加）",
+      "insight": "唐宋屋顶坡度平缓舒展（约26°），出檐极深；明清屋顶高耸陡峭（达35°+），气势威严。"
+    }
+  ],
+  "fieldQaPresets": [
+    {
+      "id": "qa-dynasty",
+      "question": "怎么3秒分清唐宋古建和明清古建？",
+      "shortLabel": "3秒断代：唐宋 vs 明清",
+      "targetId": "DG-XIAANG-1",
+      "assembly": "dougong",
+      "answer": "抬头盯住柱头上的【斗拱】看三眼：① 看大小——斗拱硕大占柱子一半高、两柱之间只有1朵的是唐辽宋，斗拱细密像项链一排七八朵的是明清；② 看昂嘴——像削尖竹片斜插进殿里的是唐宋批竹真昂，弯成象鼻子的是明清假昂；③ 看屋顶——平缓大深檐是唐宋，高耸陡屋顶是明清！"
+    },
+    {
+      "id": "qa-seismic",
+      "question": "不用一根铁钉怎么抗住8级大地震？",
+      "shortLabel": "无钉抗震黑科技",
+      "targetId": "MT-GUANJIAO",
+      "assembly": "joint",
+      "answer": "靠“以柔克刚”三重防线：① 底层【管脚榫浮放】——柱子不埋进土里而是站在石础上，地震时微幅滑移摇摆隔绝横波；② 中层【燕尾榫锁框】——阑额把整圈木柱拉成不断裂的闭合木箍；③ 顶层【斗拱万千榫卯摩擦】——成百上千块斗与栱像汽车减震弹簧和刹车片一样相互微搓耗散地震能量，震后靠百吨屋瓦自重稳稳压回原位！"
+    },
+    {
+      "id": "qa-ang",
+      "question": "什么是“下昂”？为什么说它是木构跷跷板？",
+      "shortLabel": "什么是下昂杠杆",
+      "targetId": "DG-XIAANG-1",
+      "assembly": "dougong",
+      "answer": "在斗拱里斜着向下伸出尖嘴的长木条就是【下昂】！它以柱头华栱为支点（Fulcrum）：前半截昂嘴向外托起几吨重的深远飞檐，后半截昂尾斜向上伸进殿内压在粗大内梁底下——用殿内梁架的重量把外面的飞檐稳稳“撬”起来，是900多年前教科书级的杠杆原理！"
+    },
+    {
+      "id": "qa-roof-diff",
+      "question": "庑殿顶和歇山顶怎么一眼区分？",
+      "shortLabel": "庑殿 vs 歇山一眼认",
+      "targetId": "RF-XIESHAN",
+      "assembly": "roof",
+      "answer": "绕到大殿左右侧面（山面）看一眼立判：如果侧面也是一整片斜瓦坡直接滑到檐口，四面全是斜坡共五条脊，是皇权至高【庑殿顶】（如故宫太和殿）；如果侧面屋顶滑到半途突然“歇了一脚”，露出一个三角形木雕山花，下面再甩出裙檐共九条脊，就是秀美灵动的【九脊歇山顶】（如天安门、晋祠圣母殿）！"
+    },
+    {
+      "id": "qa-beasts",
+      "question": "故宫屋脊上的小动物按什么顺序排？行什是什么？",
+      "shortLabel": "屋脊十神兽口诀",
+      "targetId": "RB-XINGSHI",
+      "assembly": "roof",
+      "answer": "最前头领路的不算走兽，叫【骑凤仙人】；后面按 1、3、5、7、9 单数排队，满分口诀：“一龙二凤三狮子，天马海马六狻猊，押鱼獬豸九斗牛，唯有太和添行什”！第十只长翅膀拿金刚杵的猴面雷神【行什】，全中国仅故宫太和殿独享！它们底下全盖着防漏雨的大瓦钉！"
+    },
+    {
+      "id": "qa-curve",
+      "question": "为什么中国古建屋顶都是优美的凹曲飞檐？",
+      "shortLabel": "举折飞檐的科学",
+      "targetId": "RF-JUZHE",
+      "assembly": "roof",
+      "answer": "这叫宋代【举折】曲线！并非单纯为了好看，而是流体力学与采光杰作：屋脊高处坡陡，让暴雨积雪瞬间加速冲下；到了檐口坡度变平并借飞椽微翘，像跳台滑雪一样把雨水远远抛离木柱根部数米之外（吐水疾而霤远），同时避免低垂深檐遮挡冬日温暖阳光照进室内！"
+    },
+    {
+      "id": "qa-yingxian",
+      "question": "山西应县木塔为什么纯木无钉千年不倒？",
+      "shortLabel": "应县木塔不倒之谜",
+      "targetId": "LM-YINGXIAN",
+      "assembly": "dougong",
+      "answer": "67.31米高的应县木塔藏着现代摩天大楼“筒中筒+刚柔交替”的鼻祖智慧：外观五层明层用柱与54种柔性斗拱耗能减震，每两层之间却藏着一层看不见的“暗层”布满三角形斜撑木梁锁死刚度（明五暗四实为九层）！刚柔相济，硬扛多次大地震与炮击而不倒。"
+    },
+    {
+      "id": "qa-sunmao",
+      "question": "燕尾榫和粽角榫各有什么精妙玄机？",
+      "shortLabel": "燕尾与粽角玄机",
+      "targetId": "MT-ZONGJIAO",
+      "assembly": "joint",
+      "answer": "【燕尾榫】前宽后窄呈梯形，专治水平拉力，越拉越紧不松脱，用来锁紧整圈大殿柱头；【粽角榫】则是三维美学巅峰，X/Y/Z三根木料在转角各切两个45°斜肩并暗藏双榫咬合，拼好后外表找不到任何木头横茬，严丝合缝如粽子尖！"
+    }
+  ],
+  "items": [
+    {
+      "id": "DG-COL",
+      "name": "檐柱与柱头卷杀",
+      "enName": "Eave Column & Entasis (Yanzhu)",
+      "pinyin": "Yánzhù",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 1,
+      "tierLabel": "第一层 · 柱础立架",
+      "songTerm": "檐柱（梭柱卷杀 · 侧脚生起）",
+      "qingTerm": "檐柱（直圆柱 · 平础）",
+      "caiFenSpec": "柱径 2材1栔～3材（约 42～45分），柱头四瓣卷杀收分",
+      "pos": [
+        0,
+        -1.85,
+        0
+      ],
+      "explodeVec": [
+        0,
+        -1.65,
+        0
+      ],
+      "mechanicsRole": "承接整朵斗拱汇集的数十吨屋盖竖向荷载；宋构外圈檐柱向内微倾约1%（侧脚），四角柱逐根抬高（生起），让大殿重心内聚，大震时摇摆自动回正。",
+      "mortiseDetail": "柱顶中央留馒头榫直插栌斗底面卯眼，柱侧开燕尾卯口咬合阑额，柱根留管脚榫落入覆盆石础。",
+      "spottingTip": "去山西看唐宋古殿，蹲在墙角顺着柱列瞄一眼：柱子不是死板垂直的！柱顶微微圆润收细（卷杀），外檐柱略向殿心倾斜（侧脚），越看越像有呼吸的生命体。",
+      "dynastyNote": "唐辽宋盛行梭柱卷杀与明显侧脚生起（如佛光寺、晋祠）；明清改为上下等粗直圆柱，取消生起。",
+      "keywords": [
+        "檐柱",
+        "卷杀",
+        "侧脚",
+        "生起",
+        "梭柱",
+        "柱础",
+        "抗震",
+        "怎么分唐代和明清",
+        "不用铁钉怎么抗震"
+      ]
+    },
+    {
+      "id": "DG-LUDOU",
+      "name": "栌斗",
+      "enName": "Cap Block (Ludou / Zuodou)",
+      "pinyin": "Lúdǒu",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 2,
+      "tierLabel": "第二层 · 万钧总枢",
+      "songTerm": "栌斗（耳·平·欹三段弧杀）",
+      "qingTerm": "坐斗 / 大斗（平直斜杀）",
+      "caiFenSpec": "方广 32分，总高 20分（斗耳8分、斗平4分、斗欹8分内凹）",
+      "pos": [
+        0,
+        -0.58,
+        0
+      ],
+      "explodeVec": [
+        0,
+        -0.82,
+        0
+      ],
+      "mechanicsRole": "整朵斗拱最底部的“总枢纽底座”！上方所有华栱、泥道栱、下昂与屋檐传递的百吨重力与水平剪力，最终全部收束于这只大木斗再导入檐柱。",
+      "mortiseDetail": "顶部开深8分的“十字卯口”承接华栱与泥道栱正交咬合；底部中心开暗卯套住檐柱馒头榫，抗扭防滑。",
+      "spottingTip": "抬头先找柱头正上方那只最大、最厚的方形木块就是栌斗！秘诀：看它下半截斜面（斗欹）——向内柔美凹弧的是唐辽宋古物，直愣愣像切豆腐斜面的多是明清重修。",
+      "dynastyNote": "唐宋栌斗硕大雄浑，斗欹呈优美内凹曲线（锼出弧线）；明清称“坐斗”，体量骤缩且斗欹拉直。",
+      "keywords": [
+        "栌斗",
+        "坐斗",
+        "大斗",
+        "斗欹",
+        "十字卯口",
+        "怎么分唐代和明清",
+        "受力核心",
+        "最底部"
+      ]
+    },
+    {
+      "id": "DG-HUAGONG-1",
+      "name": "第一跳华栱",
+      "enName": "1st Cantilever Gong (Huagong / Qiao)",
+      "pinyin": "Huágǒng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "第三层 · 首跳出檐",
+      "songTerm": "第一跳华栱（抄栱 · 足材）",
+      "qingTerm": "头翘",
+      "caiFenSpec": "长 60分（前后各出一跳30分），足材高 21分、厚 10分",
+      "pos": [
+        0,
+        -0.22,
+        0
+      ],
+      "explodeVec": [
+        0,
+        -0.35,
+        0.95
+      ],
+      "mechanicsRole": "垂直于墙面、向殿外与殿内双向悬挑的第一级悬臂梁（“一抄”）。每向外挑出“一跳”（宋制30分），就把屋檐支点向外推移一步，缩短大梁跨度并分担弯矩。",
+      "mortiseDetail": "中央下方开半槽落入栌斗纵向卯口，中央上方开十字半槽与泥道栱上下正交“咬十字”自锁。",
+      "spottingTip": "站在大殿正面仰望，凡是“迎着你鼻尖方向捅出来”的弓形短木，宋代统称【华栱】（一跳叫一抄），清代改叫【翘】！数它捅出来几层，就知道是几跳几铺作。",
+      "dynastyNote": "《营造法式》规定华栱用足材（高21分）以增强抗剪截面；“双抄”即两层华栱连续出跳。",
+      "keywords": [
+        "华栱",
+        "抄栱",
+        "头翘",
+        "翘",
+        "出跳",
+        "第一跳",
+        "双抄",
+        "悬臂梁"
+      ]
+    },
+    {
+      "id": "DG-NIDAO",
+      "name": "泥道栱",
+      "enName": "Wall-Plane Gong (Nidaogong)",
+      "pinyin": "Nídàogǒng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 4,
+      "tierLabel": "第三层 · 纵横十字锁",
+      "songTerm": "泥道栱",
+      "qingTerm": "正心瓜栱",
+      "caiFenSpec": "长 62分，单材高 15分、厚 10分，两端四瓣卷杀",
+      "pos": [
+        0,
+        -0.18,
+        0
+      ],
+      "explodeVec": [
+        -1.15,
+        -0.25,
+        0
+      ],
+      "mechanicsRole": "平行于墙面、横亘在柱头中轴线上的第一根横向短栱。与第一跳华栱在栌斗内十字正交咬合，既稳固华栱侧向倾覆，又向上托起柱头墙体（泥道）与慢栱。",
+      "mortiseDetail": "正中底部刻半槽骑跨于第一跳华栱之上，两端留升口与暗销孔承托散斗。",
+      "spottingTip": "紧贴着墙面左右横开、直接插在栌斗里的那根横木就是泥道栱（因为古时两端之间常抹泥墙封护防鸟雀，故名“泥道”）。",
+      "dynastyNote": "宋称泥道栱，清代因位于柱中线（正心缝）改称“正心瓜栱”。",
+      "keywords": [
+        "泥道栱",
+        "正心瓜栱",
+        "横向栱",
+        "十字相交",
+        "卷杀"
+      ]
+    },
+    {
+      "id": "DG-JIAOHU",
+      "name": "交互斗",
+      "enName": "Cross-Bearing Block (Jiaohudou)",
+      "pinyin": "Jiāohùdǒu",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 5,
+      "tierLabel": "第四层 · 跳头十字枢",
+      "songTerm": "交互斗",
+      "qingTerm": "十八斗",
+      "caiFenSpec": "方广 18分，高 10分，开十字卯口",
+      "pos": [
+        0,
+        0.08,
+        0.78
+      ],
+      "explodeVec": [
+        0,
+        0.12,
+        1.35
+      ],
+      "mechanicsRole": "坐落在华栱与下昂跳头尖端，专门承接“纵横十字交叉两根栱/昂”的二层枢纽小斗。在地震往复推拉时，交互斗与卯口间的微小摩擦滑移就像汽车刹车片一样耗散动能。",
+      "mortiseDetail": "底面设暗销眼扣住华栱跳头升口，顶面开纵横十字卯槽同时夹持第二跳华栱与横向瓜子栱。",
+      "spottingTip": "只要看到跳出来的小方木块顶上“横竖十字架着两根木头”，它一定叫【交互斗】（清代因宽1.8斗口俗称十八斗）；只托一根横木的才叫散斗。",
+      "dynastyNote": "宋名交互斗（直指纵横交互之义），清代按尺寸定名“十八斗”。",
+      "keywords": [
+        "交互斗",
+        "十八斗",
+        "跳头",
+        "摩擦耗能",
+        "不用铁钉怎么抗震"
+      ]
+    },
+    {
+      "id": "DG-MANGONG",
+      "name": "慢栱",
+      "enName": "Extended Wall Gong (Mangong)",
+      "pinyin": "Màngǒng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 6,
+      "tierLabel": "第四层 · 展宽承重",
+      "songTerm": "慢栱（甚长之栱）",
+      "qingTerm": "万栱（正心万栱 / 外拽万栱）",
+      "caiFenSpec": "长 92分（泥道栱与瓜子栱之上最长的横栱），单材高 15分",
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "explodeVec": [
+        1.35,
+        0.25,
+        0
+      ],
+      "mechanicsRole": "所有横向栱臂中最修长舒展的一根！横跨泥道栱或瓜子栱两端的散斗之上，像张开双臂的扁担一样把上方柱头枋与梁槫的集中荷载均匀摊开。",
+      "mortiseDetail": "腹底开两处卡口坐入下方散斗卯槽，顶面两端及正中承托散斗与齐心斗。",
+      "spottingTip": "在斗拱里找“左右伸得最长、像大鹏展翅一样”的那根横木，就是宋代的【慢栱】！到了清代“慢”字谐音演化成了【万栱】。",
+      "dynastyNote": "唐辽时期常省去慢栱（称“偷心造”，显得极度疏朗硬朗，如南禅寺）；宋以后多用慢栱（称“计心造”，层叠华丽）。",
+      "keywords": [
+        "慢栱",
+        "万栱",
+        "正心万栱",
+        "计心造",
+        "偷心造"
+      ]
+    },
+    {
+      "id": "DG-HUAGONG-2",
+      "name": "第二跳华栱",
+      "enName": "2nd Cantilever Gong (Erchao Huagong)",
+      "pinyin": "Èrtiào Huágǒng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 7,
+      "tierLabel": "第五层 · 双抄再挑",
+      "songTerm": "第二跳华栱（双抄）",
+      "qingTerm": "二翘",
+      "caiFenSpec": "长 90分（向前再挑一跳达60分），单材或足材断面",
+      "pos": [
+        0,
+        0.26,
+        0.36
+      ],
+      "explodeVec": [
+        0,
+        0.42,
+        1.55
+      ],
+      "mechanicsRole": "在第一跳华栱交互斗之上再度向外悬挑一跳，构成“双抄”结构。逐级外挑形成阶梯式悬臂叠梁，使深远屋檐的弯矩呈抛物线平滑递减至柱心。",
+      "mortiseDetail": "中部落入第一跳交互斗纵向槽，前端跳头托起二跳交互斗以承接瓜子栱及下昂。",
+      "spottingTip": "顺着第一根捅出来的华栱往外数第二层平着捅出来的弓形木，就是“双抄”的第二抄！再往上斜着插出来的尖嘴木就是“下昂”了。",
+      "dynastyNote": "五铺作至七铺作大殿常以“双抄”打底，再叠“单下昂”或“双下昂”，刚柔并济。",
+      "keywords": [
+        "第二跳华栱",
+        "双抄",
+        "二翘",
+        "悬挑",
+        "五铺作"
+      ]
+    },
+    {
+      "id": "DG-GUAZI",
+      "name": "瓜子栱",
+      "enName": "Outer Transverse Gong (Guazigong)",
+      "pinyin": "Guāzǐgǒng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 8,
+      "tierLabel": "第五层 · 跳头横锁",
+      "songTerm": "瓜子栱",
+      "qingTerm": "外拽瓜栱",
+      "caiFenSpec": "长 62分（短促精悍如瓜子），单材高 15分、厚 10分",
+      "pos": [
+        0,
+        0.3,
+        0.78
+      ],
+      "explodeVec": [
+        -1.35,
+        0.48,
+        0.85
+      ],
+      "mechanicsRole": "位于殿外跳头线上（华栱跳头之上、慢栱之下）的短横栱，横向串联外跳悬臂并托举外跳慢栱与罗汉枋，防止悬挑端侧向失稳。",
+      "mortiseDetail": "中心底槽与第二跳华栱十字半搭接于交互斗内，两端开升口置散斗。",
+      "spottingTip": "离开墙面悬在半空中（外跳线上）有上下两根一短一长的横木：底下短的叫【瓜子栱】，顶上长的叫【慢栱】，一短一长托起深檐！",
+      "dynastyNote": "宋称瓜子栱，清代简称“瓜栱”（外拽单材瓜栱）。",
+      "keywords": [
+        "瓜子栱",
+        "外拽瓜栱",
+        "瓜栱",
+        "计心造"
+      ]
+    },
+    {
+      "id": "DG-SANDOU",
+      "name": "散斗",
+      "enName": "Terminal Bearing Block (Sandou)",
+      "pinyin": "Sàndǒu",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 9,
+      "tierLabel": "第五层 · 栱端承托",
+      "songTerm": "散斗",
+      "qingTerm": "三才升",
+      "caiFenSpec": "长 14分、宽 16分、高 10分，仅开单向横槽",
+      "pos": [
+        0.82,
+        0.48,
+        0.78
+      ],
+      "explodeVec": [
+        1.45,
+        0.65,
+        0.92
+      ],
+      "mechanicsRole": "遍布在泥道栱、瓜子栱、慢栱、令栱左右两端的单向小木斗，将上层枋木与横栱荷载精准导入下层栱臂弧端，并在强震摇晃时提供数十个柔性微动垫点。",
+      "mortiseDetail": "仅开横向单槽（不通十字口），内植竹/木暗销与栱端升口咬合防滑脱。",
+      "spottingTip": "斗拱上数量最多、站在每根横木左右两头“排队托举”的小方木块就是【散斗】！宋代无论内外统称散斗，清代因宽三寸改称“三才升”。",
+      "dynastyNote": "宋代称“斗”（散斗），清代将单向开槽的小斗改称为“升”（三才升）。",
+      "keywords": [
+        "散斗",
+        "三才升",
+        "小斗",
+        "暗销"
+      ]
+    },
+    {
+      "id": "DG-XIAANG-1",
+      "name": "第一层下昂",
+      "enName": "Lower Slanted Lever (1st Xia'ang)",
+      "pinyin": "Xià'áng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 10,
+      "tierLabel": "第六层 · 斜向杠杆神技",
+      "songTerm": "下昂（批竹昂 · 真昂杠杆）",
+      "qingTerm": "头昂（多退化为象鼻假昂）",
+      "caiFenSpec": "全长逾 180分，斜角约 32°，足材高 21分，前端斜杀成批竹昂嘴",
+      "pos": [
+        0,
+        0.58,
+        0.42
+      ],
+      "explodeVec": [
+        0,
+        0.85,
+        1.85
+      ],
+      "mechanicsRole": "中国木构最惊世骇俗的力学发明——斜置跷跷板大杠杆！昂嘴向下斜伸至外檐托起千钧屋瓦，长长的昂尾斜向殿内上方压在“草栿/内梁”底下；利用殿内梁架自重作配重，轻松撬起四米飞檐！",
+      "mortiseDetail": "斜穿交互斗与栱心斜槽，中段以华栱跳头为支点（Fulcrum），昂尾设压昂栿栓口。",
+      "spottingTip": "3秒鉴别真古建秘诀：看斗拱里斜着伸出来的尖嘴木头【下昂】！如果像削尖的竹片（批竹昂）且真的一路斜插进殿内梁底，多为唐辽宋金真迹；如果尖嘴弯得像大象鼻子且后尾平平断开，多是明清装饰“假昂”！",
+      "dynastyNote": "佛光寺东大殿、晋祠圣母殿、应县木塔皆可见气势如虹的批竹/琴面真下昂；清代宫殿多改用溜金斗拱或平置假昂。",
+      "keywords": [
+        "下昂",
+        "什么是昂",
+        "什么是下昂杠杆",
+        "批竹昂",
+        "琴面昂",
+        "真昂",
+        "假昂",
+        "杠杆",
+        "跷跷板",
+        "怎么分唐代和明清"
+      ]
+    },
+    {
+      "id": "DG-XIAANG-2",
+      "name": "第二层下昂",
+      "enName": "Upper Slanted Lever (2nd Xia'ang)",
+      "pinyin": "Èrcéng Xià'áng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 11,
+      "tierLabel": "第七层 · 双昂远挑",
+      "songTerm": "第二层下昂（双下昂并列斜挑）",
+      "qingTerm": "二昂",
+      "caiFenSpec": "平行叠架于首昂之上，再向外挑出一跳（总出跳达四跳 120分）",
+      "pos": [
+        0,
+        0.86,
+        0.68
+      ],
+      "explodeVec": [
+        0,
+        1.18,
+        2.15
+      ],
+      "mechanicsRole": "与第一层下昂平行叠置构成“双下昂”，将悬挑支点推至第四跳（距柱心约3.5～4米），同时两根斜昂在纵剖面上组成斜撑三角桁架，显著提升抗水平风载与地震剪力刚度。",
+      "mortiseDetail": "腹底斜骑首昂背槽与交互斗斜口，前端昂嘴顶面平削坐交互斗以承令栱与耍头。",
+      "spottingTip": "在五台山佛光寺东大殿或大同善化寺仰头数斜尖嘴：上下两根斜尖嘴平行像双剑出鞘，这就是高等级大殿才配拥有的“双下昂”！",
+      "dynastyNote": "唐五台山佛光寺东大殿“七铺作双抄双下昂”即以此双昂结构撑起近四米深远唐风出檐。",
+      "keywords": [
+        "双下昂",
+        "第二层下昂",
+        "二昂",
+        "佛光寺",
+        "深远出檐",
+        "什么是昂"
+      ]
+    },
+    {
+      "id": "DG-SHUATOU",
+      "name": "耍头（蚂蚱头）",
+      "enName": "Tenon Nose / Shuatou",
+      "pinyin": "Shuǎtóu",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 12,
+      "tierLabel": "第八层 · 昂上锁鼻",
+      "songTerm": "耍头（批竹耍头 / 蚂蚱头）",
+      "qingTerm": "耍头（霸王拳 / 龙头耍头）",
+      "caiFenSpec": "与最外跳令栱十字相交，前端出跳雕饰蚂蚱头或批竹斜杀",
+      "pos": [
+        0,
+        1.08,
+        1.18
+      ],
+      "explodeVec": [
+        0,
+        1.38,
+        2.45
+      ],
+      "mechanicsRole": "压在最上层下昂之上的水平纵向拉结木（实为梁头或衬方头延伸出跳），与最外跳令栱十字咬合，向下压紧双下昂避免昂身翘起脱卯，向内拉结内槽梁架。",
+      "mortiseDetail": "与令栱在最外跳交互斗内十字半槽互锁，尾部深入殿内与乳栿或剳牵相接。",
+      "spottingTip": "看最上面一根斜尖嘴（下昂）头顶正上方，还有一根平着伸出来、端头雕成蚂蚱脑袋或斜切面的木鼻，它就叫【耍头】——专门压住下昂不让它乱翘！",
+      "dynastyNote": "唐宋耍头简洁凌厉（批竹型或素雅蚂蚱头），明清常精雕为霸王拳、象头或龙首。",
+      "keywords": [
+        "耍头",
+        "蚂蚱头",
+        "批竹耍头",
+        "霸王拳"
+      ]
+    },
+    {
+      "id": "DG-LINGGONG",
+      "name": "令栱",
+      "enName": "Outermost Eave Gong (Linggong)",
+      "pinyin": "Lìnggǒng",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 13,
+      "tierLabel": "第八层 · 挑檐先锋",
+      "songTerm": "令栱（最外跳单栱）",
+      "qingTerm": "厢栱",
+      "caiFenSpec": "长 72分，单材高 15分、厚 10分，居最外跳跳头承托替木与橑檐槫",
+      "pos": [
+        0,
+        1.12,
+        1.32
+      ],
+      "explodeVec": [
+        -1.1,
+        1.52,
+        1.95
+      ],
+      "mechanicsRole": "站在整朵斗拱悬挑最前线（第四跳顶端）的单根横栱！直接托起替木与最外圈屋檐大檩（橑檐槫），是把深远飞檐重量第一时间接住并传给下昂尖嘴的前哨横梁。",
+      "mortiseDetail": "中央与耍头十字相交坐于昂端交互斗，两端设散斗、中央设齐心斗共托替木。",
+      "spottingTip": "斗拱最外沿、紧贴着屋檐圆形挑檐檩底下的那最后一根单层横木，宋代叫【令栱】，清代叫【厢栱】。",
+      "dynastyNote": "《营造法式》规定最外跳及殿内梁底单层承槫之栱皆称令栱，不重设慢栱。",
+      "keywords": [
+        "令栱",
+        "厢栱",
+        "最外跳",
+        "挑檐"
+      ]
+    },
+    {
+      "id": "DG-QIXINDOU",
+      "name": "齐心斗",
+      "enName": "Center Alignment Block (Qixindou)",
+      "pinyin": "Qíxīndǒu",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 14,
+      "tierLabel": "第九层 · 中轴定心",
+      "songTerm": "齐心斗",
+      "qingTerm": "槽升子",
+      "caiFenSpec": "宽 16分、高 10分，安于令栱或慢栱正中心",
+      "pos": [
+        0,
+        1.32,
+        1.32
+      ],
+      "explodeVec": [
+        0,
+        1.78,
+        2.05
+      ],
+      "mechanicsRole": "端坐在最顶层令栱正中央（中轴线“齐心”位置），与左右两枚散斗形成“一栱三斗”三点等距支撑，防止替木在橑檐槫重压下中部下挠折断。",
+      "mortiseDetail": "底植暗销入令栱背中心卯孔，顶开横向通槽嵌合替木底脊。",
+      "spottingTip": "看最顶层横木（令栱）上面：左右两头各有一只散斗，正中间还端端正正坐着一只小斗，三点一线托着垫板——正中间这只就叫【齐心斗】！",
+      "dynastyNote": "宋代极重齐心斗（取齐心协力承重之意），清代多在正心慢栱上设“槽升子”，厢栱上常省去中间升而仅留两端三才升。",
+      "keywords": [
+        "齐心斗",
+        "槽升子",
+        "一栱三斗"
+      ]
+    },
+    {
+      "id": "DG-TIMU",
+      "name": "替木",
+      "enName": "Purlin Bearing Pad Timber (Timu)",
+      "pinyin": "Tìmù",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 15,
+      "tierLabel": "第九层 · 护槫减剪垫木",
+      "songTerm": "替木（槫下垫木）",
+      "qingTerm": "替木 / 挑檐枋垫板",
+      "caiFenSpec": "长约 120～140分，高 8～10分，两端斜杀卷瓣",
+      "pos": [
+        0,
+        1.48,
+        1.32
+      ],
+      "explodeVec": [
+        0,
+        2.05,
+        1.75
+      ],
+      "mechanicsRole": "垫在圆形屋檩（橑檐槫）与令栱小斗之间的扁长托木。“替”即代替屋檩承受支座高剪力并减小两朵斗拱之间屋檩的净跨度，同时方便两根圆木屋檩在此搭接续长！",
+      "mortiseDetail": "底面刻卡槽扣住齐心斗与两端散斗，顶面刨出微凹弧槽稳稳托抱圆形橑檐槫。",
+      "spottingTip": "在圆形屋檐大木棍（槫/檩）正下方，有一块扁平、两头微微斜收的垫板木，像托盘一样托着圆木，这就是“替屋檩受累”的【替木】。",
+      "dynastyNote": "汉唐宋古建几乎必施替木；明清随着挑檐枋加大，外檐替木逐渐与挑檐枋合并或简化。",
+      "keywords": [
+        "替木",
+        "垫木",
+        "护槫",
+        "减跨"
+      ]
+    },
+    {
+      "id": "DG-LIAOYAN",
+      "name": "橑檐槫与飞椽瓦口",
+      "enName": "Eave Purlin & Flying Rafters (Liaoyantuan)",
+      "pinyin": "Liǎoyántuán",
+      "category": "dougong",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 16,
+      "tierLabel": "第十层 · 飞檐覆瓦收官",
+      "songTerm": "橑檐槫（圆椽 + 飞子）",
+      "qingTerm": "挑檐檩（脑椽/檐椽 + 飞椽）",
+      "caiFenSpec": "橑檐槫径 18～22分；圆檐椽上叠方飞椽，挑出轻盈反宇飞檐",
+      "pos": [
+        0,
+        1.82,
+        1.38
+      ],
+      "explodeVec": [
+        0,
+        2.55,
+        1.85
+      ],
+      "mechanicsRole": "整朵斗拱托举的终极目标！圆形橑檐槫承接斜向落下的圆形檐椽，檐椽前端再叠钉楔形方木“飞椽（飞子）”向上微翘，铺望板、覆筒板琉璃瓦与勾头滴水，把漫天风雪雨水远远抛离木柱台基之外！",
+      "mortiseDetail": "橑檐槫两端以燕尾/半搭榫在替木正中续接；圆椽与方飞椽以椽碗、瓦口板咬合排布。",
+      "spottingTip": "站在殿檐下抬头看屋檐最边缘：底下排成一排“圆脑袋”的是【檐椽】，圆脑袋上面还叠着一排“方脑袋”往上翘的是【飞椽】！一圆一方，才造出了中国古建轻盈欲飞的翼角！",
+      "dynastyNote": "宋称屋檩为“槫”（橑檐槫）、飞椽为“飞子”；清代改称“挑檐檩”与“飞椽”。",
+      "keywords": [
+        "橑檐槫",
+        "挑檐檩",
+        "槫",
+        "檩",
+        "飞椽",
+        "飞子",
+        "檐椽",
+        "飞檐",
+        "雪落故宫"
+      ]
+    },
+    {
+      "id": "RF-WUDIAN",
+      "name": "重檐庑殿顶",
+      "enName": "Double-Eave Hip Roof (Chongyan Wudian)",
+      "pinyin": "Chóngyán Wǔdiàndǐng",
+      "category": "roof",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "屋顶至尊 · 四面斜坡五脊",
+      "songTerm": "四阿顶（重檐四阿殿）",
+      "qingTerm": "重檐庑殿顶",
+      "caiFenSpec": "一条正脊 + 四条垂脊（重檐另加四条围脊），等级冠绝天下",
+      "pos": [
+        0,
+        1.35,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.35,
+        0
+      ],
+      "mechanicsRole": "四面斜坡屋面将风压向四周平顺导流，无垂直迎风山墙，抗台风与暴雪侧推性能最优；下层重檐（副阶周匝）进一步保护高大檐柱免受雨水冲刷。",
+      "mortiseDetail": "四隅由大角梁、子角梁与推山构造放射交接于金柱与平梁之上。",
+      "spottingTip": "去故宫或佛光寺一眼认庑殿顶：看建筑左右两侧（山面）——没有三角形墙壁露出来！前、后、左、右四个方向全是斜瓦坡一路滑到底，这就是帝王与佛祖最高规制的【庑殿顶】！",
+      "dynastyNote": "汉唐宋称“四阿顶”（如佛光寺东大殿为单檐四阿顶），明清称庑殿顶（故宫太和殿、乾清宫为重檐庑殿顶）。",
+      "keywords": [
+        "庑殿顶",
+        "重檐庑殿顶",
+        "四阿顶",
+        "太和殿",
+        "歇山顶和庑殿顶区别",
+        "屋顶等级"
+      ]
+    },
+    {
+      "id": "RF-XIESHAN",
+      "name": "九脊歇山顶",
+      "enName": "Nine-Ridge Hip-and-Gable Roof (Xieshan)",
+      "pinyin": "Jiǔjǐ Xiēshāndǐng",
+      "category": "roof",
+      "assembly": "roof",
+      "subVariant": "xieshan",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "礼制次尊 · 一正四垂四戗九脊",
+      "songTerm": "九脊殿（厦两头造）",
+      "qingTerm": "歇山顶（单檐 / 重檐歇山）",
+      "caiFenSpec": "1正脊 + 4垂脊 + 4戗脊 = 九脊；两侧显露三角形山花与博风板",
+      "pos": [
+        0,
+        1.32,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.35,
+        0
+      ],
+      "mechanicsRole": "上半截如悬山两坡以利通风排烟与采光，下半截四角折出四面斜坡裙檐（“半坡歇住”），兼具悬山的轻巧灵动与庑殿的四面挑檐防雨优势。",
+      "mortiseDetail": "采步金（宋称顺梁/趴梁）横跨山面承托山花板与下部戗角椽架，构造最为精妙复杂。",
+      "spottingTip": "3秒分清庑殿顶与歇山顶：绕到侧面看屋顶！坡顶滑到一半突然“歇了一脚”，露出一个三角形精致木雕洞（山花），底下再往外甩出裙檐，共九条屋脊——100%是【歇山顶】（如天安门、晋祠圣母殿、太和门）！",
+      "dynastyNote": "《营造法式》称“九脊殿”或“厦两头造”，是中国传世古建中最具飞动美感、数量极丰的高等级屋顶。",
+      "keywords": [
+        "歇山顶",
+        "九脊殿",
+        "九脊歇山顶",
+        "厦两头造",
+        "天安门",
+        "晋祠圣母殿",
+        "歇山顶和庑殿顶区别"
+      ]
+    },
+    {
+      "id": "RF-XUANSHAN",
+      "name": "悬山顶",
+      "enName": "Overhanging Gable Roof (Xuanshan)",
+      "pinyin": "Xuánshāndǐng",
+      "category": "roof",
+      "assembly": "roof",
+      "subVariant": "xuanshan",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "挑山防雨 · 两坡五脊出际",
+      "songTerm": "不厦两头造（两坡出际）",
+      "qingTerm": "悬山顶 / 挑山顶",
+      "caiFenSpec": "1正脊 + 4垂脊，全部槫（檩）向山墙外悬挑出际，端钉博风板",
+      "pos": [
+        0,
+        1.28,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.25,
+        0
+      ],
+      "mechanicsRole": "前后两坡简洁排水，所有横向屋檩直接挑出两侧山墙之外（“悬”于山墙外），撑起一段遮雨挑檐，保护夯土或木构山墙免受雨水淋蚀。",
+      "mortiseDetail": "五槫或七槫穿透山面梁架向外挑出，槫端以梅花钉/暗榫挂固博风板与悬鱼。",
+      "spottingTip": "看建筑左右两侧山墙：屋顶瓦片像帽檐一样“悬空伸出山墙一大截”，还能看见一排伸出来的圆木头（檩头）或挡风木板，就是防雨能手【悬山顶】！",
+      "dynastyNote": "多见于南方多雨地区及北方寺庙配殿、藏经阁、神厨与城门楼。",
+      "keywords": [
+        "悬山顶",
+        "挑山顶",
+        "不厦两头造",
+        "悬山和硬山区别"
+      ]
+    },
+    {
+      "id": "RF-YINGSHAN",
+      "name": "硬山顶",
+      "enName": "Flush Gable Roof (Yingshan)",
+      "pinyin": "Yìngshāndǐng",
+      "category": "roof",
+      "assembly": "roof",
+      "subVariant": "yingshan",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "封火防风 · 青砖山墙包檩",
+      "songTerm": "两坡不出际（砖石封护）",
+      "qingTerm": "硬山顶",
+      "caiFenSpec": "两坡屋面与两侧砖砌山墙齐平或略低于墀头封火墙，檩木不外露",
+      "pos": [
+        0,
+        1.26,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.25,
+        0
+      ],
+      "mechanicsRole": "两侧厚重青砖山墙直接砌至屋面瓦顶将木檩端头严密封包，彻底阻断邻屋火灾蔓延（防火封火）并抵御北方凛冽寒风。",
+      "mortiseDetail": "槫端直接搁置于山墙砖墩或贴山梁架之内，外砌墀头戗檐砖雕。",
+      "spottingTip": "北京四合院、山西晋商大院最常见：两侧青砖山墙“硬邦邦”一路砌到顶，把屋顶木头全包在里面一丝不露，既防风沙又防火，故名【硬山顶】！",
+      "dynastyNote": "随着明代烧砖普及而大规模盛行于北方官署附房、王府配房与传统四合院民居。",
+      "keywords": [
+        "硬山顶",
+        "四合院",
+        "悬山和硬山区别",
+        "封火墙"
+      ]
+    },
+    {
+      "id": "RF-ZANJIAN",
+      "name": "攒尖顶",
+      "enName": "Pyramidal / Conical Pavilion Roof (Zanjian)",
+      "pinyin": "Cuánjiāndǐng",
+      "category": "roof",
+      "assembly": "roof",
+      "subVariant": "zanjian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "众脊归心 · 宝顶收束无正脊",
+      "songTerm": "斗尖亭 / 八角撮尖",
+      "qingTerm": "攒尖顶（方攒尖·六角·八角·圆攒尖）",
+      "caiFenSpec": "无水平正脊，数条垂脊自檐角向上汇聚于最高点“宝顶”",
+      "pos": [
+        0,
+        1.48,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.45,
+        0
+      ],
+      "mechanicsRole": "多条斜向垂脊与角梁像雨伞骨架一样向中心雷公柱与宝顶空间汇交，形成天然三维穹窿环向受压壳体，无需粗大纵梁即可跨越开敞亭殿。",
+      "mortiseDetail": "中心悬空设“雷公柱”，四周由扒梁、抹角梁与多向由戗榫接聚顶。",
+      "spottingTip": "抬头找不到横着的正脊，所有屋脊像伞骨一样往最顶上一颗圆球（宝顶）聚拢——故宫中和殿（四角攒尖）、天坛祈年殿（三重檐圆攒尖）全都是【攒尖顶】！",
+      "dynastyNote": "礼制祭坛（天坛皇穹宇、祈年殿）与园林景亭最钟爱攒尖顶，取“天圆地方、万流归宗”之意。",
+      "keywords": [
+        "攒尖顶",
+        "宝顶",
+        "天坛祈年殿",
+        "中和殿",
+        "雷公柱"
+      ]
+    },
+    {
+      "id": "RF-JUZHE",
+      "name": "举折与反宇曲线",
+      "enName": "Juzhe Concave Roof Curve Skeleton",
+      "pinyin": "Jǔzhé Qūxiàn",
+      "category": "roof",
+      "assembly": "roof",
+      "subVariant": "xieshan",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 2,
+      "tierLabel": "营造梁架 · 宋举折 / 清举架",
+      "songTerm": "举折之制（先举脊高，自上逐槫折下）",
+      "qingTerm": "举架之制（五举、七举、九举自下累升）",
+      "caiFenSpec": "每下一槫按脊高 1/10、1/20、1/40 递减折落，生成柔美抛物凹曲线",
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "explodeVec": [
+        0,
+        0.58,
+        0
+      ],
+      "mechanicsRole": "《考工记》云“上尊而宇卑，则吐水疾而霤远”！屋顶上半部陡峭让暴雨融雪瞬间加速下滑，临近屋檐处转为平缓微翘，如同跳台滑雪般将雨水远远抛射出柱础之外，同时让冬日阳光照入深廊！",
+      "mortiseDetail": "四椽栿→乳栿→平梁层层叠架驼峰与蜀柱（瓜柱），精准控制每根槫木标高。",
+      "spottingTip": "为什么中国古建屋顶不造成西方直线人字坡？侧面看屋面是一条下凹弧线（举折）——唐宋弧度平缓舒展如大鹏滑翔，明清越造越陡峭高耸！",
+      "dynastyNote": "宋代“先定总举高再从上往下折（举折）”曲线柔缓；清代“从檐步往上按五举七举九举累加（举架）”屋顶显著变陡。",
+      "keywords": [
+        "举折",
+        "举架",
+        "反宇",
+        "飞檐",
+        "为什么中国屋顶是凹曲飞檐",
+        "梁架"
+      ]
+    },
+    {
+      "id": "RF-BOFENG",
+      "name": "博风板与悬鱼惹草",
+      "enName": "Bargeboard & Hanging Fish (Bofengban)",
+      "pinyin": "Bófēngbǎn",
+      "category": "roof",
+      "assembly": "roof",
+      "subVariant": "xieshan",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 4,
+      "tierLabel": "山面护槫 · 水克火厌胜木雕",
+      "songTerm": "博风板 · 悬鱼 · 惹草",
+      "qingTerm": "博缝板 · 悬鱼山花",
+      "caiFenSpec": "随举折曲率弧形拼合，遮护出际槫头免遭日晒雨淋朽烂",
+      "pos": [
+        2.12,
+        1.18,
+        0
+      ],
+      "explodeVec": [
+        1.45,
+        0.95,
+        0
+      ],
+      "mechanicsRole": "木材端头横截面（槫头）最易吸水腐朽；博风板紧钉于山面挑出槫头端面作防风防雨护罩，正中垂挂“悬鱼”木雕封盖脊槫梅花钉眼。",
+      "mortiseDetail": "弧形厚樟/楠木板开暗槽套入脊槫与平槫端头，外施朱漆彩画或云纹悬鱼。",
+      "spottingTip": "在歇山顶或悬山顶侧面的三角形山尖正下方，垂着一条精致雕花木鱼或如意云朵，那就是【悬鱼】——古人认为木构最怕火，挂鱼于屋巅取“以水克火”护佑平安之意！",
+      "dynastyNote": "唐宋悬鱼造型真切如双鱼或瓣花（如华严寺、晋祠），明清多演变为如意云头或宝珠纹。",
+      "keywords": [
+        "博风板",
+        "悬鱼",
+        "惹草",
+        "山花",
+        "防水防火"
+      ]
+    },
+    {
+      "id": "RB-CHIWEN",
+      "name": "正脊鸱吻（龙吻）",
+      "enName": "Main Ridge Chiwen / Dragon-Fish Finial",
+      "pinyin": "Chīwěn",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 5,
+      "tierLabel": "正脊两端 · 吞脊镇火巨兽",
+      "songTerm": "鸱尾 / 兽头（鱼龙吞脊）",
+      "qingTerm": "正吻 / 大吻（背插剑把、吻钩）",
+      "caiFenSpec": "高可达数米（故宫太和殿正吻高3.4米重4.3吨，大同华严寺琉璃吻高4.5米！）",
+      "pos": [
+        -1.88,
+        2.02,
+        0
+      ],
+      "explodeVec": [
+        -0.85,
+        2.15,
+        0
+      ],
+      "mechanicsRole": "正脊与垂脊交汇处是全殿最易渗漏雨水的“三岔缝”！巨型琉璃鸱吻张口死死咬封交接缝隙，背插铁质“剑把”深入木脊槫锚固防风掀翻，高耸金属吻钩兼起引雷接地之效。",
+      "mortiseDetail": "多块空心琉璃构件以子母口拼装灌浆，中心穿铁剑把栓锁于脊槫与扶脊木。",
+      "spottingTip": "看大殿最高那条横脊左右两头：张着血盆大口一口吞住屋脊、尾巴高高卷向天空的就是龙之九子【鸱吻】！唐代尾巴向内圆润卷曲叫“鸱尾”，辽金明清化作张口龙鱼插宝剑！",
+      "dynastyNote": "佛光寺存唐代古朴鸱尾，大同华严寺存4.5米金代巨吻，故宫太和殿十三拼琉璃正吻为明清之冠。",
+      "keywords": [
+        "鸱吻",
+        "鸱尾",
+        "正吻",
+        "大吻",
+        "龙生九子",
+        "华严寺",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-XIANREN",
+      "name": "骑凤仙人（仙人指路）",
+      "enName": "Immortal Riding Phoenix (Xianren)",
+      "pinyin": "Qífèng Xiānrén",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 6,
+      "tierLabel": "垂脊排头 · 封护端头瓦钉",
+      "songTerm": "嫔伽 / 仙人排头",
+      "qingTerm": "骑凤仙人（仙人指路）",
+      "caiFenSpec": "立于戗脊/垂脊最前端老角梁端头，不算在十走兽计数之内",
+      "pos": [
+        2.26,
+        0.72,
+        1.56
+      ],
+      "explodeVec": [
+        0.95,
+        1.85,
+        0.95
+      ],
+      "mechanicsRole": "屋檐翼角最尖端承受最强上掀风吸力，老角梁前端需打入粗大铁栓固定勾头瓦；骑凤仙人空心底座正好严丝合缝罩住这枚关键铁钉，防雨水锈蚀木角梁！",
+      "mortiseDetail": "琉璃仙人底座开圆筒套管扣压老角梁端“抢铁/瓦钉”，灰背麻刀咬固。",
+      "spottingTip": "数故宫屋檐小动物时千万记住：最前头骑着大鸟的小老头叫【骑凤仙人】（齐湣王绝处逢生典故），他是领路队长，后面跟着的才是1、3、5、7、9单数排队的走兽！",
+      "dynastyNote": "宋辽多用人面鸟身“迦陵频伽（嫔伽）”（山西善化寺、晋祠可见），明清定型为骑凤仙人。",
+      "keywords": [
+        "骑凤仙人",
+        "仙人指路",
+        "嫔伽",
+        "屋脊小动物",
+        "故宫小兽"
+      ]
+    },
+    {
+      "id": "RB-LONG",
+      "name": "走兽第一 · 龙",
+      "enName": "1st Ridge Beast: Imperial Dragon (Long)",
+      "pinyin": "Lóng",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 7,
+      "tierLabel": "十兽之首 · 兴云布雨真龙",
+      "songTerm": "走兽 · 龙",
+      "qingTerm": "跑兽第一 · 龙",
+      "caiFenSpec": "紧随骑凤仙人之后第一位，凡设走兽之殿必有龙领衔",
+      "pos": [
+        2.11,
+        0.8,
+        1.44
+      ],
+      "explodeVec": [
+        0.85,
+        1.92,
+        0.85
+      ],
+      "mechanicsRole": "垂脊瓦垄叠瓦处每一节皆需铁瓦钉防滑落，每一尊走兽即是一枚“琉璃防雨钉帽”，将外露铁钉优雅化作神兽仪仗。",
+      "mortiseDetail": "兽腹与筒脊瓦一体烧制，卡扣于垂脊兽座瓦垄之上。",
+      "spottingTip": "紧跟骑凤仙人身后第一只，头生双角、张口昂首、身披鳞甲的就是领头大哥【龙】！口诀起头：“一龙二凤三狮子”！",
+      "dynastyNote": "清制一兽、三兽、五兽、七兽、九兽、十兽皆以龙居首。",
+      "keywords": [
+        "龙",
+        "走兽",
+        "跑兽",
+        "一龙二凤三狮子",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-FENG",
+      "name": "走兽第二 · 凤",
+      "enName": "2nd Ridge Beast: Sacred Phoenix (Feng)",
+      "pinyin": "Fèng",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 7,
+      "tierLabel": "十兽之二 · 百鸟朝宗祥瑞",
+      "songTerm": "走兽 · 凤",
+      "qingTerm": "跑兽第二 · 凤",
+      "caiFenSpec": "羽冠高耸、尾翎翻卷，居龙之后第二位",
+      "pos": [
+        1.97,
+        0.88,
+        1.33
+      ],
+      "explodeVec": [
+        0.78,
+        1.96,
+        0.78
+      ],
+      "mechanicsRole": "与前兽等距压固垂脊脊筒接缝，破除屋角层流强风涡旋，降低风啸与瓦片掀动风险。",
+      "mortiseDetail": "嵌坐琉璃兽椿瓦筒，石灰麻刀勾缝密封。",
+      "spottingTip": "排第二位，没有龙角但头顶飘逸花翎、胸脯饱满尾羽上卷的便是百鸟之王【凤】！",
+      "dynastyNote": "龙凤呈祥并列垂脊前二席，象征天下太平、阴阳和合。",
+      "keywords": [
+        "凤",
+        "凤凰",
+        "一龙二凤三狮子",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-SHIZI",
+      "name": "走兽第三 · 狮子",
+      "enName": "3rd Ridge Beast: Guardian Lion (Shizi)",
+      "pinyin": "Shīzi",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 8,
+      "tierLabel": "十兽之三 · 吼震四方护法",
+      "songTerm": "走兽 · 狮",
+      "qingTerm": "跑兽第三 · 狮子（三兽殿收尾）",
+      "caiFenSpec": "满头卷曲螺髻鬃毛，威猛蹲踞，一般配殿三兽即止于狮",
+      "pos": [
+        1.83,
+        0.96,
+        1.22
+      ],
+      "explodeVec": [
+        0.72,
+        2,
+        0.72
+      ],
+      "mechanicsRole": "压镇垂脊前三分之一受风吸力最大区段，防止檐角筒瓦滑脱。",
+      "mortiseDetail": "琉璃连座脊兽，扣锁第三枚垂脊瓦栓。",
+      "spottingTip": "排第三位，脑袋上布满一颗颗圆螺髻卷毛、前爪蹬立的就是【狮子】！普通寺庙配殿或小亭子往往排满“龙、凤、狮”三兽就收工了。",
+      "dynastyNote": "自汉唐佛教传入后，狮子成为皇家与佛寺建筑不可或缺的护法瑞兽。",
+      "keywords": [
+        "狮子",
+        "一龙二凤三狮子",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-TIANMA",
+      "name": "走兽第四 · 天马",
+      "enName": "4th Ridge Beast: Celestial Winged Horse (Tianma)",
+      "pinyin": "Tiānmǎ",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 8,
+      "tierLabel": "十兽之四 · 追风逐日双翼骏马",
+      "songTerm": "走兽 · 天马",
+      "qingTerm": "跑兽第四 · 天马",
+      "caiFenSpec": "骏马双肩生飞翼，昂首嘶鸣，居第四位",
+      "pos": [
+        1.69,
+        1.04,
+        1.11
+      ],
+      "explodeVec": [
+        0.66,
+        2.04,
+        0.66
+      ],
+      "mechanicsRole": "继续沿垂脊上行封盖第四处脊瓦铁销钉，与前序龙凤狮组成锯齿状导风脊列，削弱强风掀瓦吸力。",
+      "mortiseDetail": "琉璃兽座底腹内空套压角梁铁瓦栓，前唇后企口与垂脊筒瓦麻刀灰咬合防雨水倒灌。",
+      "spottingTip": "第四、第五两只长得很像骏马怎么分？口诀“天马海马紧相连”——排前面第四位、肋生双翅飞上天的是【天马】，排后面第五位的是【海马】！",
+      "dynastyNote": "源自汉武帝天马徕自西极之瑞兆，寓意皇威畅达四方。",
+      "keywords": [
+        "天马",
+        "天马海马",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-HAIMA",
+      "name": "走兽第五 · 海马",
+      "enName": "5th Ridge Beast: Mythical Sea Horse (Haima)",
+      "pinyin": "Hǎimǎ",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 8,
+      "tierLabel": "十兽之五 · 潜渊入海通灵瑞兽",
+      "songTerm": "走兽 · 海马",
+      "qingTerm": "跑兽第五 · 海马（五兽殿收尾）",
+      "caiFenSpec": "颈披水波鬣毛，无飞翼而具踏浪纹，居第五位",
+      "pos": [
+        1.55,
+        1.12,
+        1
+      ],
+      "explodeVec": [
+        0.6,
+        2.08,
+        0.6
+      ],
+      "mechanicsRole": "与天马成对镇守垂脊中段，五兽规制宫殿（如故宫东西六宫部分正殿）以此兽压阵锁死脊头。",
+      "mortiseDetail": "琉璃连座底弧带子母扣槽嵌合第五节垂脊筒，内藏防滑铜铁挂钉。",
+      "spottingTip": "排第五位，和天马一前一后（“四天马、五海马”），一个上天一个入海，象征威德通达乾坤四海，同时以海神水汽厌胜木殿火灾！",
+      "dynastyNote": "五兽配置常见于中型官式殿宇与王府正殿。",
+      "keywords": [
+        "海马",
+        "天马海马",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-SUANNI",
+      "name": "走兽第六 · 狻猊",
+      "enName": "6th Ridge Beast: Suanni Smoke-Eating Lion",
+      "pinyin": "Suānní",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 9,
+      "tierLabel": "十兽之六 · 龙生九子吞烟食火",
+      "songTerm": "走兽 · 狻猊",
+      "qingTerm": "跑兽第六 · 狻猊",
+      "caiFenSpec": "形似雄狮而披长鬣，喜烟好坐，居第六位",
+      "pos": [
+        1.41,
+        1.2,
+        0.89
+      ],
+      "explodeVec": [
+        0.54,
+        2.12,
+        0.54
+      ],
+      "mechanicsRole": "垂脊中上段封钉压瓦构件，增加屋角屋脊自重配重以抵抗暴风负压掀动。",
+      "mortiseDetail": "兽身与半圆琉璃脊筒一体模制烧成，底槽坐灰紧扣第六枚垂脊栓钉。",
+      "spottingTip": "口诀下半句“狻猊押鱼出深渊，獬豸斗牛伴行什”！排第六位、古书说它“形如狮，喜烟好坐”（香炉脚上也常雕它）的就是吃烟吞火护佑木构的【狻猊】（音：酸泥）！",
+      "dynastyNote": "龙生九子之一，因能吞食烟火被请上屋脊守护千年楠木。",
+      "keywords": [
+        "狻猊",
+        "龙生九子",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-YAYU",
+      "name": "走兽第七 · 押鱼",
+      "enName": "7th Ridge Beast: Yayu Rain-Calling Sea Beast",
+      "pinyin": "Yāyú",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 9,
+      "tierLabel": "十兽之七 · 兴云作雨灭火奇兽",
+      "songTerm": "走兽 · 押鱼",
+      "qingTerm": "跑兽第七 · 押鱼（七兽殿收尾）",
+      "caiFenSpec": "兽首鳞身鱼尾，兴云降雨，七兽宫殿（如储秀宫、体仁阁）以此收尾",
+      "pos": [
+        1.27,
+        1.28,
+        0.78
+      ],
+      "explodeVec": [
+        0.48,
+        2.16,
+        0.48
+      ],
+      "mechanicsRole": "镇压垂脊上部瓦钉，七兽大殿的收尾压阵瑞兽，封闭垂脊与戗兽前段灰缝。",
+      "mortiseDetail": "琉璃兽椿底设燕尾灰槽咬合脊瓦背，封死第七处铁栓钉眼防锈蚀木椽。",
+      "spottingTip": "排第七位，长着兽脑袋却甩着一条宽大鱼尾巴的就是水中神兽【押鱼】！后妃居住的东西六宫高等级殿宇多用七兽，最末一只便是它。",
+      "dynastyNote": "纯正的水族厌火神兽，与鸱吻、海马遥相呼应。",
+      "keywords": [
+        "押鱼",
+        "屋脊小动物",
+        "防火"
+      ]
+    },
+    {
+      "id": "RB-XIEZHI",
+      "name": "走兽第八 · 獬豸",
+      "enName": "8th Ridge Beast: Xiezhi Justice Unicorn",
+      "pinyin": "Xièzhì",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 9,
+      "tierLabel": "十兽之八 · 独角辨奸司法神兽",
+      "songTerm": "走兽 · 獬豸",
+      "qingTerm": "跑兽第八 · 獬豸",
+      "caiFenSpec": "额顶正中生一锐利独角，怒目明辨曲直，居第八位",
+      "pos": [
+        1.13,
+        1.36,
+        0.67
+      ],
+      "explodeVec": [
+        0.42,
+        2.2,
+        0.42
+      ],
+      "mechanicsRole": "紧邻垂兽（戗兽）前端压固高处脊瓦，分导高空侧向疾风。",
+      "mortiseDetail": "独角兽身连琉璃瓦座子母口互锁，内灌白灰麻刀抱紧第八枚脊栓。",
+      "spottingTip": "排第八位，额头正当中长着一根锋利“独角”的就是上古法治神兽【獬豸】（音：谢志）——见人争斗便用独角顶翻理亏奸邪之人！",
+      "dynastyNote": "古代御史监察官服亦绣獬豸，立于皇城大殿象征公正严明。",
+      "keywords": [
+        "獬豸",
+        "独角兽",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-DOUNIU",
+      "name": "走兽第九 · 斗牛",
+      "enName": "9th Ridge Beast: Douniu Cloud-Swallowing Bull",
+      "pinyin": "Dǒuniú",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 10,
+      "tierLabel": "十兽之九 · 九五至尊宫殿收官",
+      "songTerm": "走兽 · 斗牛",
+      "qingTerm": "跑兽第九 · 斗牛（乾清宫/天安门/保和殿九兽收尾）",
+      "caiFenSpec": "牛首鳞身、双角向后弯折如牛角，九兽至尊大殿（乾清宫、坤宁宫、天安门）到此为止",
+      "pos": [
+        0.99,
+        1.44,
+        0.56
+      ],
+      "explodeVec": [
+        0.36,
+        2.24,
+        0.36
+      ],
+      "mechanicsRole": "九兽大殿垂脊最高端一枚走兽钉帽，后接大垂兽共同锁固垂脊坡度转折点。",
+      "mortiseDetail": "后背紧抵垂兽前唇企口，底座圆窝严罩第九根铁瓦钉绝无漏雨之虞。",
+      "spottingTip": "排第九位，长着一对明显弯牛角却身披龙鳞的叫【斗牛】（并非西班牙斗牛，而是吞云吐雾护佑苍生的虬龙瑞兽，明代“斗牛服”即绘此兽）！连乾清宫、天安门都只能排到第九只斗牛！",
+      "dynastyNote": "九为阳数之极，除太和殿外天下最高等级宫殿（乾清宫、保和殿、天安门、曲阜大成殿）皆用九兽。",
+      "keywords": [
+        "斗牛",
+        "九兽",
+        "乾清宫",
+        "屋脊小动物"
+      ]
+    },
+    {
+      "id": "RB-XINGSHI",
+      "name": "走兽第十 · 行什（天下孤例）",
+      "enName": "10th Ridge Beast: Xingshi Thunder-Monkey (Unique to Taihedian)",
+      "pinyin": "Xíngshí",
+      "category": "beast",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 10,
+      "tierLabel": "十兽圆满 · 唯故宫太和殿独享",
+      "songTerm": "无（清康熙重建太和殿特增）",
+      "qingTerm": "跑兽第十 · 行什（背生双翼、手持金刚宝杵）",
+      "caiFenSpec": "排行第十故名“行什”，尖嘴猴腮、背生羽翼、手执防雷宝杵，全中国仅故宫太和殿四角独有！",
+      "pos": [
+        0.85,
+        1.52,
+        0.45
+      ],
+      "explodeVec": [
+        0.3,
+        2.28,
+        0.3
+      ],
+      "mechanicsRole": "封护太和殿超长重檐庑殿垂脊第十处瓦栓；因太和殿历史上屡遭雷击焚毁，特请雷震子化身“行什”殿后防雷镇火。",
+      "mortiseDetail": "官窑黄琉璃连座脊兽，底设深窝罩护第十枚大铁瓦钉并与垂兽企口咬合。",
+      "spottingTip": "去故宫必打卡冷知识：全中国所有古建筑里，只有【太和殿】屋檐上能数出10只走兽（不算最前头骑凤仙人）！最后第十只像孙悟空长翅膀、外号“老十”的就是【行什】！",
+      "dynastyNote": "清康熙三十四年（1695年）重建太和殿时定型，成为天下无双的十全十美建筑孤例。",
+      "keywords": [
+        "行什",
+        "第十兽",
+        "太和殿",
+        "屋脊小动物",
+        "故宫屋脊小动物顺序与行什",
+        "防雷"
+      ]
+    },
+    {
+      "id": "MT-YANWEI",
+      "name": "燕尾榫",
+      "enName": "Dovetail Joint (Yanweisun)",
+      "pinyin": "Yànwěisǔn",
+      "category": "joint",
+      "assembly": "joint",
+      "subVariant": "yanwei",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 2,
+      "tierLabel": "抗拉之王 · 梯形越拉越紧",
+      "songTerm": "银锭榫 / 燕尾卯口",
+      "qingTerm": "燕尾榫（大木阑额·平板枋拉结）",
+      "caiFenSpec": "榫头端部外展呈燕尾梯形（根窄端宽约 1:1.28），自上而下嵌入柱头燕尾槽",
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.45,
+        0
+      ],
+      "mechanicsRole": "“万榫之母”！只能从正上方垂直落槽，一旦入位，水平方向无论遭受多大的地震外推拉力或柱列沉降张力，梯形斜面都会越拉越死，把整圈檐柱锁成坚不可摧的闭合木箍！",
+      "mortiseDetail": "阳榫呈燕尾扇形外扩，阴卯于柱头顶端向下剔凿同斜率梯形盲槽，顶压栌斗封死上拔路径。",
+      "spottingTip": "拖动爆炸滑块看：榫头前宽后窄像燕子尾巴！柱子往外歪想拉脱它？不可能，越扯卡得越紧；上面再一坐栌斗，连往上跳出来的路都被彻底封死！",
+      "dynastyNote": "宋代柱内连系木多用银锭榫/直透榫，明清官式大木将柱头额枋全面升级为带袖肩燕尾榫，抗拉极强。",
+      "keywords": [
+        "燕尾榫",
+        "银锭榫",
+        "抗拉",
+        "不用铁钉怎么抗震",
+        "燕尾榫和粽角榫有什么玄机"
+      ]
+    },
+    {
+      "id": "MT-ZONGJIAO",
+      "name": "粽角榫",
+      "enName": "Three-Way Miter Joint (Zongjiaosun)",
+      "pinyin": "Zòngjiǎosǔn",
+      "category": "joint",
+      "assembly": "joint",
+      "subVariant": "zongjiao",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "鲁班神技 · 三面斜肩不见端纹",
+      "songTerm": "三角齐头暗榫",
+      "qingTerm": "粽角榫（四面平家具与藻井角框绝技）",
+      "caiFenSpec": "X·Y·Z 三根方材端头各切两个 45° 斜格肩，内部藏长短交错双暗榫",
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "explodeVec": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "mechanicsRole": "三维正交角节点的巅峰美学与力学平衡：三根木料在转角各让出三分之一空间，45°格肩斜面共同分担抗扭剪力，外表如粽子尖角般浑然天成，不露一丝粗糙横截木纹。",
+      "mortiseDetail": "立挺顶端留双阶格肩长短榫，两根横枨分别开半通暗卯一上一下咬合自锁。",
+      "spottingTip": "因为组装好后三个面严丝合缝像包好的三角粽子尖，一眼看不到任何木头茬口，拆修时外行根本猜不出从哪个方向拔——这就是木匠炫技天花板【粽角榫】！",
+      "dynastyNote": "广泛用于殿堂佛龛、平闇天花藻井转角及明式黄花梨紫檀器物。",
+      "keywords": [
+        "粽角榫",
+        "三面斜交",
+        "明式家具",
+        "藻井",
+        "燕尾榫和粽角榫有什么玄机"
+      ]
+    },
+    {
+      "id": "MT-XIEDING",
+      "name": "透榫与楔钉榫",
+      "enName": "Wedged Scarf & Through-Tenon Joint (Xiedingsun)",
+      "pinyin": "Xiēdìngsǔn",
+      "category": "joint",
+      "assembly": "joint",
+      "subVariant": "xieding",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 3,
+      "tierLabel": "续梁神锁 · 阶梯搭接一楔定乾坤",
+      "songTerm": "钩头搭掌出梢楔钉榫",
+      "qingTerm": "楔钉榫 / 巴掌榫锁栓",
+      "caiFenSpec": "两段横材端部作反向阶梯钩掌咬合，正中留方孔打入斜度楔形硬木钉",
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "explodeVec": [
+        1.35,
+        1.1,
+        0
+      ],
+      "mechanicsRole": "当单根巨木长度不够跨越数间殿堂（如长阑额、罗汉枋、弧形圈梁）时，两木以反向钩头阶梯咬合，再在正中垂直敲入一枚锥形“楔钉”挤压膨胀，瞬间将两截断木锁成能够传递弯矩与拉力的整梁！",
+      "mortiseDetail": "上下钩掌互相勾挂限制纵向分离，中心斜向方眼穿硬木楔钉消除一切水平间隙。",
+      "spottingTip": "在山西古建长长的额枋或槫木拼接处仔细找：两根大木像双手十指反扣一样勾在一起，正中间塞了一颗小木楔子——敲紧这一颗木楔，千年拉不开，这就是【楔钉榫】！",
+      "dynastyNote": "自战国秦汉木椁桥涵一直沿用至宋清大木作，故宫与应县木塔环向拉结枋大量采用。",
+      "keywords": [
+        "楔钉榫",
+        "透榫",
+        "续梁",
+        "钩头搭掌",
+        "不用铁钉怎么抗震"
+      ]
+    },
+    {
+      "id": "MT-BAOJIAN",
+      "name": "抱肩榫",
+      "enName": "Shoulder-Clasp Column Joint (Baojiansun)",
+      "pinyin": "Bàojiānsǔn",
+      "category": "joint",
+      "assembly": "joint",
+      "subVariant": "baojian",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 2,
+      "tierLabel": "弧肩揽柱 · 挂销咬合圆木梁柱",
+      "songTerm": "搏脊抱柱榫 / 叉口榫",
+      "qingTerm": "抱肩榫（带挂销）",
+      "caiFenSpec": "横枨/牙子端头锼出贴合圆柱曲率的内弧肩，内藏三角大进小出挂销",
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "explodeVec": [
+        1.25,
+        0.35,
+        0.65
+      ],
+      "mechanicsRole": "专门解决“方木横构件如何与圆木立柱严密连接”的难题！内凹圆弧肩大面积紧抱圆柱外壁分散局部挤压应力，不仅不削弱立柱主截面，还能借竖向挂销抵抗下垂弯矩。",
+      "mortiseDetail": "立柱仅开浅槽与挂销眼，横木端头刻45°或内弧抱肩，自上略微滑落即与挂销卡紧。",
+      "spottingTip": "看古建游廊雀替、挂落或瓜柱骑在圆大梁上的地方：木头端头挖出圆弧像张开双臂紧紧抱住圆木柱，不留一丝缝隙，故名【抱肩榫】！",
+      "dynastyNote": "宋代驼峰、蜀柱骑栿（叉手蜀柱）与明清雀替、束腰牙条一脉相承。",
+      "keywords": [
+        "抱肩榫",
+        "雀替",
+        "圆木连接",
+        "挂销"
+      ]
+    },
+    {
+      "id": "MT-CHUANDAI",
+      "name": "穿带榫",
+      "enName": "Sliding Dovetail Batten (Chuandaisun)",
+      "pinyin": "Chuāndàisǔn",
+      "category": "joint",
+      "assembly": "joint",
+      "subVariant": "chuandai",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 2,
+      "tierLabel": "顺应四时 · 会呼吸的防翘防裂木骨",
+      "songTerm": "穿栔 / 串带燕尾槽",
+      "qingTerm": "穿带榫（出梢 / 不出梢穿带）",
+      "caiFenSpec": "梯形断面长木条（一头微宽一头微窄）横穿整拼木板背面的燕尾通槽",
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "explodeVec": [
+        1.45,
+        0,
+        0
+      ],
+      "mechanicsRole": "木材顺纹几乎不缩，横纹却随梅雨与寒冬干湿胀缩达3%～5%！若用铁钉死钉必裂无疑；穿带榫以梯形滑槽横向咬住拼板不让其卷曲弓起，同时留出横向自由伸缩滑道，让木板“四季自由呼吸永不开裂”！",
+      "mortiseDetail": "板背开上窄下宽微锥度燕尾滑槽，硬木穿带不施胶水单向推入楔紧。",
+      "spottingTip": "去古寺看厚重的木大门（版门）、榻板或山花博风板背面：横着穿过几根梯形木条且一颗钉子没有，历经八百年酷暑严寒木板依然平直不开裂，全靠【穿带榫】！",
+      "dynastyNote": "《营造法式》小木作版门、壁藏、平棊（天花板）标准防变形构造。",
+      "keywords": [
+        "穿带榫",
+        "防开裂",
+        "热胀冷缩",
+        "版门",
+        "不用铁钉"
+      ]
+    },
+    {
+      "id": "MT-GUANJIAO",
+      "name": "管脚榫与柱础侧脚",
+      "enName": "Column-Foot Tenon & Seismic Plinth (Guanjiaosun)",
+      "pinyin": "Guǎnjiǎosǔn",
+      "category": "joint",
+      "assembly": "joint",
+      "subVariant": "guanjiao",
+      "preferredMaterial": null,
+      "linkedPartId": null,
+      "buildOrder": 2,
+      "tierLabel": "隔震玄机 · 墙倒屋不塌的浮放柱根",
+      "songTerm": "管脚榫 · 覆盆石础",
+      "qingTerm": "管脚榫 · 鼓镜磉石",
+      "caiFenSpec": "柱底中心留短方/圆榫（仅长柱径 1/4～1/3），浮搁于石柱础浅窝之上，绝不浇死！",
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.45,
+        0
+      ],
+      "mechanicsRole": "中国古建硬扛8级大地震不倒的底层终极秘密！木柱绝不深埋地下（既防潮朽又免受地震剪切折断），而是通过短粗管脚榫“浮放”在石础上；大震来袭时整座木殿如同不倒翁一样在石础上微幅摇摆（Rocking）与摩擦滑移，卸掉80%以上地震横波冲击力后靠屋顶自重稳稳归位！",
+      "mortiseDetail": "柱底中央留短钝阳榫防极端平推滑落石础，外圈柱脚平齐压坐石质覆盆顶面。",
+      "spottingTip": "去故宫或山西古庙千万低头看柱子根：几百吨重的大木柱竟然不是埋进地里的，而是像摆积木一样直接“站”在圆石头（柱础）顶上！这就是“墙倒屋不塌”的千年隔震黑科技【管脚榫】！",
+      "dynastyNote": "唐宋石础雕优美莲瓣覆盆，明清多为古镜式平础；后期甚至取消管脚榫直接平摆浮搁以最大化隔震滑移。",
+      "keywords": [
+        "管脚榫",
+        "柱础",
+        "覆盆",
+        "抗震",
+        "不用一根铁钉怎么抗8级地震",
+        "不用铁钉怎么抗震",
+        "墙倒屋不塌"
+      ]
+    },
+    {
+      "id": "LM-FOGUANG",
+      "name": "五台山佛光寺东大殿（唐）",
+      "enName": "Foguang Temple East Hall (Tang Dynasty, 857 AD)",
+      "pinyin": "Fóguāngsì Dōngdàdiàn",
+      "category": "landmark",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": "timber",
+      "linkedPartId": "DG-XIAANG-2",
+      "buildOrder": 11,
+      "tierLabel": "唐大中十一年 (857) · 中国古建第一国宝",
+      "songTerm": "七铺作双抄双下昂（单檐四阿顶）",
+      "qingTerm": "相当于清九踩双翘双昂重拱造",
+      "caiFenSpec": "用一等巨材（广30厘米×厚20厘米），斗拱总高竟达檐柱高的 1/2！出檐深达 3.96 米！",
+      "pos": [
+        0,
+        0.86,
+        0.68
+      ],
+      "explodeVec": [
+        0,
+        1.18,
+        2.15
+      ],
+      "mechanicsRole": "现存规模最大、等级最高的唐代殿堂型木构！柱头七铺作双抄双下昂雄健无匹，殿内采用“金箱斗底槽”与人字柁架，1170余年风雨地震岿然不动。",
+      "mortiseDetail": "批竹真下昂后尾直抵草栿梁底，柱头卷杀与侧脚生起清晰如教科书。",
+      "spottingTip": "1937年梁思成、林徽因正是骑驴走进五台山深处发现这座大殿，一举击碎日本学者“中国大地已无唐代木构”的狂言！现场看点：那硕大到令人窒息的双下昂斗拱（足有半根柱子高）和唐代墨书题记、唐塑、唐壁画、唐经幢“四绝”！",
+      "dynastyNote": "唐大中十一年（857年）女弟子宁公遇施资建造，奠定“山西古建甲天下”之首尊地位。",
+      "keywords": [
+        "佛光寺",
+        "五台山",
+        "唐代古建",
+        "梁思成",
+        "林徽因",
+        "山西古建",
+        "七铺作双抄双下昂",
+        "怎么分唐代和明清"
+      ]
+    },
+    {
+      "id": "LM-NANCS",
+      "name": "五台山南禅寺大殿（唐）",
+      "enName": "Nanchan Temple Main Hall (Tang Dynasty, 782 AD)",
+      "pinyin": "Nánchánsì Dàdiàn",
+      "category": "landmark",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": "timber",
+      "linkedPartId": "DG-HUAGONG-1",
+      "buildOrder": 3,
+      "tierLabel": "唐建中三年 (782) · 亚洲现存最早唐代木构",
+      "songTerm": "五铺作双抄偷心造（九脊歇山顶）",
+      "qingTerm": "相当于五踩双翘单拱偷心",
+      "caiFenSpec": "三开间殿宇，全殿无一根内柱，五铺作双抄不施横栱（偷心造），古朴苍劲",
+      "pos": [
+        0,
+        -0.22,
+        0
+      ],
+      "explodeVec": [
+        0,
+        -0.35,
+        0.95
+      ],
+      "mechanicsRole": "典型早期唐构“偷心造”——华栱出跳跳头上不架横栱，省去繁琐构件，所有悬臂受力干净利落直传栌斗；四椽栿通跨前后檐柱，空间纯粹通透。",
+      "mortiseDetail": "栌斗斗欹内凹显著，檐柱侧脚与升起浑厚质朴，梁底留唐建中三年墨书。",
+      "spottingTip": "比佛光寺还早75年！现场一眼认出“早唐味”：斗拱只有朝外捅出来的华栱，跳头上干干净净没有横木（叫【偷心造】），没有任何多余雕饰，全是原始力量的美感！",
+      "dynastyNote": "唐建中三年（782年）重修，因偏居深山乡野躲过“会昌灭佛”浩劫得以幸存至今。",
+      "keywords": [
+        "南禅寺",
+        "最早唐代木构",
+        "偷心造",
+        "五铺作",
+        "山西古建"
+      ]
+    },
+    {
+      "id": "LM-YINGXIAN",
+      "name": "应县佛宫寺释迦塔 · 应县木塔（辽）",
+      "enName": "Yingxian Timber Pagoda (Liao Dynasty, 1056 AD)",
+      "pinyin": "Yìngxiàn Mùtǎ",
+      "category": "landmark",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": "load-xray",
+      "linkedPartId": "DG-LUDOU",
+      "buildOrder": 2,
+      "tierLabel": "辽清宁二年 (1056) · 世界最高最古纯木楼阁塔",
+      "songTerm": "全塔 54 种斗拱（五铺至八铺作 · 明五暗四九层）",
+      "qingTerm": "誉为“中国古建斗拱博物馆”",
+      "caiFenSpec": "通高 67.31 米（约22层楼高），耗红松木料逾 3000 立方米、重约 7400 吨，不用一钉一铆！",
+      "pos": [
+        0,
+        -0.58,
+        0
+      ],
+      "explodeVec": [
+        0,
+        -0.82,
+        0
+      ],
+      "mechanicsRole": "采用“内外双槽筒体 + 五层明层柔性与四层暗层斜撑刚性箍（明五暗四）”现代超高层筒中筒结构鼻祖！全塔480朵、54种不同形制的斗拱与数万榫卯，在元代7天大震及近世炮火中消耗巨量冲击波而不塌。",
+      "mortiseDetail": "暗层满布斜戗（剪力墙雏形），明层柱头双抄双下昂与柱脚叉柱造柔性耗能。",
+      "spottingTip": "去山西朔州仰望应县木塔：表面看是五层八角飞檐，其实每两层之间都藏着一层“暗层”装满了三角形斜撑木梁！一刚一柔交替叠了九层，还汇聚了54种长相各异的斗拱，后劲大到看一次记一辈子！",
+      "dynastyNote": "辽清宁二年（1056年）建，与意大利比萨斜塔、巴黎埃菲尔铁塔并称“世界三大奇塔”。",
+      "keywords": [
+        "应县木塔",
+        "释迦塔",
+        "应县木塔为什么千年不倒",
+        "不用一根铁钉怎么抗8级地震",
+        "山西古建",
+        "斗拱博物馆"
+      ]
+    },
+    {
+      "id": "LM-JINCI",
+      "name": "太原晋祠圣母殿（北宋）",
+      "enName": "Jinci Shengmu Hall (Northern Song, 1023–1032 AD)",
+      "pinyin": "Jìncí Shèngmǔdiàn",
+      "category": "landmark",
+      "assembly": "roof",
+      "subVariant": "xieshan",
+      "preferredMaterial": "timber",
+      "linkedPartId": "RF-XIESHAN",
+      "buildOrder": 3,
+      "tierLabel": "北宋天圣年间 · 《营造法式》活体孤本",
+      "songTerm": "重檐九脊殿 · 副阶周匝 · 木雕盘龙柱",
+      "qingTerm": "重檐歇山顶前廊回廊式大殿",
+      "caiFenSpec": "下檐柱头五铺作双下昂、补间五铺作双抄单假昂（真昂与假昂同殿对照奇观！）",
+      "pos": [
+        0,
+        1.32,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.35,
+        0
+      ],
+      "mechanicsRole": "殿前采用“减柱造”撤去前排金柱，腾出宽敞前廊空间供朝拜；九脊重檐歇山屋面呈现教科书级宋代“举折”柔美凹曲与四角大幅“生起”，侧脚与升起曲线飘逸如飞鸟展翼。",
+      "mortiseDetail": "前廊八根木柱整木精雕怒目盘龙，成为中国现存最早木雕盘龙柱孤例。",
+      "spottingTip": "去太原晋祠必看三处细节：① 前廊八条宋代木雕盘龙柱（不是石雕，是千年木雕！）；② 殿顶四个檐角明显往上高高翘起（宋代“生起”绝唱）；③ 下檐柱头上用真下昂，两柱中间（补间）却用水平假昂，宋代工匠在这座殿里玩出了虚实对比！",
+      "dynastyNote": "建于李诫编修《营造法式》（1103年）之前约70年，是印证北宋官式建筑美学的头号实物标本。",
+      "keywords": [
+        "晋祠",
+        "圣母殿",
+        "太原",
+        "宋代古建",
+        "营造法式",
+        "九脊歇山顶",
+        "山西古建"
+      ]
+    },
+    {
+      "id": "LM-SHANHUA",
+      "name": "大同善化寺大雄宝殿与普贤阁（辽金）",
+      "enName": "Datong Shanhua Temple Main Hall (Liao-Jin Dynasty)",
+      "pinyin": "Shànhuàsì Dàxióngbǎodiàn",
+      "category": "landmark",
+      "assembly": "dougong",
+      "subVariant": "five-puzuo",
+      "preferredMaterial": "timber",
+      "linkedPartId": "DG-MANGONG",
+      "buildOrder": 6,
+      "tierLabel": "辽代遗构 (11世纪) · 大同古城落雪绝美古刹",
+      "songTerm": "单檐五阿/四阿顶 · 补间斜拱（花拱）与减柱造",
+      "qingTerm": "七开间单檐庑殿顶配如意斜拱",
+      "caiFenSpec": "殿内大幅减省八根内柱，补间铺作绽放 45° 60° 斜向花拱如盛开木莲花！",
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "explodeVec": [
+        1.35,
+        0.25,
+        0
+      ],
+      "mechanicsRole": "辽金木构大胆突破正交限制：两柱之间的补间铺作斜向伸出45°与60°斜栱（花拱），形成三维空间网架般的多向斜撑体系，稳稳分担减柱造后的超长阑额跨中挠度。",
+      "mortiseDetail": "栌斗之上三向/五向放射开斜卯口，斜栱交汇咬合浑然一体。",
+      "spottingTip": "冬天#大同古城落雪#最出片的宝藏古寺！抬头看两根柱子正中间那朵斗拱：木头不是横平竖直的，而是斜着45°像一朵盛开的木头菊花/莲花——只要看到“斜拱”，多半就是豪迈奔放的辽金古建！",
+      "dynastyNote": "我国现存规模最大、最为完整的辽金寺院建筑群，山门、三圣殿、大雄宝殿、普贤阁四座辽金木构齐聚一堂。",
+      "keywords": [
+        "善化寺",
+        "大同古城",
+        "大同古建",
+        "落雪",
+        "斜拱",
+        "辽金古建",
+        "山西古建"
+      ]
+    },
+    {
+      "id": "LM-HUAYAN",
+      "name": "大同华严寺大雄宝殿与薄伽教藏殿（辽金）",
+      "enName": "Datong Huayan Temple (Liao 1038 & Jin 1140 AD)",
+      "pinyin": "Huáyánsì",
+      "category": "landmark",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": "palace",
+      "linkedPartId": "RB-CHIWEN",
+      "buildOrder": 5,
+      "tierLabel": "辽重熙七年 (1038) & 金天眷三年 (1140) · 巨吻与天宫楼阁",
+      "songTerm": "九开间单檐四阿殿 + 辽代微缩木构“天宫楼阁”",
+      "qingTerm": "中国现存体量最大辽金佛殿（坐西朝东契丹礼俗）",
+      "caiFenSpec": "大雄宝殿正脊琉璃鸱吻高达 4.5 米（高过两层小楼！）；薄伽教藏殿藏38间辽代微缩斗拱壁藏",
+      "pos": [
+        -1.88,
+        2.02,
+        0
+      ],
+      "explodeVec": [
+        -0.85,
+        2.15,
+        0
+      ],
+      "mechanicsRole": "大雄宝殿面阔九间达53.75米，采用“减柱移柱造”省去前槽内柱12根，令礼佛空间浩瀚无垠；薄伽教藏殿内“天宫楼阁”以毫米级精巧斗拱与勾栏跨架成微缩凌空仙阁。",
+      "mortiseDetail": "辽代壁藏天宫楼阁集四铺作至六铺作、歇山顶、卷棚顶与双曲拱桥榫卯于一身。",
+      "spottingTip": "去大同华严寺必看两大震撼：① 大雄宝殿屋顶上那对【4.5米高的巨型琉璃鸱吻】（北吻为金代原物，站在地面都觉得巨大无比）；② 薄伽教藏殿里被梁思成盛赞为“海内孤品”的辽代木雕微缩古建模型【天宫楼阁】与合掌露齿菩萨！",
+      "dynastyNote": "秉承契丹族崇拜朝阳习俗全寺坐西朝东，兼具草原民族的雄浑气魄与中原木构的精微法度。",
+      "keywords": [
+        "华严寺",
+        "大同古城",
+        "薄伽教藏殿",
+        "天宫楼阁",
+        "鸱吻",
+        "山西古建"
+      ]
+    },
+    {
+      "id": "LM-TAIHE",
+      "name": "北京故宫太和殿（明清）",
+      "enName": "Hall of Supreme Harmony, Forbidden City (Ming-Qing, 1420/1695 AD)",
+      "pinyin": "Gùgōng Tàihédiàn",
+      "category": "landmark",
+      "assembly": "roof",
+      "subVariant": "wudian",
+      "preferredMaterial": "palace",
+      "linkedPartId": "RB-XINGSHI",
+      "buildOrder": 10,
+      "tierLabel": "明永乐始建 / 清康熙重建 · 东方皇权规制巅峰",
+      "songTerm": "十一开间重檐四阿殿（宋制一等之上）",
+      "qingTerm": "十一开间重檐庑殿顶 · 上檐十一踩溜金斗拱 · 垂脊十走兽",
+      "caiFenSpec": "通面阔 63.96 米，72 根金丝楠/松木巨柱，三层汉白玉须弥座，黄琉璃瓦十走兽（含孤例行什）",
+      "pos": [
+        0,
+        1.35,
+        0
+      ],
+      "explodeVec": [
+        0,
+        1.35,
+        0
+      ],
+      "mechanicsRole": "清代官式木构集大成者：上檐采用“溜金斗拱”，外侧出四翘三昂装饰华美，后尾如秤杆斜向上挑承托内槽金檩；72根大柱立于三台须弥座平础之上，抵御京畿历次强震（含1679三河8级与1976唐山强震余波）毫发无伤。",
+      "mortiseDetail": "平板枋与额枋施燕尾榫环锁柱头，金龙和玺彩画覆护木表防蛀防腐。",
+      "spottingTip": "雪落故宫仰望太和殿，一眼看懂明清与唐宋的最大变化：太和殿檐下斗拱变得密密麻麻像华丽项链（每间多达7～8朵平身科），单朵只有柱高的五分之一！再数飞檐垂脊——骑凤仙人后面整整齐齐蹲着10只神兽，末尾“行什”天下独一份！",
+      "dynastyNote": "初名奉天殿（永乐十八年，1420）、皇极殿，清顺治改名太和殿，现存主体为康熙三十四年（1695）重建规制。",
+      "keywords": [
+        "太和殿",
+        "故宫",
+        "雪落故宫",
+        "重檐庑殿顶",
+        "行什",
+        "溜金斗拱",
+        "怎么分唐代和明清"
+      ]
+    }
+  ]
+}

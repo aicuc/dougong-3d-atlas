@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>观构 GuanGou · 3D 东方古建木构「斗拱 · 榫卯 · 屋顶规制」爆炸拆解图谱</title>
+  <meta name="description" content="观构 (GuanGou) — 零依赖 Three.js 3D 中国古建筑斗拱铺作、经典榫卯咬合、五大屋顶规制与屋脊十走兽爆炸拆解互动图谱。融合宋《营造法式》与清《工程做法则例》，一眼看懂山西古建与故宫千年无钉抗震密码。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2318110d'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23dfb160' stroke-width='2'/%3E%3Cpath d='M12 28 L32 14 L52 28 L46 28 L46 48 L18 48 L18 28 Z' fill='%23c83e2b'/%3E%3Crect x='24' y='32' width='16' height='16' fill='%23dfb160'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script type="importmap">{"imports":{"three":"./src/vendor/three.module.js"}}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Palace Museum Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="cinnabar-seal" aria-hidden="true">观构</div>
+        <div class="brand-titles">
+          <h1>
+            观构 <span class="brand-sep">·</span> 3D 东方古建木构「斗拱 · 榫卯 · 屋顶规制」爆炸拆解图谱
+          </h1>
+          <p class="brand-sub">
+            GuanGou — Interactive 3D Chinese Ancient Timber Architecture, Dougong Bracket &amp; Mortise-Tenon Exploded Atlas · 宋《营造法式》× 清《工程做法》
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="snowToggleBtn" class="action-pill snow-pill" type="button" title="切换雪落故宫/大同古城落雪氛围">
+          ❄️ 瑞雪落檐
+        </button>
+        <button id="quizToggleBtn" class="action-pill quiz-pill" type="button" title="开启3D盲测识构挑战">
+          🏯 营造大匠识构测验
+        </button>
+        <button id="glossaryModalBtn" class="action-pill" type="button" title="查看宋《营造法式》与清《工程做法》术语模数对照">
+          📜 宋清规制对照
+        </button>
+        <a class="action-pill ghost-link" href="./examples/embed-demo.html" title="查看 &lt;dougong-3d-atlas&gt; Web Component 嵌入演示">
+          🧩 组件嵌入
+        </a>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Museum Workspace -->
+    <div class="workspace">
+      <!-- Left Column:《营造法式》Component Archive & Field-Guide Filters -->
+      <aside class="panel left-panel" aria-label="营造法式木构典藏目录">
+        <div class="panel-head">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="搜构件 / 神兽 / 名殿，或问：怎么分唐宋和明清…"
+              autocomplete="off"
+            >
+            <button id="clearSearchBtn" class="clear-btn" type="button" hidden aria-label="清空搜索">✕</button>
+          </div>
+
+          <div class="qa-strip-wrap">
+            <div class="strip-label">🔥 现场仰望速答（点击直达 3D 构件）：</div>
+            <div id="qaChips" class="qa-chips"></div>
+          </div>
+
+          <div id="qaAnswerBox" class="qa-answer-box" hidden>
+            <div class="qa-answer-head">
+              <strong id="qaQuestionTitle"></strong>
+              <button id="closeQaBtn" type="button" aria-label="收起速答">收起</button>
+            </div>
+            <p id="qaAnswerText"></p>
+          </div>
+
+          <div class="cat-tabs" id="categoryTabs" role="tablist" aria-label="构件分类"></div>
+
+          <div class="list-meta-bar">
+            <span id="resultCountText">共 48 项古建规制典藏</span>
+            <button id="favFilterBtn" class="fav-filter-btn" type="button">☆ 仅看收藏</button>
+          </div>
+        </div>
+
+        <div id="catalogList" class="catalog-list" role="listbox" aria-label="古建木构条目列表"></div>
+      </aside>
+
+      <!-- Center Column: Interactive 3D Timber & Dougong Stage -->
+      <main class="stage-panel" id="stagePanel">
+        <!-- Top Assembly Switcher HUD -->
+        <div class="stage-top-hud">
+          <div class="assembly-tabs" role="tablist" aria-label="三大三维木构总成切换">
+            <button class="assembly-tab active" data-assembly="dougong" type="button">
+              <span class="tab-kicker">总成壹 · 铺作层</span>
+              <strong>五铺作双抄双下昂斗拱</strong>
+            </button>
+            <button class="assembly-tab" data-assembly="roof" type="button">
+              <span class="tab-kicker">总成贰 · 举折飞檐</span>
+              <strong>五大屋顶规制与十神兽</strong>
+            </button>
+            <button class="assembly-tab" data-assembly="joint" type="button">
+              <span class="tab-kicker">总成叁 · 阴阳自锁</span>
+              <strong>经典榫卯咬合实验室</strong>
+            </button>
+          </div>
+
+          <!-- Dynamic Sub-Variant Bar (Roof Types / Joint Types / Dougong Quick Jumps) -->
+          <div id="subVariantBar" class="sub-variant-bar"></div>
+        </div>
+
+        <!-- Quiz Challenge Floating Banner -->
+        <div id="quizBanner" class="quiz-banner" hidden>
+          <div class="quiz-banner-top">
+            <span class="quiz-tag">🏯 营造大匠识构挑战</span>
+            <span id="quizScoreText" class="quiz-score">得分 0 / 0 · 连对 🔥 0</span>
+            <div class="quiz-btns">
+              <button id="quizHintBtn" class="mini-btn" type="button">💡 现场口诀提示</button>
+              <button id="quizNextBtn" class="mini-btn" type="button">下一题 →</button>
+              <button id="quizExitBtn" class="mini-btn danger" type="button">退出测验</button>
+            </div>
+          </div>
+          <p id="quizPromptText" class="quiz-prompt"></p>
+          <p id="quizFeedbackText" class="quiz-feedback" hidden></p>
+        </div>
+
+        <!-- Step-by-Step Auto-Build Toast -->
+        <div id="buildToast" class="build-toast" hidden>
+          <span id="buildStepBadge" class="build-step-badge">第 1 层</span>
+          <div class="build-toast-body">
+            <strong id="buildPartTitle">檐柱与柱头卷杀</strong>
+            <span id="buildPartDesc">立柱安础，侧脚内倾稳固殿堂重心</span>
+          </div>
+        </div>
+
+        <!-- 3D WebGL Canvas & 2D SVG Callout Overlays -->
+        <div id="canvasHost" class="canvas-host"></div>
+        <svg id="leaderSvg" class="leader-svg" aria-hidden="true"></svg>
+        <div id="labelsLayer" class="labels-layer"></div>
+        <div id="hoverTip" class="hover-tip" hidden></div>
+
+        <!-- Bottom Stage Explode & Shader Controls -->
+        <div class="stage-bottom-dock">
+          <!-- Row 1: Explode Slider + Auto-Build Player -->
+          <div class="explode-bar">
+            <button id="playBuildBtn" class="build-play-btn" type="button" title="从柱础栌斗逐层向上动态拼装整朵木构">
+              ▶ 逐层营造演示
+            </button>
+
+            <div class="explode-slider-group">
+              <label for="explodeSlider" class="explode-label">
+                <span>爆炸拆解</span>
+                <strong id="explodeValueText">28%</strong>
+              </label>
+              <input
+                id="explodeSlider"
+                type="range"
+                min="0"
+                max="100"
+                value="28"
+                step="1"
+                aria-label="爆炸拆解比例 0% 至 100%"
+              >
+              <div class="explode-snaps">
+                <button type="button" data-snap="0">严合 0%</button>
+                <button type="button" data-snap="38">半剖 38%</button>
+                <button type="button" data-snap="100">全拆 100%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: 4 Material Modes + Camera & Overlay Toggles -->
+          <div class="shader-cam-bar">
+            <div class="hud-pill-group" role="group" aria-label="四维营造渲染模式">
+              <button class="hud-btn active" data-mat="timber" type="button">楠木原构</button>
+              <button class="hud-btn" data-mat="palace" type="button">琉璃宫檐</button>
+              <button class="hud-btn" data-mat="ink-line" type="button">营造墨线</button>
+              <button class="hud-btn" data-mat="load-xray" type="button">力学透视</button>
+            </div>
+
+            <div class="hud-pill-group" role="group" aria-label="观察视角">
+              <button class="hud-btn active" data-view="iso" type="button">轴测</button>
+              <button class="hud-btn" data-view="worm" type="button" title="模拟站在大殿屋檐下抬头仰望斗拱与飞檐">殿下仰视</button>
+              <button class="hud-btn" data-view="front" type="button">正视</button>
+              <button class="hud-btn" data-view="side" type="button">侧剖</button>
+              <button id="focusPartBtn" class="hud-btn accent" type="button">⌖ 聚焦构件</button>
+            </div>
+
+            <div class="hud-pill-group" role="group" aria-label="辅助图层">
+              <button id="toggleLabelsBtn" class="hud-btn active" type="button">引线标注</button>
+              <button id="toggleRotateBtn" class="hud-btn" type="button">自动旋转</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Column: Structural Mechanics, Song-Qing Rules & Field Spotting Dossier -->
+      <aside class="panel right-panel" aria-label="构件力学与宋清规制详考">
+        <div id="dossierContent" class="dossier-scroll"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Song《营造法式》vs Qing《工程做法则例》Comparison Modal -->
+  <div id="glossaryModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">李诫《营造法式》(1103) × 清工部《工程做法则例》(1734)</span>
+          <h2 id="glossaryModalTitle">宋清木构术语、材分斗口模数与断代铁律对照表</h2>
+        </div>
+        <button id="closeGlossaryBtn" class="modal-close" type="button" aria-label="关闭对照表">✕</button>
+      </div>
+      <div class="modal-body">
+        <section class="modal-section">
+          <h3>一、宋代「材分八等制」与清代「斗口制」模数基准</h3>
+          <div id="caiFenGrid" class="caifen-grid"></div>
+        </section>
+        <section class="modal-section">
+          <h3>二、核心构件宋清定名与千年演变十则</h3>
+          <div class="table-wrap">
+            <table class="glossary-table">
+              <thead>
+                <tr>
+                  <th>维度 / 部位</th>
+                  <th>宋《营造法式》称谓</th>
+                  <th>清《工程做法则例》称谓</th>
+                  <th>现场断代与力学要点</th>
+                </tr>
+              </thead>
+              <tbody id="glossaryTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

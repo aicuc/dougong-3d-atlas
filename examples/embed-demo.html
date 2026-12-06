@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>观构 GuanGou · Web Component 嵌入演示 (&lt;dougong-3d-atlas&gt;)</title>
+  <script type="importmap">{"imports":{"three":"../src/vendor/three.module.js"}}</script>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #120d0a;
+      color: #efe4d0;
+      font-family: "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 20px;
+      align-items: stretch;
+    }
+    dougong-3d-atlas {
+      height: 680px;
+      border: 1px solid rgba(223, 177, 96, 0.32);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+    .panel {
+      background: #1c1410;
+      border: 1px solid rgba(223, 177, 96, 0.28);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-size: 18px;
+      color: #f4cc80;
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    button {
+      border: 1px solid rgba(223, 177, 96, 0.4);
+      background: rgba(200, 62, 43, 0.16);
+      color: #f3ead8;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: rgba(200, 62, 43, 0.36);
+      border-color: #f4cc80;
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #110b08;
+      border: 1px solid rgba(223, 177, 96, 0.16);
+      color: #f4cc80;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    a {
+      color: #9de0d4;
+      font-size: 12.5px;
+    }
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; }
+      dougong-3d-atlas { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <dougong-3d-atlas
+      id="atlas"
+      assembly="dougong"
+      component="DG-XIAANG-1"
+      material="timber"
+      explode="0.35"
+      controls="true"
+    ></dougong-3d-atlas>
+
+    <aside class="panel">
+      <h2>&lt;dougong-3d-atlas&gt; 嵌入演示</h2>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:#b7a58e">
+        零运行时依赖 Web Component：只需一行标签或 <code>npm install guangou-dougong-3d-atlas</code>，即可将五铺作斗拱、五大屋顶十走兽与榫卯实验室嵌入任何文博官网、数字展陈与科普文章。
+      </p>
+
+      <div class="btns">
+        <button data-pick="DG-XIAANG-1">下昂杠杆 (斗拱)</button>
+        <button data-pick="DG-LUDOU">栌斗底座 (斗拱)</button>
+        <button data-pick="RF-XIESHAN">九脊歇山顶 (屋顶)</button>
+        <button data-pick="RB-XINGSHI">太和殿行什 (瑞兽)</button>
+        <button data-pick="MT-YANWEI">燕尾榫 (榫卯)</button>
+        <button data-pick="MT-ZONGJIAO">粽角榫 (榫卯)</button>
+        <button id="snowBtn">❄️ 切换瑞雪</button>
+        <button id="buildBtn">▶ 逐层营造</button>
+      </div>
+
+      <div id="info" style="font-size:12.5px;line-height:1.6;color:#efe4d0;padding:10px;border-radius:8px;background:rgba(255,255,255,0.03)">
+        点击构件查看宋《营造法式》与现场识构口诀…
+      </div>
+
+      <pre>&lt;script type="module"&gt;
+  import 'guangou-dougong-3d-atlas/viewer';
+&lt;/script&gt;
+
+&lt;dougong-3d-atlas
+  assembly="dougong"
+  component="DG-XIAANG-1"
+  material="timber"
+  explode="0.35"
+  snow="true"&gt;
+&lt;/dougong-3d-atlas&gt;</pre>
+
+      <a href="../index.html">← 返回「观构 GuanGou」完整博物馆图谱</a>
+    </aside>
+  </div>
+
+  <script type="module">
+    import { getComponent } from '../src/lib/index.js';
+    const atlasEl = document.getElementById('atlas');
+    const infoEl = document.getElementById('info');
+    let snowOn = false;
+
+    const renderInfo = (item) => {
+      if (!item) return;
+      infoEl.innerHTML = `
+        <strong style="color:#f4cc80">${item.name} (${item.id})</strong><br>
+        <span style="color:#9de0d4">宋称：${item.songTerm} ｜ 清称：${item.qingTerm}</span><br>
+        <span>${item.spottingTip}</span>
+      `;
+    };
+
+    renderInfo(getComponent(atlasEl.getAttribute('component') || 'DG-XIAANG-1'));
+    atlasEl.addEventListener('componentselect', (ev) => renderInfo(ev.detail));
+
+    document.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.onclick = () => atlasEl.selectComponent(btn.dataset.pick, true);
+    });
+    document.getElementById('snowBtn').onclick = () => {
+      snowOn = !snowOn;
+      atlasEl.setSnow(snowOn);
+    };
+    document.getElementById('buildBtn').onclick = () => atlasEl.playBuild();
+  </script>
+</body>
+</html>
