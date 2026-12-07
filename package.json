@@ -1,6 +1,6 @@
 {
   "name": "guangou-dougong-3d-atlas",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "GuanGou (观构) — Interactive 3D Chinese Ancient Timber Architecture, Dougong Bracket & Mortise-Tenon Exploded Atlas Web Component + structured Song Yingzao Fashi & Qing architectural dataset. Zero external runtime dependencies.",
   "type": "module",
   "main": "./src/lib/index.js",

@@ -23,6 +23,7 @@ import {
   getQuizPool,
   UI_STRINGS,
   localizeItem,
+  getVisualMetrics,
 } from '../src/data/index.js';
 import {
   buildDougongAssembly,
@@ -36,6 +37,7 @@ import {
   CAMERA_VIEWS,
   Dougong3DAtlasElement,
   registerDougongViewer,
+  createTimberAudio,
 } from '../src/lib/index.js';
 import * as THREE from '../src/vendor/three.module.js';
 
@@ -71,6 +73,7 @@ test('repository layout contains all required flagship project files', () => {
     'src/data/i18n.js',
     'src/data/index.js',
     'src/scene/timber-assemblies.js',
+    'src/scene/timber-audio.js',
     'src/scene/dougong-scene.js',
     'src/lib/dougong-viewer.js',
     'src/lib/index.js',
@@ -205,9 +208,9 @@ test('public library entry exports SSR-safe Web Component and scene constants', 
   assert.equal(registerDougongViewer('dougong-3d-atlas'), 'dougong-3d-atlas');
 });
 
-test('v1.1.0 bilingual EN/ZH i18n, Retina WebGL preview.png, and OpenGraph social tags are valid', () => {
+test('v1.2.0 bilingual EN/ZH i18n, visual metrics, seismic/snap-build UI, audio synth, and preview.png are valid', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '1.1.0');
+  assert.equal(pkg.version, '1.2.0');
 
   const previewStat = fs.statSync(path.join(ROOT_DIR, 'assets', 'preview.png'));
   assert.ok(previewStat.size > 80000, `Expected assets/preview.png > 80KB, got ${previewStat.size}`);
@@ -215,12 +218,33 @@ test('v1.1.0 bilingual EN/ZH i18n, Retina WebGL preview.png, and OpenGraph socia
   const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
   assert.match(html, /property="og:image"\s+content="https:\/\/aicuc\.github\.io\/dougong-3d-atlas\/assets\/preview\.png"/);
   assert.match(html, /name="twitter:card"\s+content="summary_large_image"/);
+  assert.match(html, /id="seismicSlider"/);
+  assert.match(html, /id="roofLoadSlider"/);
+  assert.match(html, /id="snapBuildToggleBtn"/);
+  assert.match(html, /id="immersiveToggleBtn"/);
+
+  // SSR-safe procedural Web Audio synthesizer check
+  const audio = createTimberAudio();
+  assert.equal(typeof audio.playMortiseSnap, 'function');
+  assert.equal(typeof audio.setSeismicRumble, 'function');
+  audio.playMortiseSnap(1.0);
+  audio.setSeismicRumble(7.5);
+  audio.setMuted(true);
+  assert.equal(audio.isMuted(), true);
+  audio.destroy();
 
   assert.ok(UI_STRINGS.zh && UI_STRINGS.en);
   for (const item of atlasItems) {
     const enItem = localizeItem(item, 'en');
     assert.ok(enItem.mechanicsRole.length > 20, `Missing English mechanicsRole on ${item.id}`);
     assert.ok(enItem.spottingTip.length > 20, `Missing English spottingTip on ${item.id}`);
+
+    for (const lang of ['zh', 'en']) {
+      const vm = getVisualMetrics(item, lang);
+      assert.ok(vm && vm.takeaway.startsWith('⚡'), `Expected visual takeaway on ${item.id} (${lang})`);
+      assert.equal(vm.chips.length, 3, `Expected 3 visual spec chips on ${item.id}`);
+      assert.equal(vm.bars.length, 2, `Expected 2 dynasty mini-bars on ${item.id}`);
+    }
   }
 
   for (const enQuery of ['earthquake', 'dovetail', 'seesaw', 'pagoda']) {

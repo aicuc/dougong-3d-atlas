@@ -69,6 +69,9 @@ export interface DougongSceneOptions {
   material?: TimberMaterialMode;
   view?: TimberCameraView;
   explode?: number;
+  seismic?: number;
+  roofLoad?: number;
+  muted?: boolean;
   snow?: boolean;
   lang?: AtlasLanguage;
   showLabels?: boolean;
@@ -82,6 +85,9 @@ export interface DougongSceneOptions {
   onMaterialChange?: (mode: TimberMaterialMode) => void;
   onViewChange?: (view: TimberCameraView) => void;
   onExplodeChange?: (explode: number) => void;
+  onSeismicChange?: (magnitude: number) => void;
+  onRoofLoadChange?: (loadMultiplier: number) => void;
+  onSnapBuildChange?: (status: { active: boolean; completed?: boolean; wrongOrder?: boolean; step?: number; total?: number; targetName?: string }) => void;
   onSnowChange?: (snow: boolean) => void;
   onBuildStep?: (status: { active: boolean; step?: number; total?: number; part?: AtlasComponentItem | null; subLabel?: string | null }) => void;
   onQuizAttempt?: (result: { correct: boolean; clickedId: string; clickedItem: AtlasComponentItem | null; targetId: string; targetItem: AtlasComponentItem | null }) => void;
@@ -107,6 +113,15 @@ export interface DougongSceneHandle {
   startAssemblyPlay(): void;
   stopAssemblyPlay(): void;
   isAssemblyPlaying(): boolean;
+  startSnapBuild(): { active: boolean; completed: boolean; step: number; total: number; targetName: string } | null;
+  stopSnapBuild(): void;
+  isSnapBuildActive(): boolean;
+  setSeismicMagnitude(magnitude: number): void;
+  getSeismicMagnitude(): number;
+  setRoofLoad(multiplier: number): void;
+  getRoofLoad(): number;
+  setAudioMuted(muted: boolean): boolean;
+  isAudioMuted(): boolean;
   startQuizQuestion(targetId: string): AtlasComponentItem | null;
   clearQuiz(): void;
   isQuizActive(): boolean;
@@ -142,6 +157,11 @@ export function getSongQingMapping(termOrId: string): Record<string, string> | S
 export function getAssemblyItems(assemblyName?: TimberAssemblyMode, options?: { includeLandmarks?: boolean }): AtlasComponentItem[];
 export function getQuizPool(assemblyName?: string, lang?: AtlasLanguage): Array<{ id: string; name: string; assembly: TimberAssemblyMode; subVariant: string; prompt: string; hint: string }>;
 export function localizeItem(item: AtlasComponentItem, lang?: AtlasLanguage): AtlasComponentItem & { displayName?: string; displaySub?: string };
+export function getVisualMetrics(item: AtlasComponentItem, lang?: AtlasLanguage): {
+  takeaway: string;
+  chips: Array<{ label: string; value: string }>;
+  bars: Array<{ label: string; pct: number }>;
+} | null;
 
 export function mountDougongAtlas(container: HTMLElement, options?: DougongSceneOptions): DougongSceneHandle;
 
@@ -150,6 +170,10 @@ export class Dougong3DAtlasElement extends HTMLElement {
   setAssembly(mode: TimberAssemblyMode, subVariant?: string | null): void;
   setMaterial(mode: TimberMaterialMode): void;
   setExplode(ratio: number): void;
+  setSeismic(magnitude: number): void;
+  setRoofLoad(multiplier: number): void;
+  startSnapBuild(): unknown;
+  stopSnapBuild(): void;
   setSnow(enabled: boolean): void;
   setLanguage(lang: AtlasLanguage): void;
   playBuild(): void;

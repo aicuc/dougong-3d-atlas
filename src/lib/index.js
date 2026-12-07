@@ -18,4 +18,5 @@ export {
   ASSEMBLY_MODES,
   CAMERA_VIEWS,
 } from '../scene/dougong-scene.js';
+export { createTimberAudio } from '../scene/timber-audio.js';
 export { Dougong3DAtlasElement, registerDougongViewer } from './dougong-viewer.js';

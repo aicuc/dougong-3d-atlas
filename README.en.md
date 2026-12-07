@@ -51,12 +51,11 @@
 - **Seismic Load X-Ray (`load-xray`)** — Ghosted translucent timber revealing internal mortise sockets + **animated golden force-transfer streams** flowing from purlins through levers into the column plinth
 - **❄️ Palace Snowfall Toggle** — 3D falling snow particle system, frost rim-lighting, and roof snow blankets
 
-### 3. Interactive Tools Built for Woodworkers, Architects & Educators
-- **0%–100% Explode Slider + Dashed Tenon Alignment Vectors**
-- **`▶ Step-by-Step Build` Animation** — Assembles the bracket tier-by-tier from foundation to flying rafters
-- **🏯 Master Carpenter 3D Quiz** — Hides labels on the exploded model and challenges you to click specific structural members
-- **📸 2x Studio Poster PNG Exporter** — Composites your live 3D view with a Song Dynasty cinnabar seal & architectural caption plaque
-- **➕ Zero-Code Contributor Wizard** — Draft new joinery or historic landmarks in-app and generate ready-to-submit JSON / GitHub Issues
+### 3. Hands-On Physics & Joinery Sandbox (New in v1.2.0!)
+- **🌋 3D Seismic Shake Table (`Calm → M8.5 Quake`)** — Vibrates the stone foundation with multi-harmonic P/S seismic waves; watch floating `Guanjiao` column feet rock without snapping while interlocking `Dougong` blocks dissipate >80% of energy in glowing friction waves (with procedural Web Audio rumble & live Rigid-Nail vs. Dougong Damping telemetry)
+- **⚖️ Roof Snow-Load Seesaw Lever (`1.0x → 3.0x`)** — Scrub eave weight to watch the inclined `Xia'ang` seesaw lever deflect elastically around its `Huagong` fulcrum while thickening golden force-transfer streams
+- **🧩 5-Stage Hands-On Snap-Build Game** — Click floating timber tiers (`Ludou → Huagong → Jiaohudou → Xia'ang → Eave Purlin`) in bottom-up structural sequence to snap each piece home with a procedural hardwood mortise knock!
+- **⇄ Full-Stage Immersive Mode & Visual Spec Chips** — Zero prose walls: visual parameter tiles, Tang-Song vs. Ming-Qing scale bars, **0%–100% Explode Slider**, **`▶ Auto-Build`**, **🏯 3D Quiz**, **📸 2x Poster PNG Exporter**, and **➕ Zero-Code Contributor Wizard**
 
 ---
 

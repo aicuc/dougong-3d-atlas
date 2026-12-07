@@ -12,6 +12,7 @@ import {
   JOINT_VARIANTS,
 } from './timber-assemblies.js';
 import { itemsById, getComponent, UI_STRINGS, localizeItem } from '../data/index.js';
+import { createTimberAudio } from './timber-audio.js';
 
 export const MATERIAL_MODES = ['timber', 'palace', 'ink-line', 'load-xray'];
 export const ASSEMBLY_MODES = ['dougong', 'roof', 'joint'];
@@ -155,12 +156,18 @@ export function mountDougongAtlas(container, options = {}) {
   let currentView = CAMERA_VIEWS.includes(options.view) ? options.view : 'iso';
   let targetExplode = T.MathUtils.clamp(Number(options.explode) || 0, 0, 1);
   let currentExplode = targetExplode;
+  let lastGuideExplode = -1;
   let showLabels = options.showLabels !== false;
   let showLines = options.showLines !== false;
   let showLoadFlow = Boolean(options.showLoadFlow || materialMode === 'load-xray');
   let snowEnabled = Boolean(options.snow);
   let autoRotate = Boolean(options.autoRotate);
   let lang = options.lang === 'en' ? 'en' : 'zh';
+  let seismicMagnitude = T.MathUtils.clamp(Number(options.seismic) || 0, 0, 8.5);
+  let roofLoad = T.MathUtils.clamp(Number(options.roofLoad) || 1, 1, 3);
+
+  const audio = createTimberAudio();
+  if (options.muted) audio.setMuted(true);
 
   let selectedId = options.componentId || 'DG-XIAANG-1';
   let hoveredId = null;
@@ -170,6 +177,15 @@ export function mountDougongAtlas(container, options = {}) {
   let buildStepOrder = 999;
   let buildStepProgress = 1;
   let buildTimer = 0;
+
+  // Hands-on Snap-Build Joinery Game state
+  let snapBuildActive = false;
+  let snapStages = [];
+  let snapCurrentIdx = 0;
+  let snapAnimatingIdx = -1;
+  let snapAnimProgress = 1;
+  let snapShakePartId = null;
+  let snapShakeTimer = 0;
 
   // Quiz state
   let quizActive = false;
@@ -191,7 +207,12 @@ export function mountDougongAtlas(container, options = {}) {
 
   let renderer = null;
   try {
-    renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new T.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true,
+      powerPreference: 'high-performance',
+    });
     renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = T.SRGBColorSpace;
@@ -405,8 +426,11 @@ export function mountDougongAtlas(container, options = {}) {
 
       for (const mesh of part.meshes) {
         if (mesh.userData.isSnowCap) {
-          mesh.material.opacity = snowEnabled && !isInk && !isXray ? 0.86 : 0;
-          mesh.visible = snowEnabled && !isInk && !isXray;
+          const loadSnow = roofLoad > 1.18 && !isInk && !isXray;
+          const snowAlpha = snowEnabled ? 0.86 : loadSnow ? Math.min(0.88, (roofLoad - 1.1) * 0.5) : 0;
+          mesh.material.opacity = !isInk && !isXray ? snowAlpha : 0;
+          mesh.visible = snowAlpha > 0.02;
+          mesh.scale.y = 1 + Math.max(0, roofLoad - 1) * 1.4;
           continue;
         }
 
@@ -462,7 +486,7 @@ export function mountDougongAtlas(container, options = {}) {
       }
     }
 
-    loadFlowGroup.visible = showLoadFlow || isXray;
+    loadFlowGroup.visible = showLoadFlow || isXray || seismicMagnitude > 0.12 || roofLoad > 1.08;
   }
 
   function rebuildOverlayLabels() {
@@ -520,7 +544,7 @@ export function mountDougongAtlas(container, options = {}) {
         const subText = part.subLabel || (shortSong && shortSong !== part.item?.name ? `宋·${shortSong}` : part.id);
         el.innerHTML = `<span>${part.item?.name || part.id}</span><small>${subText}</small>`;
       }
-      el.onclick = () => handlePartClick(part.id);
+      el.onclick = () => handlePartClick(part.id, idx);
       overlays.labelsEl.appendChild(el);
 
       const pathEl = overlays.leaderSvgEl
@@ -568,6 +592,10 @@ export function mountDougongAtlas(container, options = {}) {
     }
 
     scene.add(activeBundle.root);
+    activeBundle.parts.forEach((p, idx) => {
+      p._idx = idx;
+      p.baseRotY = p.group.rotation.y;
+    });
     rebuildGuideLines();
     buildLoadFlowVisuals(activeBundle.loadCurves);
     rebuildOverlayLabels();
@@ -582,38 +610,113 @@ export function mountDougongAtlas(container, options = {}) {
     });
   }
 
-  function applyExplodeAndBuildPositions(immediate = false) {
+  function getPartSnapFactor(part, nowMs = 0) {
+    if (!snapBuildActive || snapStages.length === 0) return currentExplode;
+    const sIdx = snapStages.findIndex((st) => st.partIndexes.includes(part._idx));
+    if (sIdx === -1) return 0; // Pre-planted base (e.g. DG-COL or mortise socket)
+    if (sIdx < snapCurrentIdx) {
+      if (sIdx === snapAnimatingIdx && snapAnimProgress < 1) {
+        return (1 - easeOutCubic(snapAnimProgress)) * 0.86;
+      }
+      return 0;
+    }
+    // Floating unplaced stage! Gentle hover bob
+    const bob = Math.sin(nowMs * 0.0034 + sIdx * 1.3) * 0.045;
+    return 0.86 + bob;
+  }
+
+  function applyExplodeAndBuildPositions(immediate = false, nowMs = 0) {
     if (!activeBundle) return;
     if (immediate) currentExplode = targetExplode;
 
-    guideLinesGroup.visible = currentExplode > 0.015 && !buildPlayActive;
+    const showGuides = (currentExplode > 0.015 || snapBuildActive) && !buildPlayActive;
+    guideLinesGroup.visible = showGuides;
+
+    const normQuake = seismicMagnitude / 8.5;
+    const loadExtra = Math.max(0, roofLoad - 1);
+    const groundX =
+      normQuake > 0.005
+        ? (Math.sin(nowMs * 0.0155) * 0.65 + Math.sin(nowMs * 0.027) * 0.35) * normQuake * 0.25
+        : 0;
+    const groundZ =
+      normQuake > 0.005
+        ? (Math.cos(nowMs * 0.0135) * 0.6 + Math.sin(nowMs * 0.023) * 0.4) * normQuake * 0.16
+        : 0;
+    const groundY = normQuake > 0.005 ? Math.sin(nowMs * 0.038) * normQuake * 0.038 : 0;
+
+    stageFloorGroup.position.x = groundX;
+    stageFloorGroup.position.z = groundZ;
 
     activeBundle.parts.forEach((part, idx) => {
+      part._idx = idx;
       const visibleInBuild = !buildPlayActive || part.buildOrder <= buildStepOrder;
       part.group.visible = visibleInBuild;
 
       const dropLift =
         buildPlayActive && part.buildOrder === buildStepOrder ? (1 - easeOutCubic(buildStepProgress)) * 1.45 : 0;
 
+      const expFactor = getPartSnapFactor(part, nowMs);
       const targetPos = part.basePos
         .clone()
-        .addScaledVector(part.explodeVec, currentExplode)
+        .addScaledVector(part.explodeVec, expFactor)
         .add(new T.Vector3(0, dropLift, 0));
 
+      // Roof Load elastic deflection on levers & upper purlin tiers
+      let rotX = 0;
+      let rotZ = 0;
+      if (loadExtra > 0.01 && expFactor < 0.35) {
+        if (part.id === 'DG-XIAANG-1' || part.id === 'DG-XIAANG-2') {
+          rotX += loadExtra * 0.068;
+          targetPos.y -= loadExtra * 0.028;
+        } else if (
+          part.id === 'DG-LIAOYAN' ||
+          part.id === 'DG-TIMU' ||
+          part.id === 'DG-QIXINDOU' ||
+          part.id === 'DG-LINGGONG' ||
+          part.id.startsWith('RF-') ||
+          part.id.startsWith('RB-')
+        ) {
+          targetPos.y -= loadExtra * 0.072;
+        }
+      }
+
+      // Seismic Shake Table Base-Isolation & Tiered Friction Damping Physics
+      if (normQuake > 0.005) {
+        const tierNorm = Math.min(1, Math.max(0, (part.buildOrder - 1) / 14));
+        const phaseWave = Math.sin(nowMs * 0.0155 - tierNorm * 1.55) * normQuake * 0.075;
+        const interBlockSlip = ((idx % 2 === 0 ? 1 : -1) * Math.sin(nowMs * 0.029 + idx)) * normQuake * 0.018;
+        targetPos.x += groundX * (1 - tierNorm * 0.66) + phaseWave + interBlockSlip;
+        targetPos.z += groundZ * (1 - tierNorm * 0.62) + interBlockSlip * 0.6;
+        targetPos.y += groundY * (1 - tierNorm * 0.5);
+        rotZ += -groundX * (0.30 - tierNorm * 0.15);
+        rotX += groundZ * (0.20 - tierNorm * 0.10);
+      }
+
+      // Wrong-order snap nudge shake
+      if (snapShakePartId && part.id === snapShakePartId && snapShakeTimer > 0) {
+        targetPos.x += Math.sin(nowMs * 0.065) * 0.09;
+      }
+
       part.group.position.copy(targetPos);
+      if (!part.group.userData.seismicRocking) {
+        part.group.rotation.set(rotX, part.baseRotY || 0, rotZ);
+      }
 
       const line = guideLinesGroup.children[idx];
       if (line && line.geometry) {
-        line.visible = visibleInBuild && part.explodeVec.lengthSq() > 0.001;
-        const posAttr = line.geometry.getAttribute('position');
-        if (posAttr) {
-          posAttr.setXYZ(0, part.basePos.x, part.basePos.y, part.basePos.z);
-          posAttr.setXYZ(1, targetPos.x, targetPos.y, targetPos.z);
-          posAttr.needsUpdate = true;
-          line.computeLineDistances();
+        line.visible = visibleInBuild && expFactor > 0.02 && part.explodeVec.lengthSq() > 0.001;
+        if (line.visible && (immediate || snapBuildActive || Math.abs(expFactor - lastGuideExplode) > 0.0015)) {
+          const posAttr = line.geometry.getAttribute('position');
+          if (posAttr) {
+            posAttr.setXYZ(0, part.basePos.x, part.basePos.y, part.basePos.z);
+            posAttr.setXYZ(1, targetPos.x, targetPos.y, targetPos.z);
+            posAttr.needsUpdate = true;
+            line.computeLineDistances();
+          }
         }
       }
     });
+    lastGuideExplode = currentExplode;
   }
 
   function easeOutCubic(x) {
@@ -680,10 +783,70 @@ export function mountDougongAtlas(container, options = {}) {
     return item;
   }
 
-  function handlePartClick(partId) {
+  function handlePartClick(partId, partIdx = -1) {
     if (!partId) return;
+
+    // Hands-On Snap-Build Joinery Game Click
+    if (snapBuildActive && snapStages.length > 0 && snapCurrentIdx < snapStages.length) {
+      const targetStage = snapStages[snapCurrentIdx];
+      const matchesTarget =
+        (partIdx >= 0 && targetStage.partIndexes.includes(partIdx)) || targetStage.partIds.includes(partId);
+
+      // Ignore clicks on already-snapped foundation parts
+      const alreadyPlaced =
+        snapStages.slice(0, snapCurrentIdx).some((st) => st.partIds.includes(partId)) ||
+        !snapStages.some((st) => st.partIds.includes(partId));
+      if (!matchesTarget && alreadyPlaced) {
+        return;
+      }
+
+      if (matchesTarget) {
+        snapAnimatingIdx = snapCurrentIdx;
+        snapAnimProgress = 0;
+        snapCurrentIdx += 1;
+        selectedId = targetStage.heroId;
+        applyMaterialsAndHighlights();
+        audio.playMortiseSnap(0.85 + snapCurrentIdx * 0.09);
+
+        if (snapCurrentIdx >= snapStages.length) {
+          setTimeout(() => audio.playCompletionBell(), 220);
+          options.onSnapBuildChange?.({
+            active: true,
+            completed: true,
+            step: snapStages.length,
+            total: snapStages.length,
+            targetName: getSnapStageLabel(targetStage),
+          });
+        } else {
+          const nextStage = snapStages[snapCurrentIdx];
+          options.onSnapBuildChange?.({
+            active: true,
+            completed: false,
+            step: snapCurrentIdx + 1,
+            total: snapStages.length,
+            targetName: getSnapStageLabel(nextStage),
+          });
+        }
+      } else {
+        snapShakePartId = partId;
+        snapShakeTimer = 0.45;
+        audio.playWrongOrderTap();
+        options.onSnapBuildChange?.({
+          active: true,
+          completed: false,
+          wrongOrder: true,
+          step: snapCurrentIdx + 1,
+          total: snapStages.length,
+          targetName: getSnapStageLabel(targetStage),
+        });
+      }
+      return;
+    }
+
     if (quizActive && quizTargetId) {
       const correct = partId === quizTargetId;
+      if (correct) audio.playMortiseSnap(1.1);
+      else audio.playWrongOrderTap();
       const clickedItem = itemsById[partId] || null;
       const targetItem = itemsById[quizTargetId] || null;
       options.onQuizAttempt?.({
@@ -695,6 +858,8 @@ export function mountDougongAtlas(container, options = {}) {
       });
       return;
     }
+
+    audio.playMortiseSnap(1.0);
     selectComponent(partId, { focus: false });
   }
 
@@ -720,8 +885,13 @@ export function mountDougongAtlas(container, options = {}) {
     }
     const hits = raycaster.intersectObjects(meshes, false);
     if (hits.length === 0) return null;
+    let hitPartIdx = -1;
+    activeBundle.parts.forEach((p, idx) => {
+      if (p.meshes.includes(hits[0].object)) hitPartIdx = idx;
+    });
     return {
       partId: hits[0].object.userData.partId,
+      partIdx: hitPartIdx,
       clientX: ev.clientX - rect.left,
       clientY: ev.clientY - rect.top,
     };
@@ -769,7 +939,7 @@ export function mountDougongAtlas(container, options = {}) {
     if (dist > 6) return;
     const hit = pickPartAtEvent(ev);
     if (hit?.partId) {
-      handlePartClick(hit.partId);
+      handlePartClick(hit.partId, hit.partIdx);
     }
   }
 
@@ -796,7 +966,7 @@ export function mountDougongAtlas(container, options = {}) {
       overlays.leaderSvgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
     }
 
-    const hideForQuiz = quizActive;
+    const hideForQuiz = quizActive || snapBuildActive;
     const shouldShow = showLabels && !hideForQuiz;
 
     const effectiveSelectedId =
@@ -917,6 +1087,9 @@ export function mountDougongAtlas(container, options = {}) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    controls?.update();
+    renderer.render(scene, camera);
+    update2DOverlays(w, h);
   };
 
   let resizeObserver = null;
@@ -951,7 +1124,128 @@ export function mountDougongAtlas(container, options = {}) {
 
   function setShowLoadFlow(enabled) {
     showLoadFlow = Boolean(enabled);
-    loadFlowGroup.visible = showLoadFlow || materialMode === 'load-xray';
+    loadFlowGroup.visible = showLoadFlow || materialMode === 'load-xray' || seismicMagnitude > 0.12 || roofLoad > 1.08;
+  }
+
+  function setSeismicMagnitude(val) {
+    seismicMagnitude = T.MathUtils.clamp(Number(val) || 0, 0, 8.5);
+    audio.setSeismicRumble(seismicMagnitude);
+    loadFlowGroup.visible = showLoadFlow || materialMode === 'load-xray' || seismicMagnitude > 0.12 || roofLoad > 1.08;
+    if (seismicMagnitude <= 0.02) {
+      applyExplodeAndBuildPositions(false, 0);
+      applyMaterialsAndHighlights();
+    }
+    options.onSeismicChange?.(seismicMagnitude);
+  }
+
+  function setRoofLoad(val) {
+    roofLoad = T.MathUtils.clamp(Number(val) || 1, 1, 3);
+    applyMaterialsAndHighlights();
+    applyExplodeAndBuildPositions(false, performance.now());
+    options.onRoofLoadChange?.(roofLoad);
+  }
+
+  function getSnapStageLabel(stage) {
+    if (!stage) return '';
+    return lang === 'en' ? stage.enLabel : stage.zhLabel;
+  }
+
+  function buildSnapStagesForCurrentAssembly() {
+    if (!activeBundle) return [];
+    if (assemblyMode === 'dougong') {
+      // 5 iconic hands-on Dougong stages atop the pre-planted Yanzhu column!
+      const specs = [
+        {
+          ids: ['DG-LUDOU'],
+          heroId: 'DG-LUDOU',
+          zhLabel: '栌斗（万钧受力底座）',
+          enLabel: 'Ludou (Master Cap Block)',
+        },
+        {
+          ids: ['DG-HUAGONG-1', 'DG-NIDAO', 'DG-HUAGONG-2', 'DG-GUAZI'],
+          heroId: 'DG-HUAGONG-1',
+          zhLabel: '双抄华栱与泥道栱十字层',
+          enLabel: 'Huagong & Nidaogong Cross Cantilevers',
+        },
+        {
+          ids: ['DG-JIAOHU', 'DG-MANGONG', 'DG-SANDOU'],
+          heroId: 'DG-JIAOHU',
+          zhLabel: '交互斗、散斗与慢栱展翼',
+          enLabel: 'Jiaohudou Bearing Blocks & Mangong',
+        },
+        {
+          ids: ['DG-XIAANG-1', 'DG-XIAANG-2', 'DG-SHUATOU'],
+          heroId: 'DG-XIAANG-1',
+          zhLabel: '双下昂大杠杆与蚂蚱耍头',
+          enLabel: "Twin Xia'ang Seesaw Levers & Shuatou",
+        },
+        {
+          ids: ['DG-LINGGONG', 'DG-QIXINDOU', 'DG-TIMU', 'DG-LIAOYAN'],
+          heroId: 'DG-LIAOYAN',
+          zhLabel: '令栱、替木与橑檐槫飞椽',
+          enLabel: 'Linggong, Timu Pad & Eave Purlin',
+        },
+      ];
+      return specs.map((sp) => {
+        const idxs = [];
+        activeBundle.parts.forEach((p, i) => {
+          if (sp.ids.includes(p.id)) idxs.push(i);
+        });
+        return { partIds: sp.ids, partIndexes: idxs, heroId: sp.heroId, zhLabel: sp.zhLabel, enLabel: sp.enLabel };
+      });
+    }
+
+    // Joint or Roof: pre-plant lowest buildOrder member, snap remaining groups in order!
+    const orders = [...new Set(activeBundle.parts.map((p) => p.buildOrder))].sort((a, b) => a - b);
+    const snapOrders = orders.length > 1 ? orders.slice(1) : orders;
+    return snapOrders.map((ord) => {
+      const matching = activeBundle.parts
+        .map((p, i) => ({ p, i }))
+        .filter(({ p }) => p.buildOrder === ord);
+      const first = matching[0]?.p;
+      return {
+        partIds: [...new Set(matching.map(({ p }) => p.id))],
+        partIndexes: matching.map(({ i }) => i),
+        heroId: first?.id || selectedId,
+        zhLabel: first?.subLabel || first?.item?.name || `第 ${ord} 层`,
+        enLabel: first?.item?.enName?.split('(')[0]?.trim() || `Tier #${ord}`,
+      };
+    });
+  }
+
+  function startSnapBuild() {
+    if (!activeBundle) return null;
+    stopAssemblyPlay();
+    clearQuiz();
+    snapStages = buildSnapStagesForCurrentAssembly();
+    if (snapStages.length === 0) return null;
+    snapBuildActive = true;
+    snapCurrentIdx = 0;
+    snapAnimatingIdx = -1;
+    snapAnimProgress = 1;
+    applyExplodeAndBuildPositions(true, performance.now());
+    applyMaterialsAndHighlights();
+    const first = snapStages[0];
+    const status = {
+      active: true,
+      completed: false,
+      step: 1,
+      total: snapStages.length,
+      targetName: getSnapStageLabel(first),
+    };
+    options.onSnapBuildChange?.(status);
+    return status;
+  }
+
+  function stopSnapBuild() {
+    if (!snapBuildActive) return;
+    snapBuildActive = false;
+    snapStages = [];
+    snapCurrentIdx = 0;
+    snapAnimatingIdx = -1;
+    applyExplodeAndBuildPositions(true, performance.now());
+    applyMaterialsAndHighlights();
+    options.onSnapBuildChange?.({ active: false });
   }
 
   function startAssemblyPlay() {
@@ -978,6 +1272,7 @@ export function mountDougongAtlas(container, options = {}) {
   function notifyBuildStep(orders) {
     const stepIdx = orders.indexOf(buildStepOrder);
     const activePart = activeBundle?.parts.find((p) => p.buildOrder === buildStepOrder);
+    audio.playMortiseSnap(0.82 + (stepIdx / Math.max(1, orders.length)) * 0.42);
     if (activePart?.item) {
       selectedId = activePart.id;
       applyMaterialsAndHighlights();
@@ -1020,13 +1315,37 @@ export function mountDougongAtlas(container, options = {}) {
     applyMaterialsAndHighlights();
   }
 
-  // Initial build
+  // Initial build + synchronous first-frame WebGL render so initial paint & headless screenshots are never blank
   loadAssembly(assemblyMode, assemblyMode === 'roof' ? roofVariant : jointVariant);
   if (options.componentId) {
     selectComponent(options.componentId, { focus: Boolean(options.focusOnInit) });
   } else {
     options.onMaterialChange?.(materialMode);
     options.onViewChange?.(currentView);
+  }
+  if (seismicMagnitude > 0.02) {
+    applyExplodeAndBuildPositions(true, 320);
+    if (activeBundle && materialMode !== 'ink-line') {
+      const normQ = seismicMagnitude / 8.5;
+      for (const part of activeBundle.parts) {
+        const wave = 0.5 + 0.5 * Math.sin(320 * 0.014 - part.buildOrder * 0.65);
+        for (const m of part.meshes) {
+          if (m.userData.isSnowCap) continue;
+          m.material.emissive.setHex(0xb84a18);
+          m.material.emissiveIntensity = normQ * (0.22 + wave * 0.58);
+        }
+      }
+    }
+  }
+  if (loadFlowGroup.visible && loadPulses.length > 0) {
+    for (const pulse of loadPulses) {
+      pulse.curve.getPointAt(pulse.offset, pulse.mesh.position);
+    }
+  }
+  controls?.update();
+  if (renderer) {
+    renderer.render(scene, camera);
+    update2DOverlays(renderer.domElement.clientWidth || width, renderer.domElement.clientHeight || height);
   }
 
   // Animation Loop
@@ -1047,10 +1366,35 @@ export function mountDougongAtlas(container, options = {}) {
       }
     }
 
-    // Smooth Explode Slider spring interpolation
-    if (Math.abs(currentExplode - targetExplode) > 0.0006 || buildPlayActive) {
+    // Smooth Explode Slider, Seismic Shake Table, Roof Load Lever & Snap-Build positions
+    if (
+      Math.abs(currentExplode - targetExplode) > 0.0006 ||
+      buildPlayActive ||
+      snapBuildActive ||
+      seismicMagnitude > 0.02 ||
+      roofLoad > 1.01
+    ) {
       currentExplode = T.MathUtils.lerp(currentExplode, targetExplode, 1 - Math.exp(-dt * 9.5));
-      applyExplodeAndBuildPositions(false);
+      if (snapAnimatingIdx >= 0 && snapAnimProgress < 1) {
+        snapAnimProgress = Math.min(1, snapAnimProgress + dt * 3.4);
+      }
+      if (snapShakeTimer > 0) {
+        snapShakeTimer = Math.max(0, snapShakeTimer - dt);
+      }
+      applyExplodeAndBuildPositions(false, now);
+    }
+
+    // Dynamic glowing seismic friction-damping stress wave across interlocking blocks
+    if (seismicMagnitude > 0.05 && activeBundle && materialMode !== 'ink-line') {
+      const normQ = seismicMagnitude / 8.5;
+      for (const part of activeBundle.parts) {
+        const wave = 0.5 + 0.5 * Math.sin(now * 0.014 - part.buildOrder * 0.65);
+        for (const m of part.meshes) {
+          if (m.userData.isSnowCap) continue;
+          m.material.emissive.setHex(0xb84a18);
+          m.material.emissiveIntensity = normQ * (0.22 + wave * 0.58);
+        }
+      }
     }
 
     // Step-by-Step Assembly Player advancement
@@ -1083,10 +1427,14 @@ export function mountDougongAtlas(container, options = {}) {
 
     // Animate golden gravity & seismic force-transfer pulses
     if (loadFlowGroup.visible && loadPulses.length > 0) {
+      const loadExtra = Math.max(0, roofLoad - 1);
+      const quakeBoost = (seismicMagnitude / 8.5) * 0.55;
+      const speed = 0.36 + loadExtra * 0.32 + quakeBoost;
+      const scaleBoost = 1 + loadExtra * 0.58 + quakeBoost * 0.45;
       for (const pulse of loadPulses) {
-        pulse.offset = (pulse.offset + dt * 0.36) % 1;
+        pulse.offset = (pulse.offset + dt * speed) % 1;
         pulse.curve.getPointAt(pulse.offset, pulse.mesh.position);
-        const s = 0.75 + Math.sin(pulse.offset * Math.PI) * 0.55;
+        const s = (0.75 + Math.sin(pulse.offset * Math.PI) * 0.55) * scaleBoost;
         pulse.mesh.scale.setScalar(s);
       }
     }
@@ -1125,6 +1473,7 @@ export function mountDougongAtlas(container, options = {}) {
     selectComponent,
     setAssembly(mode, subVariant = null) {
       stopAssemblyPlay();
+      stopSnapBuild();
       loadAssembly(mode, subVariant);
       const preset = CAMERA_PRESET_VECTORS[assemblyMode]?.[currentView] || CAMERA_PRESET_VECTORS[assemblyMode].iso;
       moveCameraTo(preset.pos, preset.target);
@@ -1169,6 +1518,15 @@ export function mountDougongAtlas(container, options = {}) {
     startAssemblyPlay,
     stopAssemblyPlay,
     isAssemblyPlaying: () => buildPlayActive,
+    startSnapBuild,
+    stopSnapBuild,
+    isSnapBuildActive: () => snapBuildActive,
+    setSeismicMagnitude,
+    getSeismicMagnitude: () => seismicMagnitude,
+    setRoofLoad,
+    getRoofLoad: () => roofLoad,
+    setAudioMuted: (m) => audio.setMuted(m),
+    isAudioMuted: () => audio.isMuted(),
     startQuizQuestion,
     clearQuiz,
     isQuizActive: () => quizActive,
@@ -1186,6 +1544,20 @@ export function mountDougongAtlas(container, options = {}) {
     setLanguage(nextLang) {
       lang = nextLang === 'en' ? 'en' : 'zh';
       rebuildOverlayLabels();
+      if (renderer) {
+        controls?.update();
+        renderer.render(scene, camera);
+        update2DOverlays(renderer.domElement.clientWidth || width, renderer.domElement.clientHeight || height);
+      }
+      if (snapBuildActive && snapStages[snapCurrentIdx]) {
+        options.onSnapBuildChange?.({
+          active: true,
+          completed: false,
+          step: snapCurrentIdx + 1,
+          total: snapStages.length,
+          targetName: getSnapStageLabel(snapStages[snapCurrentIdx]),
+        });
+      }
       options.onLanguageChange?.(lang);
     },
     renderFrameToCanvas() {
@@ -1206,6 +1578,7 @@ export function mountDougongAtlas(container, options = {}) {
       snowMat.dispose();
       woodTex?.dispose();
       snowTex?.dispose();
+      audio.destroy();
       renderer?.dispose();
     },
   };

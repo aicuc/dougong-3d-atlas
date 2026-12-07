@@ -187,6 +187,8 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
       'material',
       'view',
       'explode',
+      'seismic',
+      'roof-load',
       'snow',
       'lang',
       'labels',
@@ -248,6 +250,8 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
     else if (name === 'material' && MATERIAL_MODES.includes(newVal)) this._atlas.setMaterialMode(newVal);
     else if (name === 'view' && CAMERA_VIEWS.includes(newVal)) this._atlas.setView(newVal);
     else if (name === 'explode') this._atlas.setExplode(parseExplodeAttr(newVal, 0.28));
+    else if (name === 'seismic') this._atlas.setSeismicMagnitude(Number(newVal) || 0);
+    else if (name === 'roof-load') this._atlas.setRoofLoad(Number(newVal) || 1);
     else if (name === 'snow') this._atlas.setSnowEnabled(newVal === 'true' || newVal === '');
     else if (name === 'lang') {
       this._atlas.setLanguage(newVal === 'en' ? 'en' : 'zh');
@@ -294,6 +298,8 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
       material: this.getAttribute('material') || 'timber',
       view: this.getAttribute('view') || 'iso',
       explode: initExplode,
+      seismic: Number(this.getAttribute('seismic')) || 0,
+      roofLoad: Number(this.getAttribute('roof-load')) || 1,
       lang: this.getAttribute('lang') === 'en' ? 'en' : 'zh',
       snow: this.getAttribute('snow') === 'true' || this.getAttribute('snow') === '',
       showLabels: this.getAttribute('labels') !== 'false',
@@ -366,6 +372,22 @@ export class Dougong3DAtlasElement extends BaseHTMLElement {
 
   setExplode(ratio) {
     this._atlas?.setExplode(parseExplodeAttr(ratio, 0));
+  }
+
+  setSeismic(magnitude) {
+    this._atlas?.setSeismicMagnitude(magnitude);
+  }
+
+  setRoofLoad(multiplier) {
+    this._atlas?.setRoofLoad(multiplier);
+  }
+
+  startSnapBuild() {
+    return this._atlas?.startSnapBuild() || null;
+  }
+
+  stopSnapBuild() {
+    this._atlas?.stopSnapBuild();
   }
 
   setSnow(enabled) {

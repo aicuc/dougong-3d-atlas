@@ -17,7 +17,9 @@ import {
   DOUGONG_QUICK_CHIPS,
   VARIANT_LABELS_EN,
   FIELD_QA_EN,
+  QUICK_LAB_PRESETS,
   localizeItem,
+  getVisualMetrics,
 } from './i18n.js';
 
 export {
@@ -26,7 +28,9 @@ export {
   DOUGONG_QUICK_CHIPS,
   VARIANT_LABELS_EN,
   FIELD_QA_EN,
+  QUICK_LAB_PRESETS,
   localizeItem,
+  getVisualMetrics,
 };
 
 export const categories = CATEGORIES;

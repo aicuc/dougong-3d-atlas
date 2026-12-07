@@ -2,6 +2,14 @@
 
 All notable changes to **GuanGou (`guangou-dougong-3d-atlas`)** are documented in this file.
 
+## [1.2.0] - 2026-12-07
+
+### Added
+- **🌋 3D Seismic Shake Table (`0.0 → 8.5M`)**: Interactive earthquake simulator vibrating the stone plinth while demonstrating floating `Guanjiao` column-foot rocking, tiered `Dougong` Coulomb friction slip, glowing stress-dissipation waves, procedural Web Audio ground rumble, and live **Rigid Nails vs. Dougong Damping** HUD telemetry.
+- **⚖️ Roof Snow Load Seesaw Lever (`1.0x → 3.0x`)**: Scrubs eave load to elastically pivot the `Xia'ang` diagonal seesaw levers around their `Huagong` fulcrum while scaling golden force-transfer pulses and roof snow accumulation.
+- **🧩 5-Stage Hands-On Snap-Build Joinery Game**: Explodes key structural tiers (`栌斗 → 华栱 → 交互斗 → 下昂 → 橑檐槫`) and lets users click floating pieces in bottom-up order to snap them into mortise slots with procedural Web Audio aged-nanmu knocks (`src/scene/timber-audio.js`).
+- **⇄ Full-Stage Immersive Toggle & Low-Text Visual Specs**: Slashed default frontend prose density by >70%, replacing long stacked paragraphs with 1-line punchy takeaway badges, 3-tile visual spec metrics, Tang-Song vs. Ming-Qing proportion mini-bars, and a collapsible `<details>` scholarly drawer.
+
 ## [1.1.0] - 2026-12-07
 
 ### Added

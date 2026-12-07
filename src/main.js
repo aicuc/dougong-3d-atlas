@@ -1,7 +1,10 @@
 /**
- * Main Standalone Museum Application Controller for GuanGou (观构) v1.1.0.
- * Features live EN/ZH i18n (`?lang=en`), URL deep-link state (`?explode=45`),
- * Zero-Code Contributor Wizard, and 2x Studio Museum Poster PNG Exporter.
+ * Main Standalone Interactive Controller for GuanGou (观构) v1.2.0.
+ * Low-text, high-interactivity edition:
+ * - 3D Seismic Shake Table (`0.0 -> 8.5M`) with Rigid-Nail vs Dougong Damping telemetry
+ * - Roof Snow Load Seesaw Lever (`1.0x -> 3.0x`)
+ * - 5-Stage Hands-On Snap-Build Joinery Game + Procedural Hardwood Web Audio
+ * - Expandable Full-Stage Toggle (`⇄ 收起侧栏`) + Visual Spec Chips & Dynasty Mini-Bars
  */
 import {
   categories,
@@ -10,14 +13,14 @@ import {
   landmarks,
   caiFenGrades,
   songQingGlossary,
-  fieldQaPresets,
   searchAtlas,
   getQuizPool,
   UI_STRINGS,
   DOUGONG_QUICK_CHIPS,
   VARIANT_LABELS_EN,
-  FIELD_QA_EN,
+  QUICK_LAB_PRESETS,
   localizeItem,
+  getVisualMetrics,
 } from './data/index.js';
 import {
   mountDougongAtlas,
@@ -30,7 +33,6 @@ import {
 const FAVORITES_STORAGE_KEY = 'guangou_favorites_v1';
 const LANG_STORAGE_KEY = 'guangou_lang_v1';
 
-// Parse URL query parameters (`?lang=en&explode=45&assembly=dougong&component=DG-XIAANG-1&material=timber`)
 const urlParams = new URLSearchParams(globalThis.location?.search || '');
 
 function resolveInitialLang() {
@@ -53,7 +55,16 @@ function resolveInitialExplode() {
       return n > 1 ? Math.min(1, Math.max(0, n / 100)) : Math.min(1, Math.max(0, n));
     }
   }
-  return 0.38;
+  return 0.42;
+}
+
+function resolveInitialSeismic() {
+  const raw = urlParams.get('seismic');
+  if (raw !== null && raw !== '') {
+    const n = Number(raw);
+    if (Number.isFinite(n)) return Math.min(8.5, Math.max(0, n));
+  }
+  return 0;
 }
 
 function loadFavorites() {
@@ -78,6 +89,7 @@ function saveFavorites(set) {
 
 let currentLang = resolveInitialLang();
 const initExplode = resolveInitialExplode();
+const initSeismic = resolveInitialSeismic();
 const initAssembly = ASSEMBLY_MODES.includes(urlParams.get('assembly')) ? urlParams.get('assembly') : 'dougong';
 const initMaterial = MATERIAL_MODES.includes(urlParams.get('material')) ? urlParams.get('material') : 'timber';
 const initComponent = urlParams.get('component') || 'DG-XIAANG-1';
@@ -88,9 +100,9 @@ let favOnly = false;
 let searchQuery = '';
 let labelsVisible = true;
 let autoRotateActive = false;
-let activeQaId = null;
+let immersiveActive = urlParams.get('immersive') === 'true';
+let activePresetId = null;
 
-// Quiz state
 const quizState = {
   active: false,
   pool: [],
@@ -103,13 +115,13 @@ const quizState = {
 const el = (id) => document.getElementById(id);
 const t = () => UI_STRINGS[currentLang] || UI_STRINGS.zh;
 
+const workspaceGridEl = el('workspaceGrid');
 const stagePanelEl = el('stagePanel');
 const canvasHostEl = el('canvasHost');
 const searchInputEl = el('searchInput');
 const clearSearchBtn = el('clearSearchBtn');
 const qaChipsEl = el('qaChips');
 const qaAnswerBoxEl = el('qaAnswerBox');
-const qaQuestionTitleEl = el('qaQuestionTitle');
 const qaAnswerTextEl = el('qaAnswerText');
 const categoryTabsEl = el('categoryTabs');
 const resultCountTextEl = el('resultCountText');
@@ -120,21 +132,37 @@ const dossierContentEl = el('dossierContent');
 
 const explodeSliderEl = el('explodeSlider');
 const explodeValueTextEl = el('explodeValueText');
+const seismicSliderEl = el('seismicSlider');
+const seismicValueTextEl = el('seismicValueText');
+const quakeBurstBtn = el('quakeBurstBtn');
+const roofLoadSliderEl = el('roofLoadSlider');
+const roofLoadValueTextEl = el('roofLoadValueText');
+const liveTelemetryStripEl = el('liveTelemetryStrip');
+const rigidTelemetryBadgeEl = el('rigidTelemetryBadge');
+const dougongTelemetryBadgeEl = el('dougongTelemetryBadge');
+
 const playBuildBtn = el('playBuildBtn');
 const buildToastEl = el('buildToast');
 const buildStepBadgeEl = el('buildStepBadge');
 const buildPartTitleEl = el('buildPartTitle');
 const buildPartDescEl = el('buildPartDesc');
 
+const immersiveToggleBtn = el('immersiveToggleBtn');
+const soundToggleBtn = el('soundToggleBtn');
 const langToggleBtn = el('langToggleBtn');
 const snowToggleBtn = el('snowToggleBtn');
+const snapBuildToggleBtn = el('snapBuildToggleBtn');
+const snapBannerEl = el('snapBanner');
+const snapProgressDotsEl = el('snapProgressDots');
+const snapPromptTextEl = el('snapPromptText');
+
 const quizToggleBtn = el('quizToggleBtn');
 const quizBannerEl = el('quizBanner');
 const quizScoreTextEl = el('quizScoreText');
 const quizPromptTextEl = el('quizPromptText');
 const quizFeedbackTextEl = el('quizFeedbackText');
 
-// Mount 3D Stage Engine (`let atlas` declared upfront so synchronous init callbacks never hit TDZ)
+// Mount 3D Stage Engine
 let atlas = null;
 atlas = mountDougongAtlas(canvasHostEl, {
   assembly: initAssembly,
@@ -142,6 +170,8 @@ atlas = mountDougongAtlas(canvasHostEl, {
   material: initMaterial,
   view: 'iso',
   explode: initExplode,
+  seismic: initSeismic,
+  roofLoad: 1.0,
   lang: currentLang,
   snow: urlParams.get('snow') === 'true',
   showLabels: true,
@@ -179,8 +209,38 @@ atlas = mountDougongAtlas(canvasHostEl, {
     explodeSliderEl.value = String(pct);
     explodeValueTextEl.textContent = `${pct}%`;
   },
+  onSeismicChange: (mag) => {
+    syncSeismicUI(mag);
+  },
+  onRoofLoadChange: (load) => {
+    syncRoofLoadUI(load);
+  },
   onSnowChange: (enabled) => {
     snowToggleBtn.classList.toggle('active', enabled);
+  },
+  onSnapBuildChange: (status) => {
+    const ui = t();
+    snapBuildToggleBtn.classList.toggle('active', status.active);
+    snapBuildToggleBtn.textContent = status.active ? ui.snapExitBtn : ui.snapBtn;
+    snapBannerEl.hidden = !status.active;
+    if (!status.active) return;
+
+    // Render progress dots
+    const total = status.total || 5;
+    const doneCount = status.completed ? total : Math.max(0, (status.step || 1) - 1);
+    snapProgressDotsEl.innerHTML = Array.from({ length: total }, (_, idx) => {
+      const cls = idx < doneCount ? 'done' : idx === doneCount && !status.completed ? 'current' : '';
+      return `<span class="snap-dot ${cls}"></span>`;
+    }).join('');
+
+    if (status.completed) {
+      snapPromptTextEl.textContent = ui.snapComplete;
+    } else if (status.wrongOrder) {
+      snapPromptTextEl.textContent = ui.snapWrongOrder(status.targetName);
+    } else {
+      snapPromptTextEl.textContent = ui.snapPrompt(status.step, status.total, status.targetName);
+    }
+    if (atlas) renderDossier(atlas.getSelected());
   },
   onBuildStep: (status) => {
     const ui = t();
@@ -196,7 +256,7 @@ atlas = mountDougongAtlas(canvasHostEl, {
     buildStepBadgeEl.textContent = ui.buildStepBadge(status.step, status.total);
     const loc = status.part ? localizeItem(status.part, currentLang) : null;
     buildPartTitleEl.textContent =
-      currentLang === 'en' ? status.part?.enName || '' : status.subLabel || status.part?.name || '';
+      currentLang === 'en' ? status.part?.enName.split('(')[0].trim() || '' : status.subLabel || status.part?.name || '';
     buildPartDescEl.textContent = loc?.tierLabel || '';
     if (status.part) {
       renderDossier(status.part);
@@ -206,36 +266,82 @@ atlas = mountDougongAtlas(canvasHostEl, {
   onQuizAttempt: ({ correct, clickedItem, targetItem }) => {
     quizState.attemptCount += 1;
     quizFeedbackTextEl.hidden = false;
-    const locTarget = localizeItem(targetItem, currentLang);
     const locClicked = localizeItem(clickedItem, currentLang);
     if (correct) {
       quizState.correctCount += 1;
       quizState.streak += 1;
       quizFeedbackTextEl.className = 'quiz-feedback';
       quizFeedbackTextEl.textContent =
-        currentLang === 'en'
-          ? `✅ Spot on! [${targetItem?.enName}] — ${locTarget?.spottingTip.slice(0, 88)}…`
-          : `✅ 慧眼识构！正是【${targetItem?.name}】——${targetItem?.spottingTip.slice(0, 56)}…`;
+        currentLang === 'en' ? `✅ [${targetItem?.enName}]!` : `✅ 正是【${targetItem?.name}】！`;
       if (targetItem) renderDossier(targetItem);
       updateQuizScoreUI();
       setTimeout(() => {
         if (quizState.active) pickNextQuizQuestion();
-      }, 1600);
+      }, 1300);
     } else {
       quizState.streak = 0;
       quizFeedbackTextEl.className = 'quiz-feedback wrong';
       quizFeedbackTextEl.textContent =
         currentLang === 'en'
-          ? `❌ That was [${locClicked?.enName || 'another part'}]. Try finding [${targetItem?.enName}]! (Click Hint if needed)`
-          : `❌ 刚才点到的是【${clickedItem?.name || '其他构件'}】，再仔细找找【${targetItem?.name}】！（可点右上角口诀提示）`;
+          ? `❌ Clicked [${locClicked?.enName || 'other'}] — find [${targetItem?.enName}]`
+          : `❌ 点到了【${clickedItem?.name || '其他'}】，请找【${targetItem?.name}】`;
       updateQuizScoreUI();
     }
   },
 });
 
-// Sync initial slider UI
+function syncSeismicUI(mag) {
+  const ui = t();
+  seismicSliderEl.value = String(Math.round(mag * 10));
+  seismicValueTextEl.textContent = ui.seismicUnit(mag);
+  quakeBurstBtn.classList.toggle('active', mag >= 7.5);
+  quakeBurstBtn.textContent = currentLang === 'en' ? 'M8.0' : '8.0级';
+
+  const load = atlas ? atlas.getRoofLoad() : 1;
+  liveTelemetryStripEl.hidden = mag < 0.08 && load < 1.12;
+  if (mag >= 0.08) {
+    rigidTelemetryBadgeEl.hidden = false;
+    rigidTelemetryBadgeEl.textContent = ui.rigidTelemetry(mag);
+    dougongTelemetryBadgeEl.textContent = ui.dougongTelemetry(mag);
+  } else if (load >= 1.12) {
+    rigidTelemetryBadgeEl.hidden = true;
+    dougongTelemetryBadgeEl.textContent = ui.loadTelemetry(load);
+  }
+
+  // Update right-panel sandbox readout if mounted
+  const sbStatus = el('sandboxLiveReadout');
+  if (sbStatus) {
+    sbStatus.textContent = mag >= 0.08 ? ui.dougongTelemetry(mag) : ui.loadTelemetry(load);
+  }
+  document.querySelectorAll('[data-quake-preset]').forEach((b) => {
+    const target = Number(b.dataset.quakePreset);
+    b.classList.toggle('active', Math.abs(mag - target) < 0.35 && (target > 0 || mag < 0.1));
+  });
+}
+
+function syncRoofLoadUI(load) {
+  const ui = t();
+  roofLoadSliderEl.value = String(Math.round(load * 10));
+  roofLoadValueTextEl.textContent = `${load.toFixed(1)}x`;
+  const mag = atlas ? atlas.getSeismicMagnitude() : 0;
+  liveTelemetryStripEl.hidden = mag < 0.08 && load < 1.12;
+  if (mag < 0.08 && load >= 1.12) {
+    rigidTelemetryBadgeEl.hidden = true;
+    dougongTelemetryBadgeEl.textContent = ui.loadTelemetry(load);
+  }
+  const sbStatus = el('sandboxLiveReadout');
+  if (sbStatus && mag < 0.08) {
+    sbStatus.textContent = ui.loadTelemetry(load);
+  }
+  document.querySelectorAll('[data-load-preset]').forEach((b) => {
+    b.classList.toggle('active', Math.abs(load - Number(b.dataset.loadPreset)) < 0.18);
+  });
+}
+
+// Sync initial UI state
 explodeSliderEl.value = String(Math.round(initExplode * 100));
 explodeValueTextEl.textContent = `${Math.round(initExplode * 100)}%`;
+if (immersiveActive) workspaceGridEl.classList.add('immersive');
 
 // Apply UI Chrome Translations (`zh` <-> `en`)
 function applyLanguageChrome() {
@@ -244,9 +350,13 @@ function applyLanguageChrome() {
   document.title = ui.pageTitle;
 
   el('brandTitleEl').textContent = ui.brandTitle;
-  el('brandSubEl').textContent = ui.brandSub;
+  immersiveToggleBtn.textContent = immersiveActive ? ui.immersiveOff : ui.immersiveOn;
+  immersiveToggleBtn.classList.toggle('active', immersiveActive);
+  soundToggleBtn.textContent = atlas.isAudioMuted() ? ui.soundOff : ui.soundOn;
   langToggleBtn.textContent = ui.langBtn;
   snowToggleBtn.textContent = ui.snowBtn;
+  snapBuildToggleBtn.textContent = atlas.isSnapBuildActive() ? ui.snapExitBtn : ui.snapBtn;
+  el('snapBannerTagEl').textContent = ui.snapBannerTag;
   quizToggleBtn.textContent = ui.quizBtn;
   el('glossaryModalBtn').textContent = ui.glossaryBtn;
   el('contributeModalBtn').textContent = ui.contributeBtn;
@@ -255,7 +365,6 @@ function applyLanguageChrome() {
 
   searchInputEl.placeholder = ui.searchPlaceholder;
   el('qaStripLabel').textContent = ui.qaStripLabel;
-  el('closeQaBtn').textContent = ui.collapseBtn;
   favFilterBtn.textContent = favOnly ? ui.favOnlyOn : ui.favOnlyOff;
 
   el('asm1Kicker').textContent = ui.asm1Kicker;
@@ -270,6 +379,8 @@ function applyLanguageChrome() {
   el('snap0Btn').textContent = ui.snap0;
   el('snap45Btn').textContent = ui.snap45;
   el('snap100Btn').textContent = ui.snap100;
+  el('seismicLabelText').textContent = ui.seismicLabel;
+  el('loadLabelText').textContent = ui.loadLabel;
 
   el('matTimberBtn').textContent = ui.matTimber;
   el('matPalaceBtn').textContent = ui.matPalace;
@@ -291,7 +402,9 @@ function applyLanguageChrome() {
   el('quizExitBtn').textContent = ui.quizExitBtn;
 
   atlas.setLanguage(currentLang);
-  renderQaPresets();
+  syncSeismicUI(atlas.getSeismicMagnitude());
+  syncRoofLoadUI(atlas.getRoofLoad());
+  renderQuickLabChips();
   renderCategoryTabs();
   renderCatalogList();
   renderSubVariantBar();
@@ -329,6 +442,72 @@ langToggleBtn.onclick = () => {
   setAppLanguage(currentLang === 'en' ? 'zh' : 'en');
 };
 
+// Immersive Full-Stage Sidebar Toggle (`⇄ 收起侧栏`)
+immersiveToggleBtn.onclick = () => {
+  immersiveActive = !immersiveActive;
+  workspaceGridEl.classList.toggle('immersive', immersiveActive);
+  const ui = t();
+  immersiveToggleBtn.textContent = immersiveActive ? ui.immersiveOff : ui.immersiveOn;
+  immersiveToggleBtn.classList.toggle('active', immersiveActive);
+};
+
+// Procedural Web Audio Toggle (`🔊 音效`)
+soundToggleBtn.onclick = () => {
+  const nextMuted = !atlas.isAudioMuted();
+  atlas.setAudioMuted(nextMuted);
+  soundToggleBtn.classList.toggle('active', !nextMuted);
+  soundToggleBtn.textContent = nextMuted ? t().soundOff : t().soundOn;
+};
+
+// Render 1-Click Compact Lab Presets (Replaces Verbose Q&A Paragraphs!)
+function renderQuickLabChips() {
+  qaChipsEl.innerHTML = '';
+  for (const preset of QUICK_LAB_PRESETS) {
+    const chipText = currentLang === 'en' ? preset.enChip : preset.zhChip;
+    const oneLiner = currentLang === 'en' ? preset.enOneLiner : preset.zhOneLiner;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `qa-chip${activePresetId === preset.id ? ' active' : ''}`;
+    btn.textContent = chipText;
+    btn.onclick = () => {
+      activePresetId = preset.id;
+      document.querySelectorAll('.qa-chip').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      qaAnswerBoxEl.hidden = false;
+      qaAnswerTextEl.textContent = oneLiner;
+
+      if (atlas.isSnapBuildActive()) atlas.stopSnapBuild();
+      atlas.selectComponent(preset.targetId, { focus: preset.effect === 'focus' });
+      if (preset.effect === 'quake') {
+        atlas.setExplode(0.15);
+        atlas.setSeismicMagnitude(7.8);
+      } else if (preset.effect === 'lever') {
+        atlas.setSeismicMagnitude(0);
+        atlas.setExplode(0.22);
+        atlas.setRoofLoad(2.4);
+      } else if (preset.effect === 'joint') {
+        atlas.setSeismicMagnitude(0);
+        atlas.setExplode(0.55);
+      } else {
+        atlas.setSeismicMagnitude(0);
+        atlas.setExplode(0.45);
+      }
+    };
+    qaChipsEl.appendChild(btn);
+
+    if (activePresetId === preset.id && !qaAnswerBoxEl.hidden) {
+      qaAnswerTextEl.textContent = oneLiner;
+    }
+  }
+}
+
+el('closeQaBtn').onclick = () => {
+  activePresetId = null;
+  qaAnswerBoxEl.hidden = true;
+  document.querySelectorAll('.qa-chip').forEach((b) => b.classList.remove('active'));
+};
+
 // Render Category Tabs
 function renderCategoryTabs() {
   const ui = t();
@@ -344,12 +523,19 @@ function renderCategoryTabs() {
     joint: 'Joinery',
     landmark: 'Temples',
   };
+  const zhShortCat = {
+    dougong: '斗拱',
+    roof: '屋顶',
+    beast: '瑞兽',
+    joint: '榫卯',
+    landmark: '名殿',
+  };
 
   const allTabs = [
     { id: 'all', name: ui.allCatalogTab, count: counts.all },
     ...categories.map((c) => ({
       id: c.id,
-      name: currentLang === 'en' ? enShortCat[c.id] || c.enName : c.name,
+      name: currentLang === 'en' ? enShortCat[c.id] || c.enName : zhShortCat[c.id] || c.name,
       count: counts[c.id],
     })),
   ];
@@ -375,47 +561,7 @@ function renderCategoryTabs() {
   }
 }
 
-// Render Hot Field Q&A Presets
-function renderQaPresets() {
-  qaChipsEl.innerHTML = '';
-  for (const qa of fieldQaPresets.slice(0, 6)) {
-    const qaEn = FIELD_QA_EN[qa.id];
-    const label = currentLang === 'en' && qaEn ? qaEn.shortLabel : qa.shortLabel;
-    const question = currentLang === 'en' && qaEn ? qaEn.question : qa.question;
-    const answer = currentLang === 'en' && qaEn ? qaEn.answer : qa.answer;
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `qa-chip${activeQaId === qa.id ? ' active' : ''}`;
-    btn.textContent = label;
-    btn.onclick = () => {
-      activeQaId = qa.id;
-      document.querySelectorAll('.qa-chip').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      qaAnswerBoxEl.hidden = false;
-      qaQuestionTitleEl.textContent = question;
-      qaAnswerTextEl.textContent = answer;
-      atlas.selectComponent(qa.targetId, { focus: true });
-      if (qa.id === 'qa-seismic' || qa.id === 'qa-ang') {
-        atlas.setExplode(0.45);
-      }
-    };
-    qaChipsEl.appendChild(btn);
-
-    if (activeQaId === qa.id && !qaAnswerBoxEl.hidden) {
-      qaQuestionTitleEl.textContent = question;
-      qaAnswerTextEl.textContent = answer;
-    }
-  }
-}
-
-el('closeQaBtn').onclick = () => {
-  activeQaId = null;
-  qaAnswerBoxEl.hidden = true;
-  document.querySelectorAll('.qa-chip').forEach((b) => b.classList.remove('active'));
-};
-
-// Render Scrollable Left Catalog List
+// Render Compact Left Catalog List
 function renderCatalogList() {
   const ui = t();
   const results = searchAtlas(searchQuery, {
@@ -434,38 +580,32 @@ function renderCatalogList() {
 
   if (results.length === 0) {
     const empty = document.createElement('div');
-    empty.style.cssText = 'padding:18px 10px;text-align:center;color:var(--text-dim);font-size:12px;';
+    empty.style.cssText = 'padding:16px 8px;text-align:center;color:var(--text-dim);font-size:11.5px;';
     empty.textContent = ui.emptySearch;
     catalogListEl.appendChild(empty);
     return;
   }
 
   for (const item of results) {
-    const loc = localizeItem(item, currentLang);
     const card = document.createElement('div');
     card.className = `catalog-card${item.id === selectedId ? ' selected' : ''}`;
     card.dataset.itemId = item.id;
     card.setAttribute('role', 'option');
 
-    const catObj = categoryById[item.category];
-    const catName = currentLang === 'en' ? catObj?.enName.split(' ')[0] || item.category : catObj?.name || item.category;
     const isFav = favoritesSet.has(item.id);
-    const mainTitle = currentLang === 'en' ? item.enName.split('(')[0].trim() : item.name;
+    const mainTitle = currentLang === 'en' ? item.enName.split('(')[0].trim() : item.name.split('（')[0];
     const subLine =
       currentLang === 'en'
-        ? `${item.name} · ${loc.songTerm.split('(')[0].trim()}`
-        : `宋·${item.songTerm.split(/[（·]/)[0].trim()} ｜ 清·${item.qingTerm.split(/[（·]/)[0].trim()}`;
+        ? `${item.name.split('（')[0]} · ${item.pinyin}`
+        : `宋·${item.songTerm.split(/[（·]/)[0].trim()} | 清·${item.qingTerm.split(/[（·]/)[0].trim()}`;
 
     card.innerHTML = `
       <div class="card-order-badge">${String(item.buildOrder).padStart(2, '0')}</div>
       <div class="card-main">
-        <div class="card-title-row">
-          <strong>${mainTitle}</strong>
-          <span class="card-cat-pill">${catName}</span>
-        </div>
+        <div class="card-title-row"><strong>${mainTitle}</strong></div>
         <div class="card-sub-row">${subLine}</div>
       </div>
-      <button class="fav-star-btn${isFav ? ' favorited' : ''}" type="button" title="Bookmark" aria-label="Bookmark">
+      <button class="fav-star-btn${isFav ? ' favorited' : ''}" type="button" aria-label="Save">
         ${isFav ? '★' : '☆'}
       </button>
     `;
@@ -475,8 +615,7 @@ function renderCatalogList() {
       atlas.selectComponent(item.id, { focus: false });
     };
 
-    const starBtn = card.querySelector('.fav-star-btn');
-    starBtn.onclick = (ev) => {
+    card.querySelector('.fav-star-btn').onclick = (ev) => {
       ev.stopPropagation();
       toggleFavorite(item.id);
     };
@@ -519,7 +658,7 @@ function renderSubVariantBar() {
   } else if (mode === 'roof') {
     for (const rv of ROOF_VARIANTS) {
       const enLab = VARIANT_LABELS_EN[rv.id];
-      const text = currentLang === 'en' && enLab ? `${enLab.name} · ${enLab.badge}` : `${rv.name} · ${rv.badge}`;
+      const text = currentLang === 'en' && enLab ? enLab.name : rv.name;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `variant-chip${selected?.subVariant === rv.id || selected?.id === rv.itemId ? ' active' : ''}`;
@@ -530,7 +669,7 @@ function renderSubVariantBar() {
   } else if (mode === 'joint') {
     for (const jv of JOINT_VARIANTS) {
       const enLab = VARIANT_LABELS_EN[jv.id];
-      const text = currentLang === 'en' && enLab ? `${enLab.name} · ${enLab.badge}` : `${jv.name} · ${jv.badge}`;
+      const text = currentLang === 'en' && enLab ? enLab.name : jv.name;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `variant-chip${selected?.id === jv.itemId ? ' active' : ''}`;
@@ -550,26 +689,29 @@ function syncAssemblyTabs(mode = atlas.getAssembly()) {
   });
 }
 
-// Render Right Structural Mechanics & Song-Qing Dossier
+// Render Low-Text Visual Right Panel (Spec Tiles + Dynasty Mini-Bars + Live Physics Sandbox + Collapsed Lore)
 function renderDossier(rawItem) {
   if (!rawItem) return;
   const ui = t();
   const item = localizeItem(rawItem, currentLang);
+  const metrics = getVisualMetrics(rawItem, currentLang);
   const cat = categoryById[rawItem.category];
-  const catTitle = currentLang === 'en' ? cat?.enName || 'Timber Architecture' : cat?.name || '营造构件';
+  const catTitle = currentLang === 'en' ? cat?.enName.split(' ')[0] || 'Timber' : cat?.name || '木构';
   const isFav = favoritesSet.has(rawItem.id);
+  const mag = atlas ? atlas.getSeismicMagnitude() : 0;
+  const load = atlas ? atlas.getRoofLoad() : 1;
 
   const relatedLandmarks =
     rawItem.category === 'landmark'
-      ? landmarks.filter((l) => l.id !== rawItem.id).slice(0, 4)
-      : landmarks.filter((l) => l.assembly === rawItem.assembly || l.linkedPartId === rawItem.id).slice(0, 4);
+      ? landmarks.filter((l) => l.id !== rawItem.id).slice(0, 3)
+      : landmarks.filter((l) => l.assembly === rawItem.assembly || l.linkedPartId === rawItem.id).slice(0, 3);
 
-  const headingTitle = currentLang === 'en' ? rawItem.enName : rawItem.name;
-  const headingSub = currentLang === 'en' ? `${rawItem.name} · ${rawItem.pinyin}` : `${rawItem.pinyin} · ${rawItem.enName}`;
+  const headingTitle = currentLang === 'en' ? rawItem.enName.split('(')[0].trim() : rawItem.name;
+  const headingSub = currentLang === 'en' ? `${rawItem.name} · ${rawItem.pinyin}` : `${rawItem.pinyin} · ${rawItem.enName.split('(')[0].trim()}`;
 
   dossierContentEl.innerHTML = `
     <div class="dossier-top-meta">
-      <span class="dossier-seal-tag">${catTitle} · ${item.tierLabel}</span>
+      <span class="dossier-seal-tag">${catTitle} · #${String(rawItem.buildOrder).padStart(2, '0')}</span>
       <button id="dossierFavBtn" class="dossier-fav-btn" type="button">
         ${isFav ? ui.dossierFavOn : ui.dossierFavOff}
       </button>
@@ -580,41 +722,86 @@ function renderDossier(rawItem) {
       <div class="dossier-pinyin">${headingSub}</div>
     </div>
 
+    <div class="takeaway-pill">${metrics.takeaway}</div>
+
     <div class="song-qing-box">
       <div class="sq-col song">
         <span>${ui.dossierSongLabel}</span>
-        <strong>${item.songTerm}</strong>
+        <strong title="${item.songTerm}">${item.songTerm.split('（')[0]}</strong>
       </div>
       <div class="sq-col qing">
         <span>${ui.dossierQingLabel}</span>
-        <strong>${item.qingTerm}</strong>
-      </div>
-      <div class="caifen-bar">
-        <strong>${ui.dossierCaiFenLabel}</strong>${item.caiFenSpec}
+        <strong title="${item.qingTerm}">${item.qingTerm.split('（')[0]}</strong>
       </div>
     </div>
 
-    <div class="spotting-callout">
-      <div class="callout-title">${ui.dossierSpottingTitle}</div>
-      <p>${item.spottingTip}</p>
+    <div class="spec-metrics-grid">
+      ${metrics.chips
+        .map(
+          (c) => `
+        <div class="spec-tile">
+          <span>${c.label}</span>
+          <strong>${c.value}</strong>
+        </div>`
+        )
+        .join('')}
     </div>
 
-    <div class="dossier-card">
-      <h3>
-        <span>${ui.dossierMechanicsTitle}</span>
-        <button id="dossierXrayBtn" class="xray-jump-btn" type="button">${ui.dossierXrayBtn}</button>
-      </h3>
-      <p>${item.mechanicsRole}</p>
+    <div class="dynasty-bars-card">
+      <div class="card-mini-head">
+        <span>${ui.dossierDynastyTitle}</span>
+        <button id="dossierXrayBtn" class="mini-btn" type="button">${ui.dossierXrayBtn}</button>
+      </div>
+      ${metrics.bars
+        .map(
+          (b, idx) => `
+        <div class="bar-row${idx === 1 ? ' secondary' : ''}">
+          <div class="bar-label-line">
+            <span>${b.label}</span>
+            <small>${b.pct}%</small>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%"></div></div>
+        </div>`
+        )
+        .join('')}
     </div>
 
-    <div class="dossier-card">
-      <h3><span>${ui.dossierMortiseTitle}</span></h3>
-      <p>${item.mortiseDetail}</p>
-    </div>
+    <div class="sandbox-card">
+      <div class="card-mini-head">
+        <span>${ui.sandboxCardTitle}</span>
+        <button id="panelSnapBtn" class="mini-btn" type="button">${
+          atlas?.isSnapBuildActive() ? ui.snapExitBtn : ui.snapBtn
+        }</button>
+      </div>
 
-    <div class="dossier-card">
-      <h3><span>${ui.dossierDynastyTitle}</span></h3>
-      <p>${item.dynastyNote}</p>
+      <div class="sandbox-btns-row">
+        <button class="sandbox-act-btn${mag < 0.1 ? ' active' : ''}" type="button" data-quake-preset="0">
+          ${currentLang === 'en' ? '🌋 Calm' : '🌋 静止'}
+        </button>
+        <button class="sandbox-act-btn${Math.abs(mag - 6.0) < 0.4 ? ' active' : ''}" type="button" data-quake-preset="6.0">
+          ${currentLang === 'en' ? '🌋 M6.0' : '🌋 6.0级'}
+        </button>
+        <button class="sandbox-act-btn${mag >= 7.6 ? ' active' : ''}" type="button" data-quake-preset="8.2">
+          ${currentLang === 'en' ? '🌋 M8.2 Max' : '🌋 8.2级强震'}
+        </button>
+      </div>
+
+      <div class="sandbox-btns-row">
+        <button class="sandbox-act-btn${Math.abs(load - 1) < 0.18 ? ' active' : ''}" type="button" data-load-preset="1.0">
+          ${currentLang === 'en' ? '⚖️ 1x Load' : '⚖️ 1x 常态'}
+        </button>
+        <button class="sandbox-act-btn${Math.abs(load - 2) < 0.18 ? ' active' : ''}" type="button" data-load-preset="2.0">
+          ${currentLang === 'en' ? '⚖️ 2x Snow' : '⚖️ 2x 积雪'}
+        </button>
+        <button class="sandbox-act-btn${load >= 2.7 ? ' active' : ''}" type="button" data-load-preset="3.0">
+          ${currentLang === 'en' ? '⚖️ 3x Blizzard' : '⚖️ 3x 千钧暴雪'}
+        </button>
+      </div>
+
+      <div id="sandboxLiveReadout" class="sandbox-status-line">
+        ${mag >= 0.08 ? ui.dougongTelemetry(mag) : ui.loadTelemetry(load)}
+      </div>
+
       <div class="landmark-links">
         ${relatedLandmarks
           .map((lm) => {
@@ -624,25 +811,68 @@ function renderDossier(rawItem) {
           .join('')}
       </div>
     </div>
+
+    <details class="deep-lore">
+      <summary>${ui.deepLoreSummary}</summary>
+      <div class="deep-lore-body">
+        <div><strong>${ui.dossierSpottingTitle}：</strong>${item.spottingTip}</div>
+        <div><strong>${ui.dossierMechanicsTitle}：</strong>${item.mechanicsRole}</div>
+        <div><strong>${ui.dossierMortiseTitle}：</strong>${item.mortiseDetail}</div>
+        <div><strong>${ui.dossierCaiFenLabel}</strong>${item.caiFenSpec} · ${item.dynastyNote}</div>
+      </div>
+    </details>
   `;
 
-  const favBtn = el('dossierFavBtn');
-  if (favBtn) favBtn.onclick = () => toggleFavorite(rawItem.id);
+  el('dossierFavBtn')?.addEventListener('click', () => toggleFavorite(rawItem.id));
 
-  const xrayBtn = el('dossierXrayBtn');
-  if (xrayBtn) {
-    xrayBtn.onclick = () => {
-      const next = atlas.getMaterialMode() === 'load-xray' ? 'timber' : 'load-xray';
-      atlas.setMaterialMode(next);
+  el('dossierXrayBtn')?.addEventListener('click', () => {
+    const next = atlas.getMaterialMode() === 'load-xray' ? 'timber' : 'load-xray';
+    atlas.setMaterialMode(next);
+  });
+
+  el('panelSnapBtn')?.addEventListener('click', toggleSnapBuildGame);
+
+  dossierContentEl.querySelectorAll('[data-quake-preset]').forEach((btn) => {
+    btn.onclick = () => {
+      const v = Number(btn.dataset.quakePreset) || 0;
+      if (v > 0 && atlas.getExplode() > 0.3) atlas.setExplode(0.12);
+      atlas.setSeismicMagnitude(v);
     };
-  }
+  });
+
+  dossierContentEl.querySelectorAll('[data-load-preset]').forEach((btn) => {
+    btn.onclick = () => {
+      const v = Number(btn.dataset.loadPreset) || 1;
+      if (v > 1.2 && atlas.getExplode() > 0.3) atlas.setExplode(0.15);
+      atlas.setRoofLoad(v);
+    };
+  });
 
   dossierContentEl.querySelectorAll('[data-lm]').forEach((btn) => {
     btn.onclick = () => atlas.selectComponent(btn.dataset.lm, { focus: true });
   });
 }
 
-// Quiz Engine Controls (`🏯 营造大匠识构测验`)
+// Hands-On Snap-Build Game Toggle (`🧩 亲手拼装`)
+function toggleSnapBuildGame() {
+  if (quizState.active) toggleQuizMode();
+  if (atlas.isSnapBuildActive()) {
+    atlas.stopSnapBuild();
+    atlas.setExplode(0.38);
+  } else {
+    atlas.setSeismicMagnitude(0);
+    atlas.startSnapBuild();
+  }
+}
+
+snapBuildToggleBtn.onclick = toggleSnapBuildGame;
+el('snapRestartBtn').onclick = () => atlas.startSnapBuild();
+el('snapExitBtn').onclick = () => {
+  atlas.stopSnapBuild();
+  atlas.setExplode(0.38);
+};
+
+// Quiz Engine Controls (`🏯 盲测`)
 function updateQuizScoreUI() {
   const ui = t();
   const acc =
@@ -663,11 +893,13 @@ function pickNextQuizQuestion() {
 }
 
 function toggleQuizMode() {
+  if (atlas.isSnapBuildActive()) atlas.stopSnapBuild();
   quizState.active = !quizState.active;
   quizToggleBtn.classList.toggle('active', quizState.active);
   quizBannerEl.hidden = !quizState.active;
 
   if (quizState.active) {
+    atlas.setSeismicMagnitude(0);
     quizState.pool = getQuizPool(atlas.getAssembly(), currentLang);
     if (quizState.pool.length < 4) quizState.pool = getQuizPool('all', currentLang);
     updateQuizScoreUI();
@@ -689,7 +921,7 @@ el('quizHintBtn').onclick = () => {
   quizFeedbackTextEl.textContent = `💡 ${quizState.current.hint}`;
 };
 
-// Stage HUD Bindings
+// Stage HUD Sliders & Buttons
 document.querySelectorAll('.assembly-tab').forEach((btn) => {
   btn.onclick = () => {
     if (quizState.active) toggleQuizMode();
@@ -708,6 +940,7 @@ explodeSliderEl.oninput = () => {
   const pct = Number(explodeSliderEl.value) || 0;
   explodeValueTextEl.textContent = `${pct}%`;
   if (atlas.isAssemblyPlaying()) atlas.stopAssemblyPlay();
+  if (atlas.isSnapBuildActive()) atlas.stopSnapBuild();
   atlas.setExplode(pct / 100);
 };
 
@@ -715,15 +948,39 @@ document.querySelectorAll('[data-snap]').forEach((btn) => {
   btn.onclick = () => {
     const pct = Number(btn.dataset.snap) || 0;
     if (atlas.isAssemblyPlaying()) atlas.stopAssemblyPlay();
+    if (atlas.isSnapBuildActive()) atlas.stopSnapBuild();
     atlas.setExplode(pct / 100);
   };
 });
 
+seismicSliderEl.oninput = () => {
+  const mag = (Number(seismicSliderEl.value) || 0) / 10;
+  if (mag > 0.2 && atlas.isSnapBuildActive()) atlas.stopSnapBuild();
+  atlas.setSeismicMagnitude(mag);
+};
+
+quakeBurstBtn.onclick = () => {
+  if (atlas.getSeismicMagnitude() >= 7.5) {
+    atlas.setSeismicMagnitude(0);
+  } else {
+    if (atlas.isSnapBuildActive()) atlas.stopSnapBuild();
+    if (atlas.getExplode() > 0.35) atlas.setExplode(0.14);
+    atlas.setSeismicMagnitude(8.0);
+  }
+};
+
+roofLoadSliderEl.oninput = () => {
+  const mult = (Number(roofLoadSliderEl.value) || 10) / 10;
+  atlas.setRoofLoad(mult);
+};
+
 playBuildBtn.onclick = () => {
   if (quizState.active) toggleQuizMode();
+  if (atlas.isSnapBuildActive()) atlas.stopSnapBuild();
   if (atlas.isAssemblyPlaying()) {
     atlas.stopAssemblyPlay();
   } else {
+    atlas.setSeismicMagnitude(0);
     atlas.startAssemblyPlay();
   }
 };
@@ -755,14 +1012,13 @@ snowToggleBtn.onclick = () => {
   atlas.setSnowEnabled(!atlas.isSnowEnabled());
 };
 
-// Studio Poster Snapshot Exporter (`📸 导出古建海报 PNG`)
+// Studio Poster Snapshot Exporter (`📸 海报 PNG`)
 function exportStudioPoster() {
   const glCanvas = atlas.renderFrameToCanvas();
   if (!glCanvas) return;
 
   const rawItem = atlas.getSelected() || atlasItems[0];
-  const loc = localizeItem(rawItem, currentLang);
-  const ui = t();
+  const metrics = getVisualMetrics(rawItem, currentLang);
   const isInk = atlas.getMaterialMode() === 'ink-line';
 
   const W = 1920;
@@ -773,7 +1029,6 @@ function exportStudioPoster() {
   const ctx = out.getContext('2d');
   if (!ctx) return;
 
-  // 1. Museum Lacquer or Song Parchment Backdrop
   const grad = ctx.createRadialGradient(W * 0.5, H * 0.44, 80, W * 0.5, H * 0.48, W * 0.65);
   if (isInk) {
     grad.addColorStop(0, '#efe3cc');
@@ -787,28 +1042,20 @@ function exportStudioPoster() {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // 2. Composite Live 3D WebGL Frame Preserving Aspect Ratio
   const srcRatio = glCanvas.width / Math.max(1, glCanvas.height);
   const dstRatio = W / H;
   let drawW = W;
   let drawH = H;
-  if (srcRatio > dstRatio) {
-    drawH = W / srcRatio;
-  } else {
-    drawW = H * srcRatio;
-  }
-  const dx = (W - drawW) * 0.5;
-  const dy = (H - drawH) * 0.45;
-  ctx.drawImage(glCanvas, dx, dy, drawW, drawH);
+  if (srcRatio > dstRatio) drawH = W / srcRatio;
+  else drawW = H * srcRatio;
+  ctx.drawImage(glCanvas, (W - drawW) * 0.5, (H - drawH) * 0.45, drawW, drawH);
 
-  // 3. Double Architectural Border Frame
   ctx.strokeStyle = isInk ? 'rgba(92, 58, 32, 0.55)' : 'rgba(223, 177, 96, 0.48)';
   ctx.lineWidth = 3;
   ctx.strokeRect(32, 32, W - 64, H - 64);
   ctx.lineWidth = 1;
   ctx.strokeRect(42, 42, W - 84, H - 84);
 
-  // 4. Top-Left Cinnabar Chop Seal (`观构`) + Header Title
   ctx.fillStyle = '#c83e2b';
   ctx.fillRect(68, 66, 74, 74);
   ctx.strokeStyle = '#f4cc80';
@@ -827,31 +1074,25 @@ function exportStudioPoster() {
   ctx.fillStyle = isInk ? '#8c291b' : '#dfb160';
   ctx.font = '21px "PingFang SC", "Noto Sans SC", sans-serif';
   ctx.fillText(
-    `宋《营造法式》：${rawItem.songTerm}   ｜   清《工程做法》：${rawItem.qingTerm}   ｜   拆解 ${Math.round(atlas.getExplode() * 100)}%`,
+    `宋：${rawItem.songTerm}  ｜  清：${rawItem.qingTerm}  ｜  拆解 ${Math.round(atlas.getExplode() * 100)}%`,
     162,
     134
   );
 
-  // 5. Bottom Museum Plaque with 3-Second Field Spotting Tip & Open-Source URL
   ctx.fillStyle = isInk ? 'rgba(244, 235, 218, 0.9)' : 'rgba(20, 14, 10, 0.86)';
-  ctx.fillRect(64, H - 178, W - 128, 116);
+  ctx.fillRect(64, H - 156, W - 128, 96);
   ctx.strokeStyle = '#dfb160';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(64, H - 178, W - 128, 116);
+  ctx.strokeRect(64, H - 156, W - 128, 96);
 
   ctx.fillStyle = isInk ? '#9e2b1c' : '#f4cc80';
-  ctx.font = 'bold 20px "PingFang SC", sans-serif';
-  ctx.fillText(ui.dossierSpottingTitle, 90, H - 140);
-
-  ctx.fillStyle = isInk ? '#261a12' : '#efe4d0';
-  ctx.font = '19px "PingFang SC", sans-serif';
-  const tipClean = loc.spottingTip.length > 92 ? `${loc.spottingTip.slice(0, 92)}…` : loc.spottingTip;
-  ctx.fillText(tipClean, 90, H - 106);
+  ctx.font = 'bold 22px "PingFang SC", sans-serif';
+  ctx.fillText(metrics.takeaway, 90, H - 104);
 
   ctx.fillStyle = isInk ? '#5e4937' : '#9de0d4';
   ctx.font = '17px "SF Mono", Menlo, monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('https://aicuc.github.io/dougong-3d-atlas/  ·  github.com/aicuc/dougong-3d-atlas', W - 88, H - 76);
+  ctx.fillText('aicuc.github.io/dougong-3d-atlas', W - 88, H - 104);
 
   const link = document.createElement('a');
   link.download = `guangou-${rawItem.id.toLowerCase()}-poster.png`;
@@ -885,8 +1126,7 @@ favFilterBtn.onclick = () => {
 
 // Song-Qing Glossary Modal
 function populateGlossaryModal() {
-  const grid = el('caiFenGrid');
-  grid.innerHTML = caiFenGrades
+  el('caiFenGrid').innerHTML = caiFenGrades
     .map(
       (g) => `
       <div class="caifen-card">
@@ -894,13 +1134,11 @@ function populateGlossaryModal() {
         <div class="ratio">${g.ratio}</div>
         <p>${g.usage}</p>
         <p>${g.fenNote}</p>
-      </div>
-    `
+      </div>`
     )
     .join('');
 
-  const tbody = el('glossaryTableBody');
-  tbody.innerHTML = songQingGlossary
+  el('glossaryTableBody').innerHTML = songQingGlossary
     .map(
       (row) => `
       <tr>
@@ -908,8 +1146,7 @@ function populateGlossaryModal() {
         <td>${row.song}</td>
         <td>${row.qing}</td>
         <td>${row.insight}</td>
-      </tr>
-    `
+      </tr>`
     )
     .join('');
 }
@@ -925,7 +1162,7 @@ glossaryModalEl.onclick = (ev) => {
   if (ev.target === glossaryModalEl) glossaryModalEl.hidden = true;
 };
 
-// Zero-Code Contributor Wizard Modal (`➕ 贡献构件 / Fork`)
+// Zero-Code Contributor Wizard Modal
 const contributeModalEl = el('contributeModal');
 const contribFields = {
   cat: el('contribCat'),
@@ -980,11 +1217,8 @@ function updateContribWizardPreview() {
   const issueTitle = `[Add ${record.category}] ${record.name} (${record.enName})`;
   const issueBody = [
     `### Proposed Timber Component / Joinery / Landmark`,
-    `- **ID**: \`${record.id}\``,
-    `- **Category**: \`${record.category}\``,
-    `- **Target Data File**: \`${targetFile}\``,
-    ``,
-    `### Generated GuanGou JSON Schema`,
+    `- **ID**: \`${record.id}\` | **Category**: \`${record.category}\``,
+    '',
     '```json',
     jsonText,
     '```',
@@ -1006,12 +1240,10 @@ el('presetKigumiBtn').onclick = () => {
   contribFields.pinyin.value = 'Jīnlúnjì / Kanawa-tsugi';
   contribFields.name.value = '金轮继（四方镰继）';
   contribFields.enName.value = 'Kanawa-Tsugi Keyed Scarf Joint';
-  contribFields.song.value = '宋代钩头楔钉续木法（东渡日本演化为金轮继）';
-  contribFields.qing.value = '金轮继 / Keyed Tension Beam Splice';
-  contribFields.mechanics.value =
-    '两根完全同形的T字暗榫木柱/大梁对接后敲入中央栓木，可同时承受双向弯矩、扭转与强轴向拉力。';
-  contribFields.spotting.value =
-    '四面仅见一道十字折线与一枚中央小木楔，拔出木楔即可无损替换腐朽柱根！';
+  contribFields.song.value = '钩头楔钉续木法';
+  contribFields.qing.value = '金轮继 / Keyed Tension Scarf';
+  contribFields.mechanics.value = '两根同形T字暗榫木梁对接后敲入中央栓木，可承受双向弯矩、扭转与强拉力。';
+  contribFields.spotting.value = '四面仅见十字折线与一枚中央小木楔，拔出木楔即可无损替换柱根！';
   updateContribWizardPreview();
 };
 
@@ -1019,14 +1251,12 @@ el('presetFeiyunBtn').onclick = () => {
   contribFields.cat.value = 'landmark';
   contribFields.id.value = 'LM-FEIYUN';
   contribFields.pinyin.value = 'Wànróng Fēiyúnlóu';
-  contribFields.name.value = '山西万荣东岳庙飞云楼（明）';
-  contribFields.enName.value = 'Wanrong Feiyun Timber Pavilion (Ming Dynasty)';
-  contribFields.song.value = '三层四出抱厦十字九脊顶 · 345组云朵斗拱';
-  contribFields.qing.value = '纯木无钉十字歇山顶楼阁（与应县木塔并称“南楼北塔”）';
-  contribFields.mechanics.value =
-    '通高23.19米，四根通天大木柱直贯三层，外围345组密集斗拱与十字歇山32只翼角相互拉结平衡风振。';
-  contribFields.spotting.value =
-    '谚语“万荣有个飞云楼，半截插在云里头”！32个飞檐翼角像千手观音般向四面八方凌空展翅！';
+  contribFields.name.value = '山西万荣飞云楼（明）';
+  contribFields.enName.value = 'Wanrong Feiyun Timber Pavilion';
+  contribFields.song.value = '三层四出抱厦十字九脊顶 · 345组斗拱';
+  contribFields.qing.value = '纯木无钉十字歇山楼阁（南楼北塔）';
+  contribFields.mechanics.value = '四根通天木柱直贯三层，345组密集斗拱与32只翼角相互拉结平衡风振。';
+  contribFields.spotting.value = '32个飞檐翼角像千手观音般凌空展翅，“半截插在云里头”！';
   updateContribWizardPreview();
 };
 
@@ -1037,14 +1267,12 @@ el('copyContribJsonBtn').onclick = async () => {
     toast.hidden = false;
     setTimeout(() => {
       toast.hidden = true;
-    }, 2200);
+    }, 2000);
   } catch {
-    // Fallback selection if clipboard API is restricted
     const range = document.createRange();
     range.selectNodeContents(contribJsonPreviewEl);
-    const sel = window.getSelection();
-    sel?.removeAllRanges();
-    sel?.addRange(range);
+    window.getSelection()?.removeAllRanges();
+    window.getSelection()?.addRange(range);
   }
 };
 
