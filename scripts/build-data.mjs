@@ -27,7 +27,7 @@ const OUT_PATH = path.join(ROOT_DIR, 'data', 'dougong-atlas.json');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
 
 const payload = {
-  schema: 'https://aicuc.github.io/dougong-3d-atlas/schema/v1',
+  schema: 'https://guangou.hicuc.com/schema/v1',
   name: pkg.name,
   version: pkg.version,
   heritageNote:

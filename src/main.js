@@ -1092,7 +1092,7 @@ function exportStudioPoster() {
   ctx.fillStyle = isInk ? '#5e4937' : '#9de0d4';
   ctx.font = '17px "SF Mono", Menlo, monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('aicuc.github.io/dougong-3d-atlas', W - 88, H - 104);
+  ctx.fillText('guangou.hicuc.com', W - 88, H - 104);
 
   const link = document.createElement('a');
   link.download = `guangou-${rawItem.id.toLowerCase()}-poster.png`;

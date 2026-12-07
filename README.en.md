@@ -2,9 +2,9 @@
 
 # GuanGou (观构) — Interactive 3D Ancient Timber, Dougong Bracket & Mortise-Tenon Exploded Atlas
 
-[**🇺🇸 English**](./README.en.md) · [**🇨🇳 简体中文**](./README.md) · [**🌐 Launch 3D English Live Demo**](https://aicuc.github.io/dougong-3d-atlas/?lang=en&explode=45) · [**🧩 Web Component Demo**](https://aicuc.github.io/dougong-3d-atlas/examples/embed-demo.html)
+[**🇺🇸 English**](./README.en.md) · [**🇨🇳 简体中文**](./README.md) · [**🌐 Launch 3D English Live Demo**](https://guangou.hicuc.com/?lang=en&explode=45) · [**🧩 Web Component Demo**](https://guangou.hicuc.com/examples/embed-demo.html)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_3D_Atlas-English_Mode-c83e2b?style=for-the-badge)](https://aicuc.github.io/dougong-3d-atlas/?lang=en&explode=45)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_3D_Atlas-English_Mode-c83e2b?style=for-the-badge)](https://guangou.hicuc.com/?lang=en&explode=45)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/dougong-3d-atlas?style=for-the-badge&logo=github&color=dfb160)](https://github.com/aicuc/dougong-3d-atlas/stargazers)
 [![Web Component](https://img.shields.io/badge/Web_Component-%3Cdougong--3d--atlas%3E-6ca89a?style=for-the-badge&logo=threedotjs&logoColor=white)](./examples/embed-demo.html)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/dougong-3d-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/dougong-3d-atlas/actions/workflows/ci.yml)
@@ -23,7 +23,7 @@
 ![GuanGou 3D Ancient Timber, Dougong Bracket & Mortise-Tenon Exploded Atlas](./assets/preview.png)
 
 > **Try it right in your browser (no install, 60fps WebGL)**:  
-> 👉 **[Open Interactive 3D Atlas in English (`?lang=en&explode=45`)](https://aicuc.github.io/dougong-3d-atlas/?lang=en&explode=45)**
+> 👉 **[Open Interactive 3D Atlas in English (`?lang=en&explode=45`)](https://guangou.hicuc.com/?lang=en&explode=45)**
 
 ---
 
@@ -130,11 +130,11 @@ Explore our sibling zero-dependency interactive open-source atlases:
 
 | Project | Domain & Focus | Live Demo | GitHub Repository |
 | --- | --- | --- | --- |
-| **GuanGou (观构)** | 🏯 **3D Ancient Timber, Dougong Brackets, Mortise-Tenon Joinery & Imperial Roofs** | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/?lang=en) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **GuanXue (观穴)** | 🪡 **3D Oriental Human Meridians, 361 Acupoints & Proportional Bone-Ruler Atlas** | [Live Demo](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **PoMen (破门)** | 🚗 **EV Power-Loss Mechanical Emergency Door Releases & Rescue Guide** | [Live Demo](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **TouBi (透壁)** | 🏠 **3D Residential In-Wall Plumbing, Wiring, Studs & Safe-Drilling X-Ray Lab** | [Live Demo](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **BianYao (辨药)** | 💊 **OTC Cold/Flu Duplicate Active-Ingredient Overdose & Interaction Radar** | [Live Demo](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **GuanGou (观构)** | 🏯 **3D Ancient Timber, Dougong Brackets, Mortise-Tenon Joinery & Imperial Roofs** | [Live Demo](https://guangou.hicuc.com/?lang=en) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **GuanXue (观穴)** | 🪡 **3D Oriental Human Meridians, 361 Acupoints & Proportional Bone-Ruler Atlas** | [Live Demo](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **PoMen (破门)** | 🚗 **EV Power-Loss Mechanical Emergency Door Releases & Rescue Guide** | [Live Demo](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **TouBi (透壁)** | 🏠 **3D Residential In-Wall Plumbing, Wiring, Studs & Safe-Drilling X-Ray Lab** | [Live Demo](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **BianYao (辨药)** | 💊 **OTC Cold/Flu Duplicate Active-Ingredient Overdose & Interaction Radar** | [Live Demo](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 

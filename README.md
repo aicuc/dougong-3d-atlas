@@ -3,9 +3,9 @@
 # 观构 GuanGou · 3D 东方古建木构「斗拱 · 榫卯 · 屋顶规制」爆炸拆解图谱
 ### GuanGou — Interactive 3D Chinese Ancient Timber Architecture, Dougong Bracket & Mortise-Tenon Exploded Atlas
 
-[**🇺🇸 English Documentation**](./README.en.md) · [**🇨🇳 简体中文文档**](./README.md) · [**🌐 在线 3D 交互展厅 (Live Demo)**](https://aicuc.github.io/dougong-3d-atlas/) · [**🧩 Web Component 嵌入示例**](https://aicuc.github.io/dougong-3d-atlas/examples/embed-demo.html)
+[**🇺🇸 English Documentation**](./README.en.md) · [**🇨🇳 简体中文文档**](./README.md) · [**🌐 在线 3D 交互展厅 (Live Demo)**](https://guangou.hicuc.com/) · [**🧩 Web Component 嵌入示例**](https://guangou.hicuc.com/examples/embed-demo.html)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-aicuc.github.io-c83e2b?style=for-the-badge)](https://aicuc.github.io/dougong-3d-atlas/)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-guangou.hicuc.com-c83e2b?style=for-the-badge)](https://guangou.hicuc.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/dougong-3d-atlas?style=for-the-badge&logo=github&color=dfb160)](https://github.com/aicuc/dougong-3d-atlas/stargazers)
 [![Web Component](https://img.shields.io/badge/Web_Component-%3Cdougong--3d--atlas%3E-6ca89a?style=for-the-badge&logo=threedotjs&logoColor=white)](./examples/embed-demo.html)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/dougong-3d-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/dougong-3d-atlas/actions/workflows/ci.yml)
@@ -23,8 +23,8 @@
 ![观构 GuanGou 3D 斗拱爆炸拆解、瑞雪落檐与宋清规制卷宗实机预览](./assets/preview.png)
 
 > 💡 **直达体验链接**：  
-> - 🇨🇳 中文半剖落雪模式：[`https://aicuc.github.io/dougong-3d-atlas/?explode=45&snow=true`](https://aicuc.github.io/dougong-3d-atlas/?explode=45&snow=true)  
-> - 🇺🇸 English Joinery View (`?lang=en`)：[`https://aicuc.github.io/dougong-3d-atlas/?lang=en&explode=45`](https://aicuc.github.io/dougong-3d-atlas/?lang=en&explode=45)
+> - 🇨🇳 中文半剖落雪模式：[`https://guangou.hicuc.com/?explode=45&snow=true`](https://guangou.hicuc.com/?explode=45&snow=true)  
+> - 🇺🇸 English Joinery View (`?lang=en`)：[`https://guangou.hicuc.com/?lang=en&explode=45`](https://guangou.hicuc.com/?lang=en&explode=45)
 
 ---
 
@@ -132,11 +132,11 @@ npm pack --dry-run   # 校验 npm 发布包内容
 
 | 项目名称 | 领域与核心解决痛点 | 在线体验 (Live Demo) | 开源仓库 (GitHub) |
 | --- | --- | --- | --- |
-| **观构 GuanGou** (`dougong-3d-atlas`) | 🏯 **中国古建斗拱 · 榫卯咬合 · 五大屋顶十走兽** 3D 爆炸拆解与无钉抗震图谱 | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **观穴 GuanXue** (`3d-acupoint-atlas`) | 🪡 **3D 东方人体十四经脉 · 361 穴位 ·《人纪》骨度取穴标尺** 交互图谱 | [Live Demo](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **破门 PoMen** (`ev-escape-atlas`) | 🚗 **新能源车断电机械应急开门 · 逃生拉手位置与破窗自救** 3D 速查图谱 | [Live Demo](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **透壁 TouBi** (`home-xray-lab`) | 🏠 **家装墙体隐蔽水电管线 · 承重墙打孔避坑与龙骨探测** 3D 透视实验室 | [Live Demo](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **辨药 BianYao** (`otc-conflict-radar`) | 💊 **家庭常备感冒药 / 退烧药重复成分叠加与混吃冲突** 交互避险雷达 | [Live Demo](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **观构 GuanGou** (`dougong-3d-atlas`) | 🏯 **中国古建斗拱 · 榫卯咬合 · 五大屋顶十走兽** 3D 爆炸拆解与无钉抗震图谱 | [Live Demo](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **观穴 GuanXue** (`3d-acupoint-atlas`) | 🪡 **3D 东方人体十四经脉 · 361 穴位 ·《人纪》骨度取穴标尺** 交互图谱 | [Live Demo](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **破门 PoMen** (`ev-escape-atlas`) | 🚗 **新能源车断电机械应急开门 · 逃生拉手位置与破窗自救** 3D 速查图谱 | [Live Demo](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **透壁 TouBi** (`home-xray-lab`) | 🏠 **家装墙体隐蔽水电管线 · 承重墙打孔避坑与龙骨探测** 3D 透视实验室 | [Live Demo](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **辨药 BianYao** (`otc-conflict-radar`) | 💊 **家庭常备感冒药 / 退烧药重复成分叠加与混吃冲突** 交互避险雷达 | [Live Demo](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "schema": "https://aicuc.github.io/dougong-3d-atlas/schema/v1",
+  "schema": "https://guangou.hicuc.com/schema/v1",
   "name": "guangou-dougong-3d-atlas",
   "version": "1.2.0",
   "heritageNote": "Educational architectural heritage & structural visualization based on Li Jie’s Song Dynasty Yingzao Fashi (1103 AD) and Qing Gongcheng Zuofa Zeli (1734 AD). Not for structural engineering construction blueprints.",

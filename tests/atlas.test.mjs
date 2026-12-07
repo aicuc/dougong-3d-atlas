@@ -216,7 +216,7 @@ test('v1.2.0 bilingual EN/ZH i18n, visual metrics, seismic/snap-build UI, audio 
   assert.ok(previewStat.size > 80000, `Expected assets/preview.png > 80KB, got ${previewStat.size}`);
 
   const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
-  assert.match(html, /property="og:image"\s+content="https:\/\/aicuc\.github\.io\/dougong-3d-atlas\/assets\/preview\.png"/);
+  assert.match(html, /property="og:image"\s+content="https:\/\/guangou\.hicuc\.com\/assets\/preview\.png"/);
   assert.match(html, /name="twitter:card"\s+content="summary_large_image"/);
   assert.match(html, /id="seismicSlider"/);
   assert.match(html, /id="roofLoadSlider"/);

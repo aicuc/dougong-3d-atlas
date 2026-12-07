@@ -19,4 +19,4 @@ body:
     id: repro
     attributes:
       label: Steps or Deep-Link URL to Reproduce
-      placeholder: "e.g., Open https://aicuc.github.io/dougong-3d-atlas/?lang=en&assembly=joint&explode=45"
+      placeholder: "e.g., Open https://guangou.hicuc.com/?lang=en&assembly=joint&explode=45"
