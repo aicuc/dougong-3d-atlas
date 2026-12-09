@@ -5,12 +5,11 @@ All notable changes to **GuanGou (`guangou-dougong-3d-atlas`)** are documented i
 ## [Unreleased]
 
 ### Added
-- **🔪 7th Mortise-Tenon Variant: Kanawa-tsugi Sickle Splice (金轮继ぎ 镰形对接)**: New splice joint for end-to-end beam lengthening — two stagger-cut *kama* shoulders interlock vertically to block shear slip-out, then a tapered hardwood side wedge (込栓) pre-compresses the splice into a continuous beam. Includes a procedural 3-member 3D assembly with explode offsets, bilingual ZH/EN dossier, and optional structured fields (loadPath, 
-estraint, historicExample).
-- Dataset grows to **49 items** (Mortise-Tenon joints 6 → 7); data/dougong-atlas.json regenerated.
+- **🔪 7th Mortise-Tenon Variant: Kanawa-tsugi Sickle Splice (金轮继ぎ 镰形对接)**: New splice joint for end-to-end beam lengthening — two stagger-cut *kama* shoulders interlock vertically to block shear slip-out, then a tapered hardwood side wedge (込栓) pre-compresses the splice into a continuous beam. Includes a procedural 3-member 3D assembly with explode offsets, bilingual ZH/EN dossier, and optional structured fields (`loadPath`, `restraint`, `historicExample`).
+- Dataset grows to **49 items** (Mortise-Tenon joints 6 → 7); `data/dougong-atlas.json` regenerated.
 
 ### Changed
-- 	ests/atlas.test.mjs now asserts 49 atlas items, 7 mortise-tenon joints, and 7 joint assemblies.
+- `tests/atlas.test.mjs` now asserts 49 atlas items, 7 mortise-tenon joints, and 7 joint assemblies.
 
 ## [1.2.0] - 2026-12-07
 
