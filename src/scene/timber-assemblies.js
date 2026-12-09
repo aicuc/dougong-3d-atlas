@@ -2,7 +2,7 @@
  * Procedural 3D Architectural Geometry Builders for GuanGou (观构):
  *   1. `buildDougongAssembly()` — Tang-Song Five-Puzuo Double-Chao Double-Xia'ang Bracket Set (16 parts)
  *   2. `buildRoofAssembly(variant)` — 5 Imperial Roof Types + Juzhe Skeleton + Chiwen & 10 Ridge Beasts
- *   3. `buildJointAssembly(variant)` — 6 Interlocking Mortise-and-Tenon Workbench Models
+ *   3. `buildJointAssembly(variant)` — 7 Interlocking Mortise-and-Tenon Workbench Models
  *
  * Pure Three.js BufferGeometry construction — safe to execute in Node.js tests as well as WebGL browsers.
  */
@@ -24,6 +24,7 @@ export const JOINT_VARIANTS = [
   { id: 'baojian', name: '抱肩榫', badge: '弧肩揽柱', itemId: 'MT-BAOJIAN' },
   { id: 'chuandai', name: '穿带榫', badge: '呼吸防裂', itemId: 'MT-CHUANDAI' },
   { id: 'guanjiao', name: '管脚榫与柱础', badge: '摇摆隔震', itemId: 'MT-GUANJIAO' },
+  { id: 'kanawa', name: '金轮继ぎ 镰形对接', badge: '顺纹续梁', itemId: 'MT-KANAWA' },
 ];
 
 /**
@@ -1219,6 +1220,21 @@ export function buildJointAssembly(variant = 'yanwei') {
     batten.rotation.x = Math.PI / 2;
     battenGrp.add(batten);
     addJointMember(battenGrp, [0, 0.05, 0], [2.15, 0, 0.20], 2, '穿带木骨 · 梯形自由滑轨', true);
+  } else if (validVariant === 'kanawa') {
+    // 'kanawa' — Kanawa-tsugi Sickle Splice (金轮继ぎ 镰形对接)
+    const leftBeam = new T.Group();
+    leftBeam.add(makeMesh(new T.BoxGeometry(1.66, 0.62, 0.62), 'timber-dark', [-1.46, 0, 0]));
+    leftBeam.add(makeMesh(new T.BoxGeometry(0.48, 0.30, 0.62), 'timber-dark', [-0.42, 0.16, 0]));
+    leftBeam.add(makeMesh(new T.BoxGeometry(0.34, 0.30, 0.62), 'timber-dark', [0.08, -0.16, 0]));
+    addJointMember(leftBeam, [0, 0.1, 0], [-1.28, 0, 0], 1, '左梁端 · 上肩镰形咬口');
+    const rightBeam = new T.Group();
+    rightBeam.add(makeMesh(new T.BoxGeometry(1.66, 0.62, 0.62), 'timber-warm', [1.46, 0, 0]));
+    rightBeam.add(makeMesh(new T.BoxGeometry(0.34, 0.30, 0.62), 'timber-warm', [-0.42, 0.16, 0]));
+    rightBeam.add(makeMesh(new T.BoxGeometry(0.48, 0.30, 0.62), 'timber-warm', [0.08, -0.16, 0]));
+    addJointMember(rightBeam, [0, 0.1, 0], [1.28, 0, 0], 2, '右梁端 · 下肩镰形咬口', true);
+    const koikuchiGrp = new T.Group();
+    koikuchiGrp.add(makeMesh(new T.BoxGeometry(0.30, 0.22, 0.74), 'gold-accent', [-0.05, -0.02, 0]));
+    addJointMember(koikuchiGrp, [0, 0.1, 0], [0, 1.22, 0.92], 3, '込栓 · 斜度硬木侧楔');
   } else {
     // 'guanjiao' — Column-Foot Tenon & Carved Lotus Stone Plinth (管脚榫与柱础隔震)
     const plinthGrp = new T.Group();

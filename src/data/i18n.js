@@ -372,6 +372,20 @@ const ITEM_EN_OVERRIDES = {
     dynastyNote:
       'Tang/Song plinths feature lush carved lotus petals (Fupen); Ming/Qing favor smooth drum stones or flat friction pads.',
   },
+  'MT-KANAWA': {
+    tierLabel: 'Splice Lock · Twin Sickle Bite + Side Wedge',
+    songTerm: 'Dazhangsun (Palm-Clasp Scarf)',
+    qingTerm: 'Kanawa-tsugi (Japanese Beam Splice)',
+    caiFenSpec: 'Both beam ends cut with staggered sickle (kama) shoulders, dropped together, then a tapered hardwood wedge driven sideways through the eye',
+    mechanicsRole:
+      'Solves the "the beam is shorter than the hall" problem: staggered sickle shoulders drop together to block shear slip-out, then a tapered side wedge is driven in to pre-compress the splice, turning two short members into one continuous beam that carries moment, shear and tension at full depth.',
+    mortiseDetail:
+      'Two-tier kama shoulders bear vertically against each other; a through eye takes a tapered hardwood wedge that closes the grainwise gap under preload.',
+    spottingTip:
+      'On the great beams of Japanese shrines or castles, look mid-span: two members hook like sickles and a small wooden wedge sits in the flank—no iron at all!',
+    dynastyNote:
+      'Shares ancestry with the Song Dazhang scarf; carried east and refined in medieval Japanese shrine and castle carpentry.',
+  },
   'DG-NIDAO': {
     tierLabel: 'Tier 3 · Wall-Plane Transverse Lock',
     songTerm: 'Nidaogong (Wall-Plane Gong)',

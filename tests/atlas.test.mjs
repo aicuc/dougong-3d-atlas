@@ -88,14 +88,14 @@ test('repository layout contains all required flagship project files', () => {
   }
 });
 
-test('architectural dataset curates 48+ unique Song-Qing items across 5 categories', () => {
+test('architectural dataset curates 49+ unique Song-Qing items across 5 categories', () => {
   assert.equal(categories.length, 5);
   assert.ok(atlasItems.length >= 42, `Expected at least 42 items, got ${atlasItems.length}`);
-  assert.equal(atlasItems.length, 48);
+  assert.equal(atlasItems.length, 49);
   assert.equal(dougongParts.length, 16);
   assert.equal(roofItems.length, 7);
   assert.equal(ridgeBeasts.length, 12);
-  assert.equal(mortiseJoints.length, 6);
+  assert.equal(mortiseJoints.length, 7);
   assert.equal(landmarks.length, 7);
   assert.ok(caiFenGrades.length >= 4);
   assert.ok(songQingGlossary.length >= 10);
@@ -188,8 +188,8 @@ test('Three.js procedural Dougong, 5 Roofs, and 6 Mortise-Tenon assemblies build
     assert.equal(box.isEmpty(), false);
   }
 
-  // 3. All 6 Classic Mortise-Tenon Interlock Variants
-  assert.equal(JOINT_VARIANTS.length, 6);
+  // 3. All 7 Classic Mortise-Tenon Interlock Variants
+  assert.equal(JOINT_VARIANTS.length, 7);
   for (const jv of JOINT_VARIANTS) {
     const jointBundle = buildJointAssembly(jv.id);
     assert.equal(jointBundle.variant, jv.id);
