@@ -40,6 +40,7 @@ import {
   createTimberAudio,
 } from '../src/lib/index.js';
 import * as THREE from '../src/vendor/three.module.js';
+import { exportMeshesToOBJ } from '../src/export/obj-exporter.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -75,6 +76,7 @@ test('repository layout contains all required flagship project files', () => {
     'src/scene/timber-assemblies.js',
     'src/scene/timber-audio.js',
     'src/scene/dougong-scene.js',
+    'src/export/obj-exporter.js',
     'src/lib/dougong-viewer.js',
     'src/lib/index.js',
     'src/lib/index.d.ts',
@@ -197,6 +199,63 @@ test('Three.js procedural Dougong, 5 Roofs, and 6 Mortise-Tenon assemblies build
     const box = new THREE.Box3().setFromObject(jointBundle.root);
     assert.equal(box.isEmpty(), false);
   }
+});
+
+test('zero-dependency OBJ exporter serializes THREE.Mesh into grouped Wavefront OBJ text', () => {
+  const dg = buildDougongAssembly();
+  const objText = exportMeshesToOBJ(dg.root, { assembly: 'dougong' });
+  const lines = objText.split('\n');
+
+  assert.match(objText, /^# GuanGou/);
+  for (const part of dg.parts) {
+    assert.ok(lines.includes(`o ${part.id}`), `Missing OBJ object group o ${part.id}`);
+  }
+
+  const vertexLines = lines.filter((l) => l.startsWith('v '));
+  const normalLines = lines.filter((l) => l.startsWith('vn '));
+  const faceLines = lines.filter((l) => l.startsWith('f '));
+  assert.ok(vertexLines.length > 0);
+  assert.equal(normalLines.length, vertexLines.length);
+  assert.ok(faceLines.length > 0);
+
+  for (const line of faceLines) {
+    const refs = line.slice(2).trim().split(/\s+/);
+    assert.equal(refs.length, 3);
+    for (const ref of refs) {
+      const [vIdx, nIdx] = ref.split('//').map(Number);
+      assert.ok(Number.isInteger(vIdx) && vIdx >= 1 && vIdx <= vertexLines.length);
+      assert.ok(Number.isInteger(nIdx) && nIdx >= 1 && nIdx <= normalLines.length);
+    }
+  }
+
+  // Non-indexed BufferGeometry is supported as well (tiny plain triangle mesh).
+  const plainGeometry = new THREE.BufferGeometry();
+  plainGeometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0], 3)
+  );
+  const plainMesh = new THREE.Mesh(plainGeometry);
+  plainMesh.userData.partId = 'TEST-TRI';
+  const plainRoot = new THREE.Group();
+  plainRoot.add(plainMesh);
+  const plainText = exportMeshesToOBJ(plainRoot);
+  assert.match(plainText, /^o TEST-TRI$/m);
+  assert.equal(plainText.split('\n').filter((l) => l.startsWith('f ')).length, 1);
+  assert.match(plainText, /^f 1\/\/1 2\/\/2 3\/\/3$/m);
+
+  // Roof hall base has no partId but still gets a fallback object group.
+  const roof = buildRoofAssembly('wudian');
+  const roofText = exportMeshesToOBJ(roof.root, { assembly: 'roof' });
+  assert.ok(roofText.split('\n').includes('o RF-JUZHE'));
+  assert.equal(roofText.split('\n').filter((l) => l.startsWith('o ')).length, roof.parts.length + 1);
+
+  // Joint sub-members share an itemId; exporter keeps them as separate object groups.
+  const joint = buildJointAssembly('yanwei');
+  const jointObjects = exportMeshesToOBJ(joint.root, { assembly: 'joint' })
+    .split('\n')
+    .filter((l) => l.startsWith('o '));
+  assert.equal(jointObjects.length, joint.parts.length);
+  assert.equal(new Set(jointObjects).size, joint.parts.length);
 });
 
 test('public library entry exports SSR-safe Web Component and scene constants', () => {

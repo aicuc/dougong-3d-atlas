@@ -1069,6 +1069,12 @@ textarea {
   background: rgba(200, 62, 43, 0.2);
 }
 
+.export-btn {
+  color: #ffe2a8;
+  border-color: rgba(223, 177, 96, 0.35);
+  background: rgba(200, 62, 43, 0.2);
+}
+
 /* Right Panel: Low-Text Visual Specs, Dynasty Mini-Bars & Interactive Sandbox */
 .dossier-scroll {
   flex: 1;

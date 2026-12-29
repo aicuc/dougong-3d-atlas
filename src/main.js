@@ -29,6 +29,7 @@ import {
   ROOF_VARIANTS,
   JOINT_VARIANTS,
 } from './scene/dougong-scene.js';
+import { exportMeshesToOBJ } from './export/obj-exporter.js';
 
 const FAVORITES_STORAGE_KEY = 'guangou_favorites_v1';
 const LANG_STORAGE_KEY = 'guangou_lang_v1';
@@ -395,6 +396,7 @@ function applyLanguageChrome() {
   el('toggleLabelsBtn').textContent = ui.labelsBtn;
   el('toggleRotateBtn').textContent = ui.rotateBtn;
   el('posterExportBtn').textContent = ui.posterBtn;
+  el('exportObjBtn').textContent = ui.objBtn;
 
   el('quizTagEl').textContent = ui.quizTag;
   el('quizHintBtn').textContent = ui.quizHintBtn;
@@ -1101,6 +1103,23 @@ function exportStudioPoster() {
 }
 
 el('posterExportBtn').onclick = exportStudioPoster;
+
+// One-Click Wavefront OBJ Exporter (`⬇ 导出 OBJ`)
+function exportAssemblyOBJ() {
+  const root = atlas.getExportRoot?.();
+  if (!root) return;
+
+  const objText = exportMeshesToOBJ(root, { assembly: atlas.getAssembly() });
+  const blob = new Blob([objText], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.download = `guangou-${atlas.getAssembly()}-atlas.obj`;
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+el('exportObjBtn').onclick = exportAssemblyOBJ;
 
 // Search & Favorites Bindings
 searchInputEl.oninput = () => {

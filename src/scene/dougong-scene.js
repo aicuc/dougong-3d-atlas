@@ -1566,6 +1566,9 @@ export function mountDougongAtlas(container, options = {}) {
       renderer.render(scene, camera);
       return renderer.domElement;
     },
+    getExportRoot() {
+      return activeBundle ? activeBundle.root : null;
+    },
     destroy() {
       destroyed = true;
       if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
